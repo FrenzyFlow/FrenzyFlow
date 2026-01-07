@@ -1,0 +1,167 @@
+{
+  "video_id": "demo_1",
+  "generated_at": "2025-01-15T10:30:00Z",
+  "candidates": [
+    {
+      "id": "clip_1",
+      "start": 15.0,
+      "end": 45.0,
+      "duration": 30.0,
+      "score": 0.92,
+      "rank": 1,
+      "transcript": "This is going to blow your mind because what we discovered changes everything about how you should approach this problem",
+      "scores": {
+        "hook": 0.95,
+        "payoff": 0.88,
+        "clarity": 0.90,
+        "visual_change": 0.85,
+        "emotion": 0.92,
+        "subtitle_readability": 0.88
+      },
+      "classifications": {
+        "is_hook": true,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "platform_fit": ["tiktok", "reels", "shorts"],
+        "emotion": "excitement",
+        "content_type": "hot_take"
+      },
+      "reasons": [
+        "Strong hook detected in first 3 seconds",
+        "High audio energy indicates engaging delivery",
+        "Clear payoff at end of segment",
+        "Optimal duration for TikTok (30s)"
+      ]
+    },
+    {
+      "id": "clip_2",
+      "start": 90.0,
+      "end": 120.0,
+      "duration": 30.0,
+      "score": 0.88,
+      "rank": 2,
+      "transcript": "And that's the secret most people miss when they try to do this themselves without understanding the fundamental principle",
+      "scores": {
+        "hook": 0.85,
+        "payoff": 0.92,
+        "clarity": 0.88,
+        "visual_change": 0.75,
+        "emotion": 0.86,
+        "subtitle_readability": 0.90
+      },
+      "classifications": {
+        "is_hook": true,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "platform_fit": ["tiktok", "shorts"],
+        "emotion": "revelation",
+        "content_type": "payoff"
+      },
+      "reasons": [
+        "Contains key insight/revelation",
+        "Strong payoff moment",
+        "Scene-aligned boundaries",
+        "High clarity score"
+      ]
+    },
+    {
+      "id": "clip_3",
+      "start": 0.0,
+      "end": 25.0,
+      "duration": 25.0,
+      "score": 0.84,
+      "rank": 3,
+      "transcript": "Hey everyone welcome back to the channel today we're going to talk about something absolutely insane",
+      "scores": {
+        "hook": 0.92,
+        "payoff": 0.72,
+        "clarity": 0.95,
+        "visual_change": 0.68,
+        "emotion": 0.80,
+        "subtitle_readability": 0.92
+      },
+      "classifications": {
+        "is_hook": true,
+        "has_payoff": false,
+        "clarity_grade": "A+",
+        "platform_fit": ["tiktok", "reels"],
+        "emotion": "anticipation",
+        "content_type": "intro"
+      },
+      "reasons": [
+        "Natural intro hook",
+        "High transcript clarity",
+        "Builds anticipation",
+        "Could use stronger payoff"
+      ]
+    },
+    {
+      "id": "clip_4",
+      "start": 45.0,
+      "end": 75.0,
+      "duration": 30.0,
+      "score": 0.79,
+      "rank": 4,
+      "transcript": "Let me show you exactly how this works step by step so you can replicate it yourself",
+      "scores": {
+        "hook": 0.75,
+        "payoff": 0.80,
+        "clarity": 0.92,
+        "visual_change": 0.88,
+        "emotion": 0.72,
+        "subtitle_readability": 0.85
+      },
+      "classifications": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "platform_fit": ["shorts"],
+        "emotion": "educational",
+        "content_type": "tutorial"
+      },
+      "reasons": [
+        "High visual activity (demonstration)",
+        "Educational value",
+        "Clear step-by-step structure",
+        "Weaker hook start"
+      ]
+    },
+    {
+      "id": "clip_5",
+      "start": 110.0,
+      "end": 145.0,
+      "duration": 35.0,
+      "score": 0.75,
+      "rank": 5,
+      "transcript": "The reason this works so well is because it taps into a fundamental human psychology principle that marketers have known about for decades",
+      "scores": {
+        "hook": 0.70,
+        "payoff": 0.85,
+        "clarity": 0.88,
+        "visual_change": 0.65,
+        "emotion": 0.78,
+        "subtitle_readability": 0.82
+      },
+      "classifications": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "B+",
+        "platform_fit": ["shorts"],
+        "emotion": "educational",
+        "content_type": "explanation"
+      },
+      "reasons": [
+        "In-depth explanation",
+        "Good for longer format",
+        "Slightly long duration",
+        "Could trim start"
+      ]
+    }
+  ],
+  "metadata": {
+    "total_candidates_generated": 12,
+    "candidates_after_filtering": 5,
+    "scoring_version": "1.0.0",
+    "model_used": "gpt-4o"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "video_id": 0,
+  "total_concepts": 3,
+  "concepts": [
+    {
+      "concept_id": "concept_001",
+      "start": 0.0,
+      "end": 60.040000915527344,
+      "concept_label": "intro",
+      "concept_summary": "So I first got into the crypto space back when it was just called the Bitcoin sp...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_002",
+      "start": 60.040000915527344,
+      "end": 75.05999755859375,
+      "concept_label": "twist",
+      "concept_summary": "behind Ethereum this idea of a blockchain with a built in programming language a...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_003",
+      "start": 75.05999755859375,
+      "end": 110.27999877929688,
+      "concept_label": "outro",
+      "concept_summary": "applications Just too limited functionality Think of the difference between some...",
+      "intent_tags": [
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    }
+  ]
+}

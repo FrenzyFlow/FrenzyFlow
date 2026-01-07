@@ -1,0 +1,75 @@
+{
+  "name": "Frenzy - Go Viral with AI",
+  "short_name": "Frenzy",
+  "description": "AI-powered video clipping platform that transforms long-form content into viral-ready clips for TikTok, YouTube Shorts, and Instagram Reels.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a14",
+  "theme_color": "#00D4FF",
+  "orientation": "portrait-primary",
+  "id": "frenzy-app",
+  "icons": [
+    {
+      "src": "/static/images/icons/icon-16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/images/icons/icon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/images/icons/icon-48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/images/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/images/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/static/images/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/images/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/static/images/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["productivity", "entertainment", "social", "video"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Upload Video",
+      "url": "/dashboard?action=upload",
+      "description": "Upload a new video",
+      "icons": [{"src": "/static/images/icons/icon-192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "My Clips",
+      "url": "/dashboard?view=clips",
+      "description": "View your generated clips",
+      "icons": [{"src": "/static/images/icons/icon-192.png", "sizes": "192x192"}]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

@@ -1,0 +1,70 @@
+{
+  "video_id": 0,
+  "total_angles": 8,
+  "angles": [
+    {
+      "angle_id": "A",
+      "shot_type": "unknown",
+      "representative_frame": null,
+      "shot_count": 7,
+      "total_duration": 38.62,
+      "labels": []
+    },
+    {
+      "angle_id": "B",
+      "shot_type": "unknown",
+      "representative_frame": null,
+      "shot_count": 6,
+      "total_duration": 19.17,
+      "labels": []
+    },
+    {
+      "angle_id": "C",
+      "shot_type": "unknown",
+      "representative_frame": null,
+      "shot_count": 9,
+      "total_duration": 19.5,
+      "labels": []
+    },
+    {
+      "angle_id": "D",
+      "shot_type": "unknown",
+      "representative_frame": null,
+      "shot_count": 9,
+      "total_duration": 16.67,
+      "labels": []
+    },
+    {
+      "angle_id": "E",
+      "shot_type": "unknown",
+      "representative_frame": null,
+      "shot_count": 14,
+      "total_duration": 31.67,
+      "labels": []
+    },
+    {
+      "angle_id": "F",
+      "shot_type": "unknown",
+      "representative_frame": null,
+      "shot_count": 4,
+      "total_duration": 9.0,
+      "labels": []
+    },
+    {
+      "angle_id": "G",
+      "shot_type": "unknown",
+      "representative_frame": null,
+      "shot_count": 1,
+      "total_duration": 2.5,
+      "labels": []
+    },
+    {
+      "angle_id": "H",
+      "shot_type": "unknown",
+      "representative_frame": null,
+      "shot_count": 11,
+      "total_duration": 27.67,
+      "labels": []
+    }
+  ]
+}

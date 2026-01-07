@@ -1,0 +1,42 @@
+{
+  "video_id": "matrix intro",
+  "total_segments": 4,
+  "frames_analyzed": 12,
+  "segment_scores": [
+    {
+      "start": 0.0,
+      "end": 32.032000000000004,
+      "visual_engagement": 0.2,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The frames consist of static logos and text, lacking speaker presence and energy. The production quality is high due to professional logos, but there's minimal visual dynamics or engagement."
+    },
+    {
+      "start": 32.032000000000004,
+      "end": 64.06400000000001,
+      "visual_engagement": 0.2,
+      "visual_quality": 0.3,
+      "visual_dynamics": 0.5,
+      "visual_notes": "Dark frames with minimal visual engagement, low lighting quality. Some dynamic elements with scrolling text."
+    },
+    {
+      "start": 64.06400000000001,
+      "end": 96.096,
+      "visual_engagement": 0.2,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.5,
+      "visual_notes": "Frames show static green code, close-up of numbers, and a blurred figure. Limited engagement and dynamics, moderate quality."
+    },
+    {
+      "start": 96.096,
+      "end": 128.12800000000001,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "Dark, intense scenes with some facial expressions and gestures. Limited motion and variety."
+    }
+  ],
+  "overall_visual_engagement": 0.30000000000000004,
+  "overall_visual_quality": 0.575,
+  "overall_visual_dynamics": 0.5
+}

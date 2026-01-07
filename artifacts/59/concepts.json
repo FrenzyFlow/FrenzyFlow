@@ -1,0 +1,526 @@
+{
+  "video_id": 0,
+  "total_concepts": 36,
+  "concepts": [
+    {
+      "concept_id": "concept_001",
+      "start": 0.0,
+      "end": 17.299999237060547,
+      "concept_label": "intro",
+      "concept_summary": "Well the title is true I did cancel my dress code order but only to replace it w...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_002",
+      "start": 17.299999237060547,
+      "end": 37.7400016784668,
+      "concept_label": "tutorial",
+      "concept_summary": "The Seder Spear 1625 horsepower much bigger arrow and in my opinion a lot more s...",
+      "intent_tags": [
+        "educational",
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_003",
+      "start": 37.7400016784668,
+      "end": 52.7400016784668,
+      "concept_label": "explanation",
+      "concept_summary": "have it This is the Koenigsegg Seder Spear And this is a very special Koenigsegg...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.65,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_004",
+      "start": 52.7400016784668,
+      "end": 67.9800033569336,
+      "concept_label": "twist",
+      "concept_summary": "version I think this is going to be very rapid And it's driven by Marcus but act...",
+      "intent_tags": [
+        "controversial"
+      ],
+      "importance": 0.65,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_005",
+      "start": 67.9800033569336,
+      "end": 88.12000274658203,
+      "concept_label": "tutorial",
+      "concept_summary": "fastest now So in this configurator today we're going to do two options of two d...",
+      "intent_tags": [
+        "educational",
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_006",
+      "start": 88.12000274658203,
+      "end": 103.30000305175781,
+      "concept_label": "explanation",
+      "concept_summary": "off the bat my top color was cherry red which is called chill red in Koenigsegg ...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_007",
+      "start": 103.30000305175781,
+      "end": 118.62000274658203,
+      "concept_label": "explanation",
+      "concept_summary": "out of the collection I've never done anything wild when it comes to colors I've...",
+      "intent_tags": [
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_008",
+      "start": 118.62000274658203,
+      "end": 133.9600067138672,
+      "concept_label": "twist",
+      "concept_summary": "interior And as you're sitting on the track and what's really cool about it you ...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_009",
+      "start": 133.9600067138672,
+      "end": 149.16000366210938,
+      "concept_label": "tutorial",
+      "concept_summary": "at that Honestly this is the best configurator I've seen with any automaker This...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_010",
+      "start": 149.16000366210938,
+      "end": 169.5800018310547,
+      "concept_label": "tutorial",
+      "concept_summary": "interior yet but let's finish the exterior first As you guys can see there's so ...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_011",
+      "start": 169.5800018310547,
+      "end": 192.02000427246094,
+      "concept_label": "tutorial",
+      "concept_summary": "is going to add to the price The more options the more cost So on this one here ...",
+      "intent_tags": [
+        "educational",
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_012",
+      "start": 192.02000427246094,
+      "end": 221.13999938964844,
+      "concept_label": "explanation",
+      "concept_summary": "see what does that look like So right now there's no color on there We can go ah...",
+      "intent_tags": [
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_013",
+      "start": 221.13999938964844,
+      "end": 236.22000122070312,
+      "concept_label": "tutorial",
+      "concept_summary": "There we go Aha So this is a sides Definitely think it's a must Wow that looks c...",
+      "intent_tags": [
+        "educational",
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_014",
+      "start": 236.22000122070312,
+      "end": 272.8599853515625,
+      "concept_label": "tutorial",
+      "concept_summary": "stripe all the way from rear all the way to the front Turn this around There we ...",
+      "intent_tags": [
+        "educational",
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_015",
+      "start": 272.8599853515625,
+      "end": 292.4599914550781,
+      "concept_label": "tutorial",
+      "concept_summary": "You can see on the rear wing here or just blend it in with red I'm kind of optin...",
+      "intent_tags": [
+        "educational",
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_016",
+      "start": 292.4599914550781,
+      "end": 307.4800109863281,
+      "concept_label": "explanation",
+      "concept_summary": "take a look on this side What are they talking about here Uh huh Yeah I think I'...",
+      "intent_tags": [
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_017",
+      "start": 307.4800109863281,
+      "end": 328.1400146484375,
+      "concept_label": "explanation",
+      "concept_summary": "rear diffuser and the front diffuser and the side skirts I like it I don't know ...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_018",
+      "start": 328.1400146484375,
+      "end": 346.6600036621094,
+      "concept_label": "explanation",
+      "concept_summary": "the gear shifter This one doesn't come with it It's just a paddle and aside from...",
+      "intent_tags": [
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_019",
+      "start": 346.6600036621094,
+      "end": 367.0,
+      "concept_label": "explanation",
+      "concept_summary": "told Let me see I think on the exterior We're done You know we need the wheels I...",
+      "intent_tags": [
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_020",
+      "start": 367.0,
+      "end": 390.6000061035156,
+      "concept_label": "payoff",
+      "concept_summary": "for bespoke Definitely is going to be a different type of spec You can do it on ...",
+      "intent_tags": [
+        "controversial"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_021",
+      "start": 390.6000061035156,
+      "end": 426.9599914550781,
+      "concept_label": "tutorial",
+      "concept_summary": "I thought about you know going with the cherry red as my first option and then w...",
+      "intent_tags": [
+        "educational",
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_022",
+      "start": 426.9599914550781,
+      "end": 442.1199951171875,
+      "concept_label": "explanation",
+      "concept_summary": "what this is giving me here Okay so this got the red steering wheel It's a littl...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_023",
+      "start": 442.1199951171875,
+      "end": 460.1400146484375,
+      "concept_label": "explanation",
+      "concept_summary": "incredible to their leather interior So Alcantara Okay there we go By the way gu...",
+      "intent_tags": [
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_024",
+      "start": 460.1400146484375,
+      "end": 492.2799987792969,
+      "concept_label": "tutorial",
+      "concept_summary": "blue All right So this one we opted instead of having red steering wheel and acc...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_025",
+      "start": 492.2799987792969,
+      "end": 508.2200012207031,
+      "concept_label": "explanation",
+      "concept_summary": "stitching options Definitely red That's got a really pop Now This is really cool...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_026",
+      "start": 508.2200012207031,
+      "end": 524.8800048828125,
+      "concept_label": "explanation",
+      "concept_summary": "red accents I think it looks really elegant Wow Look at even the headliner It's ...",
+      "intent_tags": [
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_027",
+      "start": 524.8800048828125,
+      "end": 540.02001953125,
+      "concept_label": "explanation",
+      "concept_summary": "and let me see if there is a better view There we go Just picture heavier arrow ...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_028",
+      "start": 540.02001953125,
+      "end": 559.280029296875,
+      "concept_label": "tutorial",
+      "concept_summary": "that's the first thing That's my initial thought Well let's move on to yellow an...",
+      "intent_tags": [
+        "educational",
+        "controversial"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_029",
+      "start": 559.280029296875,
+      "end": 576.5599975585938,
+      "concept_label": "tutorial",
+      "concept_summary": "You're possibly going to do your bleeding yellow Yeah Right Yeah Yep That was on...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_030",
+      "start": 576.5599975585938,
+      "end": 594.3200073242188,
+      "concept_label": "explanation",
+      "concept_summary": "looks There we go I think this looks a lot more cleaner now just yellow and blac...",
+      "intent_tags": [
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_031",
+      "start": 594.3200073242188,
+      "end": 610.0,
+      "concept_label": "demo",
+      "concept_summary": "I don't know Nate This is a tough choice Look at this Let's remove the doors I w...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [
+        {
+          "time": 597.260009765625,
+          "duration": 3.0,
+          "query": "visual demonstration",
+          "reason": "Speech contains 'look at this'"
+        }
+      ],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_032",
+      "start": 610.0,
+      "end": 627.2999877929688,
+      "concept_label": "demo",
+      "concept_summary": "Right now Are you leaning a little more towards one color than the other or I do...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_033",
+      "start": 627.2999877929688,
+      "end": 660.0599975585938,
+      "concept_label": "twist",
+      "concept_summary": "like How does that look Well actually looks good Well let's take a look Not bad ...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_034",
+      "start": 660.0599975585938,
+      "end": 687.4400024414062,
+      "concept_label": "explanation",
+      "concept_summary": "but anyhow So I know you canceled the just just go absolute and the attack I was...",
+      "intent_tags": [
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_035",
+      "start": 687.4400024414062,
+      "end": 726.280029296875,
+      "concept_label": "tutorial",
+      "concept_summary": "to be the rear So the rear of this car is going to be like the absolute rear end...",
+      "intent_tags": [
+        "educational",
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_036",
+      "start": 726.280029296875,
+      "end": 727.1599731445312,
+      "concept_label": "outro",
+      "concept_summary": "the next one...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    }
+  ]
+}

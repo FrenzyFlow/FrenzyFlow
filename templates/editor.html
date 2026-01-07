@@ -1,0 +1,3258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clip Editor - Frenzy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-neutral-950: #050508;
+            --color-neutral-900: #0a0a10;
+            --color-neutral-850: #0f0f18;
+            --color-neutral-800: #14141f;
+            --color-neutral-700: #1a1a2e;
+            --color-neutral-600: #2a2a40;
+            --color-neutral-400: #6a6a85;
+            --color-neutral-300: #9a9ab5;
+            --color-neutral-200: #cacade;
+            --color-neutral-50: #fafaff;
+            
+            --color-cyan: #00D4FF;
+            --color-cyan-glow: rgba(0, 212, 255, 0.6);
+            --color-pink: #FF0080;
+            --color-pink-glow: rgba(255, 0, 128, 0.6);
+            
+            --gradient-brand: linear-gradient(135deg, var(--color-cyan) 0%, var(--color-pink) 100%);
+            --color-border-subtle: rgba(0, 212, 255, 0.1);
+            --color-border-default: rgba(0, 212, 255, 0.2);
+            
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            
+            --shadow-glow: 0 0 20px var(--color-cyan-glow);
+            --color-cyan-dark: #00A8CC;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--color-neutral-900);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-neutral-600);
+            border-radius: 4px;
+            border: 2px solid var(--color-neutral-900);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-cyan-dark);
+        }
+        
+        ::-webkit-scrollbar-corner {
+            background: var(--color-neutral-900);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-neutral-600) var(--color-neutral-900);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            background: var(--color-neutral-950);
+            color: var(--color-neutral-50);
+            min-height: 100vh;
+        }
+        
+        .editor-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            background: var(--color-neutral-900);
+            border-bottom: 1px solid var(--color-border-subtle);
+        }
+        
+        .editor-header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            color: var(--color-neutral-200);
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .back-btn:hover {
+            background: var(--color-neutral-800);
+            border-color: var(--color-cyan);
+        }
+        
+        .editor-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .editor-header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--color-border-default);
+            color: var(--color-neutral-200);
+        }
+        
+        .btn-ghost:hover {
+            background: var(--color-neutral-800);
+            border-color: var(--color-cyan);
+        }
+        
+        .btn-brand {
+            background: var(--gradient-brand);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .btn-brand:hover {
+            box-shadow: var(--shadow-glow);
+            transform: translateY(-1px);
+        }
+        
+        .btn-brand:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .editor-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 24px;
+            padding: 24px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 1200px) {
+            .editor-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .video-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .video-player-wrapper {
+            position: relative;
+            background: #000;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            aspect-ratio: 16/9;
+        }
+        
+        .video-player-wrapper.vertical {
+            aspect-ratio: 9/16;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .video-player {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .timeline-section {
+            background: var(--color-neutral-900);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            border: 1px solid var(--color-border-subtle);
+        }
+        
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .timeline-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-neutral-200);
+        }
+        
+        .timeline-time {
+            font-size: 13px;
+            color: var(--color-neutral-400);
+            font-family: monospace;
+        }
+        
+        .timeline-track {
+            position: relative;
+            height: 60px;
+            background: var(--color-neutral-800);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+        
+        .timeline-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: rgba(0, 212, 255, 0.15);
+            pointer-events: none;
+        }
+        
+        .timeline-clip-region {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.3) 0%, rgba(255, 0, 128, 0.2) 100%);
+            border: 2px solid var(--color-cyan);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+        
+        .timeline-handle {
+            position: absolute;
+            top: 0;
+            width: 12px;
+            height: 100%;
+            background: var(--color-cyan);
+            cursor: ew-resize;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: auto;
+        }
+        
+        .timeline-handle::after {
+            content: '';
+            width: 2px;
+            height: 20px;
+            background: white;
+            border-radius: 1px;
+        }
+        
+        .timeline-handle.start {
+            left: 0;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .timeline-handle.end {
+            right: 0;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .timeline-playhead {
+            position: absolute;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: white;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .timeline-playhead::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -5px;
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .trim-controls {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        
+        .trim-input-group {
+            flex: 1;
+        }
+        
+        .trim-label {
+            display: block;
+            font-size: 12px;
+            color: var(--color-neutral-400);
+            margin-bottom: 6px;
+        }
+        
+        .trim-input {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--color-neutral-800);
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            color: var(--color-neutral-50);
+            font-family: monospace;
+            font-size: 14px;
+        }
+        
+        .trim-input:focus {
+            outline: none;
+            border-color: var(--color-cyan);
+        }
+        
+        .controls-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .panel {
+            background: var(--color-neutral-900);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            border: 1px solid var(--color-border-subtle);
+        }
+        
+        .panel-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+            transition: opacity 0.2s;
+        }
+        
+        .panel-title:hover {
+            opacity: 0.8;
+        }
+        
+        .panel-title .collapse-icon {
+            margin-left: auto;
+            transition: transform 0.3s ease;
+            color: var(--color-neutral-400);
+        }
+        
+        .panel.collapsed .panel-title .collapse-icon {
+            transform: rotate(-90deg);
+        }
+        
+        .panel.collapsed .panel-title {
+            margin-bottom: 0;
+        }
+        
+        .panel-content {
+            max-height: 1000px;
+            overflow: hidden;
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            opacity: 1;
+        }
+        
+        .panel.collapsed .panel-content {
+            max-height: 0;
+            opacity: 0;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .tooltip-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--color-neutral-700);
+            color: var(--color-neutral-400);
+            font-size: 10px;
+            cursor: help;
+            margin-left: 4px;
+            position: relative;
+        }
+        
+        .tooltip-icon:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 6px 10px;
+            background: var(--color-neutral-800);
+            border: 1px solid var(--color-border-default);
+            border-radius: 6px;
+            font-size: 11px;
+            color: var(--color-neutral-200);
+            white-space: nowrap;
+            z-index: 1000;
+            margin-bottom: 4px;
+            max-width: 200px;
+            white-space: normal;
+            text-align: center;
+        }
+        
+        .panel-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-brand);
+            border-radius: 4px;
+        }
+        
+        .transcript-textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 14px;
+            background: var(--color-neutral-800);
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            color: var(--color-neutral-50);
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+        }
+        
+        .transcript-textarea:focus {
+            outline: none;
+            border-color: var(--color-cyan);
+        }
+        
+        .caption-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .option-label {
+            font-size: 13px;
+            color: var(--color-neutral-300);
+        }
+        
+        .select-input {
+            padding: 8px 12px;
+            background: var(--color-neutral-800);
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            color: var(--color-neutral-50);
+            font-size: 13px;
+            min-width: 140px;
+        }
+        
+        .select-input:focus {
+            outline: none;
+            border-color: var(--color-cyan);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--color-neutral-700);
+            border-radius: 24px;
+            transition: 0.3s;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+        
+        .toggle-switch input:checked + .toggle-slider {
+            background: var(--gradient-brand);
+        }
+        
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(20px);
+        }
+        
+        .regenerate-btn {
+            width: 100%;
+            margin-top: 16px;
+        }
+        
+        .clip-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .info-item {
+            padding: 12px;
+            background: var(--color-neutral-800);
+            border-radius: var(--radius-md);
+        }
+        
+        .info-label {
+            font-size: 11px;
+            color: var(--color-neutral-400);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        
+        .info-value {
+            font-size: 16px;
+            font-weight: 600;
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 14px 20px;
+            background: var(--color-neutral-800);
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            color: var(--color-neutral-50);
+            font-size: 14px;
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.success {
+            border-color: #00FF88;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 212, 255, 0.05));
+        }
+        
+        .toast.error {
+            border-color: #FF3366;
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.1), rgba(255, 0, 128, 0.05));
+        }
+        
+        .toast.info {
+            border-color: var(--color-cyan);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(0, 212, 255, 0.05));
+        }
+        
+        .timeline-track {
+            cursor: pointer;
+        }
+        
+        .timeline-track:active {
+            cursor: grabbing;
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .loading-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid var(--color-neutral-700);
+            border-top-color: var(--color-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            font-size: 14px;
+            color: var(--color-neutral-300);
+        }
+        
+        /* ============================================
+           MOBILE RESPONSIVE STYLES
+           ============================================ */
+        @media (max-width: 768px) {
+            .editor-header {
+                padding: 12px 16px;
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+            
+            .editor-header-left {
+                justify-content: space-between;
+            }
+            
+            .editor-header-right {
+                justify-content: stretch;
+                width: 100%;
+            }
+            
+            .editor-header-right .btn {
+                flex: 1;
+                justify-content: center;
+            }
+            
+            .editor-title {
+                font-size: 16px;
+            }
+            
+            .editor-container {
+                padding: 16px;
+                gap: 16px;
+            }
+            
+            .video-player-wrapper.vertical {
+                max-width: 100%;
+            }
+            
+            .timeline-section {
+                padding: 16px;
+            }
+            
+            .timeline-track {
+                height: 50px;
+            }
+            
+            .controls-panel {
+                padding: 16px;
+            }
+            
+            .panel-section {
+                padding: 12px;
+            }
+            
+            .aspect-buttons {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+            }
+            
+            .aspect-btn {
+                padding: 8px;
+                font-size: 11px;
+                min-height: 40px;
+            }
+            
+            .caption-list {
+                max-height: 200px;
+            }
+            
+            .voiceover-section {
+                flex-direction: column;
+            }
+            
+            .voice-select, .voiceover-btn {
+                width: 100%;
+            }
+            
+            .btn {
+                min-height: 44px;
+            }
+            
+            .btn-sm {
+                min-height: 36px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .editor-header {
+                padding: 10px 12px;
+            }
+            
+            .back-btn {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+            
+            .editor-title {
+                font-size: 14px;
+            }
+            
+            .editor-container {
+                padding: 12px;
+            }
+            
+            .timeline-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .aspect-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .caption-item {
+                padding: 10px;
+            }
+            
+            .caption-text {
+                font-size: 13px;
+            }
+            
+            .caption-time {
+                font-size: 11px;
+            }
+            
+            .panel-title {
+                font-size: 13px;
+            }
+        }
+        
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .btn,
+            .back-btn,
+            .aspect-btn,
+            .caption-item,
+            .style-btn,
+            select,
+            input {
+                min-height: 44px;
+            }
+            
+            .timeline-track {
+                height: 60px;
+            }
+            
+            .timeline-handle {
+                width: 20px;
+            }
+        }
+        
+        /* Prevent horizontal overflow */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+        
+        video, img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* ============================================
+           STICKY ACTION BAR
+           ============================================ */
+        .sticky-action-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(135deg, var(--color-neutral-900) 0%, var(--color-neutral-850) 100%);
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-lg);
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .sticky-action-bar .btn {
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .sticky-action-bar .btn-render {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+        }
+        
+        .sticky-action-bar .btn-render:hover {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        /* ============================================
+           SECTION HEADERS
+           ============================================ */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--color-border-subtle);
+        }
+        
+        .section-header h3 {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-neutral-400);
+            margin: 0;
+        }
+        
+        .section-header .section-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.6;
+        }
+        
+        /* ============================================
+           PANEL IMPROVEMENTS
+           ============================================ */
+        .panel {
+            background: var(--color-neutral-900);
+            border: 1px solid var(--color-border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .panel.feature-locked {
+            position: relative;
+            opacity: 0.7;
+        }
+        
+        .panel.feature-locked::after {
+            content: 'UPGRADE TO UNLOCK';
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #FF0080, #00D4FF);
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 12px;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .panel.feature-locked .regenerate-btn,
+        .panel.feature-locked button[data-locked="true"] {
+            pointer-events: none;
+            opacity: 0.5;
+            transition: border-color 0.2s;
+        }
+        
+        .panel:hover {
+            border-color: var(--color-border-default);
+        }
+        
+        .panel.collapsed {
+            padding-bottom: 16px;
+        }
+        
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-neutral-200);
+            cursor: pointer;
+            user-select: none;
+            margin-bottom: 16px;
+        }
+        
+        .panel.collapsed .panel-title {
+            margin-bottom: 0;
+        }
+        
+        .panel-badge {
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .panel-badge.free {
+            background: linear-gradient(135deg, #10B981, #059669);
+            color: white;
+        }
+        
+        .panel-badge.pro {
+            background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+            color: white;
+        }
+        
+        .panel-badge.ai {
+            background: var(--gradient-brand);
+            color: white;
+        }
+        
+        /* Applied Edits Panel */
+        .applied-edits-panel {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(255, 0, 128, 0.05) 100%);
+            border-color: var(--color-cyan);
+        }
+        
+        /* Mobile sticky bar */
+        @media (max-width: 1200px) {
+            .sticky-action-bar {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                top: auto;
+                border-radius: 0;
+                border-left: none;
+                border-right: none;
+                border-bottom: none;
+                margin: 0;
+                padding: 12px 16px;
+                padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+            }
+            
+            .controls-section {
+                padding-bottom: 80px;
+            }
+        }
+        
+        /* ============================================
+           ENHANCED MOBILE STYLES FOR CLIP EDITOR
+           ============================================ */
+        @media (max-width: 768px) {
+            .editor-container {
+                padding: 12px;
+                gap: 12px;
+            }
+            
+            /* Sticky action bar full width buttons */
+            .sticky-action-bar {
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 10px 12px;
+                padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+            }
+            
+            .sticky-action-bar .btn {
+                flex: 1;
+                min-width: 80px;
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+            
+            /* Panel sections - more breathing room */
+            .panel-section {
+                padding: 14px;
+                margin-bottom: 12px;
+            }
+            
+            .panel-title {
+                font-size: 14px;
+                margin-bottom: 12px;
+            }
+            
+            /* Speed control slider */
+            .speed-control input[type="range"] {
+                width: 100%;
+            }
+            
+            /* VFX effects grid */
+            .vfx-categories,
+            .effect-categories {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            
+            .vfx-category-btn,
+            .effect-category-btn {
+                flex: 1;
+                min-width: calc(50% - 6px);
+                padding: 8px;
+                font-size: 12px;
+            }
+            
+            /* Applied edits panel */
+            .applied-edits-list {
+                max-height: 150px;
+                overflow-y: auto;
+            }
+            
+            .edit-item {
+                padding: 8px;
+                font-size: 13px;
+            }
+            
+            /* Controls panel scrollable */
+            .controls-section {
+                max-height: none;
+                overflow-y: visible;
+                padding-bottom: 100px;
+            }
+            
+            .controls-panel {
+                padding: 12px;
+            }
+            
+            /* Video player wrapper */
+            .video-player-wrapper {
+                border-radius: 8px;
+            }
+            
+            /* Timeline section compact */
+            .timeline-section {
+                padding: 12px;
+            }
+            
+            .timeline-track {
+                height: 40px;
+            }
+            
+            /* Frenzy mode toggle */
+            .frenzy-toggle,
+            .smart-vfx-toggle {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .frenzy-toggle label,
+            .smart-vfx-toggle label {
+                font-size: 13px;
+            }
+            
+            /* Intensity slider */
+            .intensity-slider {
+                width: 100%;
+            }
+            
+            /* Logo/watermark section */
+            .logo-controls {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .logo-position-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 4px;
+            }
+            
+            .logo-position-btn {
+                padding: 8px;
+                font-size: 11px;
+            }
+            
+            /* Select dropdowns */
+            select {
+                width: 100%;
+                padding: 10px;
+                font-size: 14px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .sticky-action-bar .btn {
+                min-width: 70px;
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+            
+            .sticky-action-bar .btn svg {
+                width: 14px;
+                height: 14px;
+            }
+            
+            .panel-section {
+                padding: 12px;
+            }
+            
+            .vfx-category-btn,
+            .effect-category-btn {
+                min-width: 100%;
+            }
+            
+            .video-player-wrapper.vertical {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="editor-header">
+        <div class="editor-header-left">
+            <button class="back-btn" onclick="goBack()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Clips
+            </button>
+            <h1 class="editor-title">Clip Editor</h1>
+        </div>
+        <div class="editor-header-right">
+            <span style="font-size: 12px; color: var(--color-neutral-400);">Use the sidebar to edit your clip</span>
+        </div>
+    </header>
+    
+    <div class="editor-container">
+        <div class="video-section">
+            <div class="video-player-wrapper" id="videoWrapper">
+                {% if clip_file_exists %}
+                <video 
+                    class="video-player" 
+                    id="clipVideo"
+                    src="/clips/{{ clip.file_path | replace('clips/', '') }}"
+                    controls
+                ></video>
+                <!-- Preview Overlay for live edit previews -->
+                <div id="previewOverlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 10;">
+                    <img id="logoPreviewOverlay" style="position: absolute; display: none; max-width: 25%; max-height: 25%; object-fit: contain;" />
+                </div>
+                {% else %}
+                <div class="video-missing" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; background: var(--color-neutral-800); padding: 40px; text-align: center;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--color-neutral-400)" stroke-width="1.5" style="margin-bottom: 16px;">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <h3 style="color: var(--color-neutral-200); margin-bottom: 8px;">Clip File Missing</h3>
+                    <p style="color: var(--color-neutral-400); font-size: 14px; margin-bottom: 20px;">The video file for this clip was not found.</p>
+                    {% if video_file_exists %}
+                    <button class="btn btn-brand" onclick="regenerateClip()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 4v6h-6M1 20v-6h6"/>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                        </svg>
+                        Regenerate Clip
+                    </button>
+                    {% else %}
+                    <p style="color: var(--color-pink); font-size: 13px;">Source video is also missing. This clip cannot be regenerated.</p>
+                    {% endif %}
+                </div>
+                <video class="video-player" id="clipVideo" style="display: none;"></video>
+                {% endif %}
+            </div>
+            
+            <div class="timeline-section">
+                <div class="timeline-header">
+                    <span class="timeline-title">Clip Timeline</span>
+                    <span class="timeline-time" id="currentTime">00:00 / {{ "%.1f"|format(clip.duration or 0) }}s</span>
+                </div>
+                
+                <div class="timeline-track" id="timelineTrack">
+                    <div class="timeline-progress" id="timelineProgress"></div>
+                    <div class="timeline-clip-region" id="clipRegion">
+                        <div class="timeline-handle start" id="handleStart"></div>
+                        <div class="timeline-handle end" id="handleEnd"></div>
+                    </div>
+                    <div class="timeline-playhead" id="playhead"></div>
+                </div>
+                
+                <div class="trim-controls">
+                    <div class="trim-input-group">
+                        <label class="trim-label">Start Time (seconds)</label>
+                        <input type="number" class="trim-input" id="startTime" value="{{ clip.start_time or 0 }}" step="0.1" min="0">
+                    </div>
+                    <div class="trim-input-group">
+                        <label class="trim-label">End Time (seconds)</label>
+                        <input type="number" class="trim-input" id="endTime" value="{{ clip.end_time or 0 }}" step="0.1" min="0">
+                    </div>
+                    <div class="trim-input-group">
+                        <label class="trim-label">Duration</label>
+                        <input type="text" class="trim-input" id="duration" value="{{ '%.1f'|format(clip.duration or 0) }}s" readonly style="background: var(--color-neutral-700);">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls-section">
+            <div class="sticky-action-bar">
+                <button class="btn btn-ghost" id="saveBtn" onclick="saveChanges()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                        <polyline points="17 21 17 13 7 13 7 21"/>
+                        <polyline points="7 3 7 8 15 8"/>
+                    </svg>
+                    Save
+                </button>
+                <button class="btn btn-render" onclick="renderAllEdits()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                    Render
+                </button>
+                {% if clip_file_exists %}
+                <a href="/clips/{{ clip.file_path | replace('clips/', '') }}" class="btn btn-brand" download style="text-decoration: none;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Download
+                </a>
+                {% endif %}
+            </div>
+            
+            <div class="section-header">
+                <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                <h3>Essential</h3>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-title" onclick="togglePanel('clipInfoPanel')" style="cursor: default; margin-bottom: 0;">
+                    <span class="panel-icon">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </span>
+                    Clip #{{ clip.id }}
+                    <span style="margin-left: auto; font-size: 12px; font-weight: 400; color: var(--color-neutral-400);">Score: {{ clip.hook_score or 'N/A' }}</span>
+                </div>
+            </div>
+            
+            <div class="panel" id="transcriptPanel">
+                <div class="panel-title" onclick="togglePanel('transcriptPanel')">
+                    <span class="panel-icon">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </span>
+                    Transcript
+                    <svg class="collapse-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="panel-content">
+                    <textarea class="transcript-textarea" id="transcriptText" placeholder="Enter or edit the transcript for this clip...">{{ clip.transcript_text or '' }}</textarea>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-title">
+                    <span class="panel-icon">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                            <line x1="7" y1="2" x2="7" y2="22"/>
+                            <line x1="17" y1="2" x2="17" y2="22"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <line x1="2" y1="7" x2="7" y2="7"/>
+                            <line x1="2" y1="17" x2="7" y2="17"/>
+                            <line x1="17" y1="17" x2="22" y2="17"/>
+                            <line x1="17" y1="7" x2="22" y2="7"/>
+                        </svg>
+                    </span>
+                    Caption Settings
+                </div>
+                <div class="caption-actions" style="display: flex; gap: 8px; margin-bottom: 16px;">
+                    <button class="btn btn-brand" onclick="autoGenerateCaptions()" style="flex: 1; padding: 10px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2a10 10 0 0 1 0 20 10 10 0 0 1 0-20"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        Auto-Add Captions
+                    </button>
+                    <button class="btn btn-ghost" onclick="toggleManualCaptions()" style="flex: 1; padding: 10px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 20h9"/>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                        </svg>
+                        Add Manually
+                    </button>
+                </div>
+                <div class="caption-options">
+                    <div class="option-row">
+                        <span class="option-label">Caption Style</span>
+                        <select class="select-input" id="captionStyle">
+                            <option value="modern">Modern</option>
+                            <option value="classic">Classic</option>
+                            <option value="bold">Bold</option>
+                            <option value="minimal">Minimal</option>
+                            <option value="karaoke">Karaoke</option>
+                        </select>
+                    </div>
+                    <div class="option-row">
+                        <span class="option-label">Aspect Ratio</span>
+                        <select class="select-input" id="aspectRatio">
+                            <option value="original">Original</option>
+                            <option value="16:9">16:9 (Landscape)</option>
+                            <option value="9:16">9:16 (Vertical)</option>
+                            <option value="1:1">1:1 (Square)</option>
+                            <option value="4:5">4:5 (Instagram)</option>
+                        </select>
+                    </div>
+                    <div class="option-row">
+                        <span class="option-label">Animated Captions</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="animatedCaptions" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <button class="btn btn-brand regenerate-btn" onclick="regenerateClip()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6M1 20v-6h6"/>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                    </svg>
+                    Regenerate Clip
+                </button>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-title">
+                    <span class="panel-icon" style="background: linear-gradient(135deg, #FF0080, #00D4FF);">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="23"/>
+                            <line x1="8" y1="23" x2="16" y2="23"/>
+                        </svg>
+                    </span>
+                    AI Voice
+                </div>
+                <div class="caption-options">
+                    <div class="option-row">
+                        <span class="option-label">Select Voice</span>
+                        <select class="select-input" id="voiceSelect" style="min-width: 180px;">
+                            <option value="">Loading voices...</option>
+                        </select>
+                    </div>
+                    <div style="margin-top: 12px;">
+                        <audio id="voicePreview" controls style="width: 100%; height: 40px; border-radius: 8px; display: none;"></audio>
+                    </div>
+                </div>
+                <button class="btn btn-brand regenerate-btn" onclick="generateVoiceover()" style="background: linear-gradient(135deg, #FF0080 0%, #00D4FF 100%);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                        <line x1="12" y1="19" x2="12" y2="23"/>
+                        <line x1="8" y1="23" x2="16" y2="23"/>
+                    </svg>
+                    Generate Voiceover Only
+                </button>
+                <button class="btn btn-ghost regenerate-btn" onclick="regenerateClip(true)" style="margin-top: 8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 4v6h-6M1 20v-6h6"/>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                    </svg>
+                    Regenerate Clip + Voice
+                </button>
+                <div id="voiceoverResult" style="margin-top: 12px; display: none;">
+                    <div style="font-size: 13px; color: var(--color-neutral-300); margin-bottom: 8px;">Generated Voiceover:</div>
+                    <audio id="voiceoverAudio" controls style="width: 100%; height: 40px; border-radius: 8px;"></audio>
+                    <a id="voiceoverDownload" href="#" class="btn btn-ghost" style="margin-top: 8px; width: 100%; justify-content: center;" download>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Download Voiceover
+                    </a>
+                </div>
+            </div>
+            
+            <div class="panel" id="logoPanel">
+                <div class="panel-title">
+                    <span class="panel-icon" style="background: linear-gradient(135deg, #00D4FF, #FF0080);">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                    </span>
+                    Custom Logo
+                    <span class="pro-badge" style="margin-left: auto; font-size: 10px; padding: 2px 6px; background: linear-gradient(135deg, #FF0080, #00D4FF); border-radius: 4px; color: white;">PRO</span>
+                </div>
+                <div class="caption-options">
+                    <div id="logoPreviewContainer" style="display: none; margin-bottom: 12px; text-align: center;">
+                        <img id="logoPreview" src="" alt="Custom Logo" style="max-width: 120px; max-height: 60px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+                        <button class="btn btn-ghost" onclick="deleteCustomLogo()" style="margin-left: 8px; padding: 4px 8px; font-size: 11px;">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"/>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            </svg>
+                            Remove
+                        </button>
+                    </div>
+                    <div id="logoUploadContainer">
+                        <input type="file" id="logoUpload" accept="image/png,image/jpeg,image/webp" style="display: none;" onchange="uploadCustomLogo(event)">
+                        <button class="btn btn-ghost" onclick="document.getElementById('logoUpload').click()" style="width: 100%; justify-content: center;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            Upload Logo (PNG, JPG)
+                        </button>
+                        <p style="font-size: 11px; color: var(--color-neutral-500); margin-top: 8px; text-align: center;">
+                            Recommended: Transparent PNG, 200x100px
+                        </p>
+                    </div>
+                    <div class="option-row" style="margin-top: 12px;">
+                        <span class="option-label">Logo Position</span>
+                        <select class="select-input" id="logoPosition">
+                            <option value="top-right">Top Right</option>
+                            <option value="top-left">Top Left</option>
+                            <option value="bottom-right">Bottom Right</option>
+                            <option value="bottom-left">Bottom Left</option>
+                        </select>
+                    </div>
+                    <div class="option-row">
+                        <span class="option-label">Logo Size</span>
+                        <select class="select-input" id="logoSize">
+                            <option value="small">Small (8%)</option>
+                            <option value="medium" selected>Medium (15%)</option>
+                            <option value="large">Large (25%)</option>
+                        </select>
+                    </div>
+                    <p id="logoStatus" style="font-size: 11px; color: var(--color-neutral-500); margin-top: 8px; display: none;"></p>
+                </div>
+                <button class="btn btn-brand regenerate-btn" id="applyLogoBtn" onclick="applyLogo()" style="background: linear-gradient(135deg, #00D4FF 0%, #FF0080 100%); display: none;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <polyline points="21 15 16 10 5 21"/>
+                    </svg>
+                    Apply Logo
+                </button>
+            </div>
+            
+            <div class="panel" id="frenzyPanel">
+                <div class="panel-title">
+                    <span class="panel-icon" style="background: linear-gradient(135deg, #FF0080, #00D4FF);">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                    </span>
+                    Frenzy Mode
+                    <span class="pro-badge" style="margin-left: auto; font-size: 10px; padding: 2px 6px; background: linear-gradient(135deg, #FF0080, #00D4FF); border-radius: 4px; color: white;">PRO</span>
+                </div>
+                <div class="caption-options">
+                    <p style="font-size: 12px; color: var(--color-neutral-400); margin-bottom: 12px;">
+                        AI-powered beat-synced effects: zoom pulses, flash drops, color boost
+                    </p>
+                    <div class="option-row">
+                        <span class="option-label">Zoom on Beats</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="frenzyZoom" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="option-row">
+                        <span class="option-label">Flash on Drops</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="frenzyFlash" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="option-row">
+                        <span class="option-label">Color Boost</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="frenzyColor" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <button class="btn btn-brand regenerate-btn" onclick="applyFrenzyMode()" style="background: linear-gradient(135deg, #FF0080 0%, #00D4FF 100%);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    Apply Frenzy Effects
+                </button>
+                <div id="frenzyResult" style="margin-top: 12px; display: none;">
+                    <div style="font-size: 13px; color: var(--color-cyan); margin-bottom: 4px;">
+                        <span id="frenzyTempo">120 BPM</span> | <span id="frenzyMood">Energetic</span>
+                    </div>
+                    <div style="font-size: 12px; color: var(--color-neutral-400);">
+                        <span id="frenzyBeats">0</span> beats synced, <span id="frenzyDrops">0</span> drops detected
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-header" style="margin-top: 20px;">
+                <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+                <h3>Enhancements</h3>
+            </div>
+            
+            <div class="panel collapsed" id="speedPanel">
+                <div class="panel-title" onclick="togglePanel('speedPanel')">
+                    <span class="panel-icon" style="background: linear-gradient(135deg, #00D4FF, #8B5CF6);">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </span>
+                    Speed Control
+                    <svg class="collapse-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="panel-content">
+                <div class="caption-options">
+                    <div class="option-row">
+                        <span class="option-label">Playback Speed</span>
+                        <select class="select-input" id="speedSelect">
+                            <option value="0.25">0.25x (4x Slower)</option>
+                            <option value="0.5">0.5x (Half Speed)</option>
+                            <option value="0.75">0.75x (Slow)</option>
+                            <option value="1.0" selected>1.0x (Normal)</option>
+                            <option value="1.5">1.5x (Fast)</option>
+                            <option value="2.0">2.0x (Double)</option>
+                            <option value="3.0">3.0x (Triple)</option>
+                            <option value="4.0">4.0x (Max Speed)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-ghost regenerate-btn" onclick="applySpeedChange()" style="margin-top: 8px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    Apply Speed Change
+                </button>
+                </div>
+            </div>
+            
+            <div class="panel" id="editsPanel">
+                <div class="panel-title">
+                    <span class="panel-icon" style="background: linear-gradient(135deg, #6366F1, #8B5CF6);">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                            <path d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </span>
+                    Applied Edits
+                    <span id="editsCount" style="margin-left: auto; font-size: 11px; color: var(--color-neutral-400);">0 edits</span>
+                </div>
+                <div id="editsList" class="edits-list" style="max-height: 200px; overflow-y: auto; margin-bottom: 12px;">
+                    <p style="font-size: 12px; color: var(--color-neutral-500); text-align: center; padding: 16px;">No edits applied yet</p>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-ghost" onclick="renderClip()" style="flex: 1; font-size: 12px; padding: 8px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                        Render
+                    </button>
+                    <button class="btn btn-ghost" onclick="revertToOriginal()" style="flex: 1; font-size: 12px; padding: 8px; color: var(--color-pink);">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                        </svg>
+                        Revert
+                    </button>
+                </div>
+            </div>
+            
+            <div class="panel collapsed" id="vfxPanel">
+                <div class="panel-title" onclick="togglePanel('vfxPanel')">
+                    <span class="panel-icon" style="background: linear-gradient(135deg, #8B5CF6, #EC4899);">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                    </span>
+                    VFX Effects
+                    <span class="panel-badge free">FREE</span>
+                    <svg class="collapse-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="panel-content">
+                <div class="caption-options">
+                    <p style="font-size: 12px; color: var(--color-neutral-400); margin-bottom: 12px;">
+                        Hollywood & Anime style effects - No API credits needed
+                    </p>
+                    <div class="option-row">
+                        <span class="option-label">Category</span>
+                        <select class="select-input" id="vfxCategory" onchange="updateVfxEffects()">
+                            <option value="cinematic">Cinematic</option>
+                            <option value="anime">Anime</option>
+                            <option value="lighting">Lighting</option>
+                            <option value="motion">Motion</option>
+                            <option value="energy">Energy</option>
+                        </select>
+                    </div>
+                    <div class="option-row">
+                        <span class="option-label">Effect</span>
+                        <select class="select-input" id="vfxEffect">
+                            <option value="cyberpunk">Cyberpunk</option>
+                            <option value="teal_orange">Teal & Orange</option>
+                            <option value="film_noir">Film Noir</option>
+                            <option value="film_grain">Film Grain</option>
+                        </select>
+                    </div>
+                    <div class="option-row">
+                        <span class="option-label">Intensity</span>
+                        <select class="select-input" id="vfxIntensity">
+                            <option value="0.3">Subtle (30%)</option>
+                            <option value="0.5">Medium (50%)</option>
+                            <option value="0.7" selected>Strong (70%)</option>
+                            <option value="1.0">Maximum (100%)</option>
+                        </select>
+                    </div>
+                    <div class="option-row">
+                        <span class="option-label">Beat Sync</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="vfxBeatSync">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <button class="btn btn-brand regenerate-btn" onclick="applyVfxEffect()" style="background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    Apply Effect
+                </button>
+                </div>
+            </div>
+            
+            <div class="panel collapsed" id="smartVfxPanel">
+                <div class="panel-title" onclick="togglePanel('smartVfxPanel')">
+                    <span class="panel-icon" style="background: linear-gradient(135deg, #F59E0B, #EF4444);">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </span>
+                    Smart VFX
+                    <span class="panel-badge ai">AI</span>
+                    <svg class="collapse-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="panel-content">
+                    <div class="caption-options">
+                        <p style="font-size: 12px; color: var(--color-neutral-400); margin-bottom: 12px;">
+                            AI auto-detects moments and applies contextual effects
+                        </p>
+                        <div id="smartVfxAnalysis" style="display: none; margin-bottom: 12px; padding: 10px; background: rgba(245, 158, 11, 0.1); border-radius: 8px; border: 1px solid rgba(245, 158, 11, 0.3);">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                                <span style="font-size: 11px; color: var(--color-neutral-400);">Content Type</span>
+                                <span id="smartVfxContentType" style="font-size: 11px; color: #F59E0B; font-weight: 600;">--</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                                <span style="font-size: 11px; color: var(--color-neutral-400);">Detected Events</span>
+                                <span id="smartVfxEvents" style="font-size: 11px; color: #F59E0B; font-weight: 600;">--</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="font-size: 11px; color: var(--color-neutral-400);">Suggested Effects</span>
+                                <span id="smartVfxSuggested" style="font-size: 11px; color: #F59E0B; font-weight: 600;">--</span>
+                            </div>
+                        </div>
+                        <div class="option-row">
+                            <span class="option-label">Intensity<span class="tooltip-icon" data-tooltip="Controls how strong the effects appear. Subtle for professional content, Maximum for high-energy videos.">?</span></span>
+                            <select class="select-input" id="smartVfxIntensity">
+                                <option value="0.3">Subtle (30%)</option>
+                                <option value="0.5">Medium (50%)</option>
+                                <option value="0.7" selected>Strong (70%)</option>
+                                <option value="1.0">Maximum (100%)</option>
+                            </select>
+                        </div>
+                        <div class="option-row" style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                            <span class="option-label">Effect Categories<span class="tooltip-icon" data-tooltip="Choose which types of effects to apply. Uncheck categories you don't want.">?</span></span>
+                            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                <label style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--color-neutral-300);" title="Highlights faces and key subjects with glow effects">
+                                    <input type="checkbox" id="smartVfxFocus" checked style="width: 14px; height: 14px;"> Focus
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--color-neutral-300);" title="Beat-synced zoom pulses and flash effects">
+                                    <input type="checkbox" id="smartVfxEnergy" checked style="width: 14px; height: 14px;"> Energy
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--color-neutral-300);" title="Camera shake and motion blur on high-action moments">
+                                    <input type="checkbox" id="smartVfxMotion" checked style="width: 14px; height: 14px;"> Motion
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--color-neutral-300);" title="Color grading and atmospheric effects based on video mood">
+                                    <input type="checkbox" id="smartVfxAtmosphere" checked style="width: 14px; height: 14px;"> Mood
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 12px;">
+                        <button class="btn btn-ghost" onclick="analyzeSmartVfx()" style="flex: 1; font-size: 12px; padding: 8px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="M21 21l-4.35-4.35"/>
+                            </svg>
+                            Analyze
+                        </button>
+                        <button class="btn btn-brand" onclick="applySmartVfx()" style="flex: 1; font-size: 12px; padding: 8px; background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                            Apply AI VFX
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel collapsed" id="audioPanel">
+                <div class="panel-title" onclick="togglePanel('audioPanel')">
+                    <span class="panel-icon" style="background: linear-gradient(135deg, #10B981, #059669);">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+                            <path d="M9 18V5l12-2v13"/>
+                            <circle cx="6" cy="18" r="3"/>
+                            <circle cx="18" cy="16" r="3"/>
+                        </svg>
+                    </span>
+                    Background Music
+                    <span class="panel-badge free">FREE</span>
+                    <svg class="collapse-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+                <div class="panel-content">
+                <div class="caption-options">
+                    <p style="font-size: 12px; color: var(--color-neutral-400); margin-bottom: 12px;">
+                        Add music from YouTube, SoundCloud, or any URL
+                    </p>
+                    <div class="option-row" style="flex-direction: column; align-items: stretch; gap: 8px;">
+                        <span class="option-label">Audio URL</span>
+                        <input type="text" class="trim-input" id="audioUrl" placeholder="https://youtube.com/watch?v=..." style="width: 100%;">
+                    </div>
+                    <div class="option-row">
+                        <span class="option-label">Music Volume</span>
+                        <select class="select-input" id="audioVolume">
+                            <option value="0.2">Subtle (20%)</option>
+                            <option value="0.3" selected>Normal (30%)</option>
+                            <option value="0.5">Prominent (50%)</option>
+                            <option value="0.7">Loud (70%)</option>
+                        </select>
+                    </div>
+                    <div class="option-row">
+                        <span class="option-label">Original Audio</span>
+                        <select class="select-input" id="originalVolume">
+                            <option value="1.0" selected>Full (100%)</option>
+                            <option value="0.7">Reduced (70%)</option>
+                            <option value="0.5">Half (50%)</option>
+                            <option value="0.0">Muted (0%)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-brand regenerate-btn" onclick="addAudioFromUrl()" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18V5l12-2v13"/>
+                        <circle cx="6" cy="18" r="3"/>
+                        <circle cx="18" cy="16" r="3"/>
+                    </svg>
+                    Add Music
+                </button>
+                
+                <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-neutral-700);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span class="option-label" style="font-weight: 600;">My Music Library</span>
+                        <button class="btn btn-ghost" onclick="loadMusicLibrary()" style="padding: 4px 8px; font-size: 11px;">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 4v6h-6M1 20v-6h6M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+                            </svg>
+                            Refresh
+                        </button>
+                    </div>
+                    <div id="musicLibrary" style="max-height: 200px; overflow-y: auto;">
+                        <p style="font-size: 11px; color: var(--color-neutral-500); text-align: center; padding: 16px;">
+                            Loading your music...
+                        </p>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <div class="loading-text" id="loadingText">Processing...</div>
+    </div>
+    
+    <div class="toast" id="toast"></div>
+    
+    <script>
+        // CSRF Token Helper - Get token from SeaSurf cookie for secure API calls
+        function getCSRFToken() {
+            const name = '_csrf_token=';
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name)) {
+                    return cookie.substring(name.length);
+                }
+            }
+            return '';
+        }
+        
+        // Secure fetch wrapper that automatically includes CSRF token
+        async function secureFetch(url, options = {}) {
+            const csrfToken = getCSRFToken();
+            const headers = {
+                ...(options.headers || {}),
+            };
+            
+            // Add CSRF token for non-GET requests
+            const method = (options.method || 'GET').toUpperCase();
+            if (method !== 'GET' && method !== 'HEAD' && csrfToken) {
+                headers['X-CSRFToken'] = csrfToken;
+            }
+            
+            return fetch(url, { ...options, headers });
+        }
+        
+        // Tier-based feature gating
+        const userTier = '{{ user_tier | default("free") }}';
+        const tierFeatures = {{ tier_features | tojson | safe if tier_features else '{}' }};
+        
+        function isFeatureAllowed(feature) {
+            if (!tierFeatures || Object.keys(tierFeatures).length === 0) return true;
+            return tierFeatures[feature] === true || tierFeatures[feature] === 'all';
+        }
+        
+        function showUpgradePrompt(featureName, requiredTier) {
+            const tierName = requiredTier || 'Starter';
+            showToast(`${featureName} requires ${tierName} plan or higher. Upgrade to unlock!`, 'warning');
+        }
+        
+        function gateFeature(feature, featureName, requiredTier) {
+            if (!isFeatureAllowed(feature)) {
+                showUpgradePrompt(featureName, requiredTier);
+                return false;
+            }
+            return true;
+        }
+        
+        function initTierGating() {
+            // Disable/lock features based on tier
+            if (!isFeatureAllowed('frenzy_mode')) {
+                const frenzyPanel = document.getElementById('frenzyPanel');
+                if (frenzyPanel) {
+                    frenzyPanel.classList.add('feature-locked');
+                    const btn = frenzyPanel.querySelector('.regenerate-btn');
+                    if (btn) btn.setAttribute('data-locked', 'true');
+                }
+            }
+            
+            if (!isFeatureAllowed('speed_control')) {
+                const speedPanel = document.getElementById('speedPanel');
+                if (speedPanel) {
+                    speedPanel.classList.add('feature-locked');
+                    const btn = speedPanel.querySelector('.regenerate-btn');
+                    if (btn) btn.setAttribute('data-locked', 'true');
+                }
+            }
+            
+            if (!isFeatureAllowed('smart_vfx')) {
+                const smartVfxPanel = document.getElementById('smartVfxPanel');
+                if (smartVfxPanel) {
+                    smartVfxPanel.classList.add('feature-locked');
+                }
+            }
+            
+            if (!isFeatureAllowed('ai_music')) {
+                const audioPanel = document.getElementById('audioPanel');
+                if (audioPanel) {
+                    const genBtn = audioPanel.querySelector('[onclick*="generateAIMusic"]');
+                    if (genBtn) genBtn.setAttribute('data-locked', 'true');
+                }
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', initTierGating);
+        
+        function togglePanel(panelId) {
+            const panel = document.getElementById(panelId);
+            if (panel) {
+                panel.classList.toggle('collapsed');
+                localStorage.setItem('panel_' + panelId, panel.classList.contains('collapsed') ? 'collapsed' : 'expanded');
+            }
+        }
+        
+        function initCollapsiblePanels() {
+            const advancedPanels = ['smartVfxPanel', 'vfxPanel', 'speedPanel', 'audioPanel'];
+            const essentialPanels = ['transcriptPanel'];
+            
+            advancedPanels.forEach(panelId => {
+                const state = localStorage.getItem('panel_' + panelId);
+                const panel = document.getElementById(panelId);
+                if (!panel) return;
+                
+                if (state === 'expanded') {
+                    panel.classList.remove('collapsed');
+                }
+            });
+            
+            essentialPanels.forEach(panelId => {
+                const state = localStorage.getItem('panel_' + panelId);
+                const panel = document.getElementById(panelId);
+                if (!panel) return;
+                
+                if (state === 'collapsed') {
+                    panel.classList.add('collapsed');
+                }
+            });
+        }
+        
+        async function renderAllEdits() {
+            showLoading('Rendering all edits...');
+            try {
+                const response = await secureFetch('/api/clips/' + clipId + '/render', { method: 'POST' });
+                const data = await response.json();
+                
+                if (data.error) {
+                    showToast(data.error, 'error');
+                } else if (data.success) {
+                    showToast('Clip rendered successfully!', 'success');
+                    if (data.clip && data.clip.file_path) {
+                        const video = document.getElementById('clipVideo');
+                        video.src = '/' + data.clip.file_path + '?t=' + Date.now();
+                        video.load();
+                    }
+                    if (data.edits) renderEditsList(data.edits);
+                }
+            } catch (error) {
+                console.error('Render error:', error);
+                showToast('Error rendering clip', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', initCollapsiblePanels);
+        
+        const clipId = {{ clip.id }};
+        const video = document.getElementById('clipVideo');
+        const playhead = document.getElementById('playhead');
+        const timelineTrack = document.getElementById('timelineTrack');
+        const currentTimeDisplay = document.getElementById('currentTime');
+        const startTimeInput = document.getElementById('startTime');
+        const endTimeInput = document.getElementById('endTime');
+        const durationInput = document.getElementById('duration');
+        
+        let videoDuration = {{ clip.duration or 0 }};
+        
+        video.addEventListener('loadedmetadata', () => {
+            videoDuration = video.duration;
+            updateDurationDisplay();
+        });
+        
+        video.addEventListener('timeupdate', () => {
+            const percent = (video.currentTime / video.duration) * 100;
+            playhead.style.left = percent + '%';
+            currentTimeDisplay.textContent = formatTime(video.currentTime) + ' / ' + formatTime(video.duration);
+        });
+        
+        let isDragging = false;
+        const timelineProgress = document.getElementById('timelineProgress');
+        
+        function seekToPosition(e) {
+            const rect = timelineTrack.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const percent = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+            if (video.duration && !isNaN(video.duration)) {
+                video.currentTime = percent * video.duration;
+            }
+            playhead.style.left = (percent * 100) + '%';
+            timelineProgress.style.width = (percent * 100) + '%';
+        }
+        
+        timelineTrack.addEventListener('mousedown', (e) => {
+            if (e.target.classList.contains('timeline-handle')) return;
+            isDragging = true;
+            seekToPosition(e);
+            e.preventDefault();
+        });
+        
+        timelineTrack.addEventListener('touchstart', (e) => {
+            if (e.target.classList.contains('timeline-handle')) return;
+            isDragging = true;
+            seekToPosition(e);
+            e.preventDefault();
+        }, { passive: false });
+        
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging) {
+                seekToPosition(e);
+            }
+        });
+        
+        document.addEventListener('touchmove', (e) => {
+            if (isDragging) {
+                seekToPosition(e);
+            }
+        }, { passive: true });
+        
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+        
+        document.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+        
+        timelineTrack.addEventListener('click', (e) => {
+            if (e.target.classList.contains('timeline-handle')) return;
+            seekToPosition(e);
+        });
+        
+        function goBack() {
+            window.location.href = '/dashboard#clips';
+        }
+        
+        startTimeInput.addEventListener('change', updateDurationDisplay);
+        endTimeInput.addEventListener('change', updateDurationDisplay);
+        
+        function updateDurationDisplay() {
+            const start = parseFloat(startTimeInput.value) || 0;
+            const end = parseFloat(endTimeInput.value) || 0;
+            const duration = Math.max(0, end - start);
+            durationInput.value = duration.toFixed(1) + 's';
+        }
+        
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return mins.toString().padStart(2, '0') + ':' + secs.toString().padStart(2, '0');
+        }
+        
+        async function saveChanges() {
+            const saveBtn = document.getElementById('saveBtn');
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<span class="loading-spinner" style="width: 16px; height: 16px; border-width: 2px;"></span> Saving...';
+            
+            try {
+                const response = await secureFetch('/api/clips/' + clipId, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        transcript_text: document.getElementById('transcriptText').value,
+                        start_time: parseFloat(startTimeInput.value),
+                        end_time: parseFloat(endTimeInput.value),
+                        caption_style: document.getElementById('captionStyle').value,
+                        aspect_ratio: document.getElementById('aspectRatio').value,
+                        animated_captions: document.getElementById('animatedCaptions').checked
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showToast('Changes saved successfully!', 'success');
+                } else {
+                    showToast(data.error || 'Failed to save changes', 'error');
+                }
+            } catch (error) {
+                showToast('Error saving changes', 'error');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = `
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                        <polyline points="17 21 17 13 7 13 7 21"/>
+                        <polyline points="7 3 7 8 15 8"/>
+                    </svg>
+                    Save Changes
+                `;
+            }
+        }
+        
+        async function regenerateClip(includeVoice = false) {
+            // Show non-blocking progress toast
+            showProgressToast('Regenerating clip... You can navigate away.');
+            
+            const payload = {
+                caption_style: document.getElementById('captionStyle').value,
+                aspect_ratio: document.getElementById('aspectRatio').value,
+                animated_captions: document.getElementById('animatedCaptions').checked
+            };
+            
+            if (includeVoice) {
+                const voiceId = document.getElementById('voiceSelect').value;
+                if (voiceId) {
+                    payload.voice_id = voiceId;
+                }
+            }
+            
+            // Disable regenerate buttons while processing
+            document.querySelectorAll('.regenerate-btn').forEach(btn => btn.disabled = true);
+            
+            try {
+                const response = await secureFetch('/api/clips/' + clipId + '/regenerate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const data = await response.json();
+                
+                hideProgressToast();
+                
+                if (data.success) {
+                    showToast('Clip regenerated successfully!', 'success');
+                    if (data.clip && data.clip.filepath) {
+                        video.src = '/clips/' + data.clip.filepath + '?t=' + Date.now();
+                        video.load();
+                    }
+                    if (data.clip && data.clip.voiceover_url) {
+                        const resultDiv = document.getElementById('voiceoverResult');
+                        const audio = document.getElementById('voiceoverAudio');
+                        const download = document.getElementById('voiceoverDownload');
+                        
+                        audio.src = data.clip.voiceover_url + '?t=' + Date.now();
+                        download.href = data.clip.voiceover_url;
+                        resultDiv.style.display = 'block';
+                    }
+                } else {
+                    showToast(data.error || 'Failed to regenerate clip', 'error');
+                }
+            } catch (error) {
+                console.error('Regenerate error:', error);
+                hideProgressToast();
+                showToast('Network error - please try again', 'error');
+            } finally {
+                document.querySelectorAll('.regenerate-btn').forEach(btn => btn.disabled = false);
+            }
+        }
+        
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Non-blocking progress toast that stays visible
+        function showProgressToast(message) {
+            let progressToast = document.getElementById('progressToast');
+            if (!progressToast) {
+                progressToast = document.createElement('div');
+                progressToast.id = 'progressToast';
+                progressToast.style.cssText = `
+                    position: fixed;
+                    bottom: 100px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: linear-gradient(135deg, rgba(0,212,255,0.9), rgba(255,0,128,0.9));
+                    color: white;
+                    padding: 12px 24px;
+                    border-radius: 30px;
+                    font-size: 14px;
+                    font-weight: 500;
+                    z-index: 9999;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    box-shadow: 0 4px 20px rgba(0,212,255,0.4);
+                `;
+                document.body.appendChild(progressToast);
+            }
+            progressToast.innerHTML = `
+                <span class="loading-spinner" style="width: 16px; height: 16px; border-width: 2px;"></span>
+                ${message}
+            `;
+            progressToast.style.display = 'flex';
+        }
+        
+        function hideProgressToast() {
+            const progressToast = document.getElementById('progressToast');
+            if (progressToast) {
+                progressToast.style.display = 'none';
+            }
+        }
+        
+        function showLoading(text = 'Processing...') {
+            document.getElementById('loadingText').textContent = text;
+            document.getElementById('loadingOverlay').classList.add('show');
+        }
+        
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('show');
+        }
+        
+        let voices = [];
+        
+        async function loadVoices() {
+            try {
+                const response = await fetch('/api/elevenlabs/voices');
+                const data = await response.json();
+                
+                const select = document.getElementById('voiceSelect');
+                
+                if (data.error) {
+                    select.innerHTML = '<option value="">Voice service unavailable</option>';
+                    return;
+                }
+                
+                if (data.voices && data.voices.length > 0) {
+                    voices = data.voices;
+                    select.innerHTML = data.voices.map(v => 
+                        `<option value="${v.voice_id}" data-preview="${v.preview_url || ''}">${v.name}${v.category ? ' (' + v.category + ')' : ''}</option>`
+                    ).join('');
+                } else {
+                    select.innerHTML = '<option value="">No voices available</option>';
+                }
+            } catch (error) {
+                console.error('Error loading voices:', error);
+                document.getElementById('voiceSelect').innerHTML = '<option value="">Failed to load voices</option>';
+            }
+        }
+        
+        document.getElementById('voiceSelect').addEventListener('change', function() {
+            const selected = this.options[this.selectedIndex];
+            const previewUrl = selected.dataset.preview;
+            const preview = document.getElementById('voicePreview');
+            
+            if (previewUrl) {
+                preview.src = previewUrl;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+        
+        async function generateVoiceover() {
+            const voiceId = document.getElementById('voiceSelect').value;
+            const transcript = document.getElementById('transcriptText').value.trim();
+            
+            if (!voiceId) {
+                showToast('Please select a voice', 'error');
+                return;
+            }
+            
+            if (!transcript) {
+                showToast('Please enter transcript text for the voiceover', 'error');
+                return;
+            }
+            
+            showLoading('Generating AI voiceover...');
+            
+            try {
+                const response = await secureFetch('/api/elevenlabs/voiceover', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        text: transcript,
+                        voice_id: voiceId,
+                        clip_id: clipId
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    showToast(data.error, 'error');
+                } else if (data.download_url) {
+                    showToast('Voiceover generated!', 'success');
+                    
+                    const resultDiv = document.getElementById('voiceoverResult');
+                    const audio = document.getElementById('voiceoverAudio');
+                    const download = document.getElementById('voiceoverDownload');
+                    
+                    audio.src = data.download_url + '?t=' + Date.now();
+                    download.href = data.download_url;
+                    resultDiv.style.display = 'block';
+                }
+            } catch (error) {
+                showToast('Error generating voiceover', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        loadVoices();
+        
+        async function applyFrenzyMode() {
+            if (!gateFeature('frenzy_mode', 'Frenzy Mode', 'Starter')) return;
+            
+            const zoomOnBeats = document.getElementById('frenzyZoom').checked;
+            const flashOnDrops = document.getElementById('frenzyFlash').checked;
+            const colorBoost = document.getElementById('frenzyColor').checked;
+            
+            showLoading('Adding Frenzy Mode to edit stack...');
+            
+            try {
+                const response = await secureFetch('/api/clips/' + clipId + '/frenzy-mode', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        zoom_on_beats: zoomOnBeats,
+                        flash_on_drops: flashOnDrops,
+                        color_boost: colorBoost,
+                        use_edit_stack: true
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    showToast(data.error, 'error');
+                } else if (data.success) {
+                    showToast('Frenzy Mode added! Click Render to apply.', 'success');
+                    
+                    if (data.edits) {
+                        renderEditsList(data.edits);
+                    }
+                }
+            } catch (error) {
+                console.error('Frenzy mode error:', error);
+                showToast('Error adding Frenzy Mode', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        async function applySpeedChange() {
+            if (!gateFeature('speed_control', 'Speed Control', 'Starter')) return;
+            
+            const speed = parseFloat(document.getElementById('speedSelect').value);
+            
+            if (speed === 1.0) {
+                showToast('Speed is already normal (1.0x)', 'info');
+                return;
+            }
+            
+            const speedLabel = speed < 1 ? 'Adding slow motion...' : 'Adding speed up...';
+            showLoading(speedLabel);
+            
+            try {
+                const response = await secureFetch('/api/clips/' + clipId + '/speed', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ speed: speed, use_edit_stack: true })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    showToast(data.error, 'error');
+                } else if (data.success) {
+                    const effectName = speed < 1 ? 'Slow motion' : 'Speed up';
+                    showToast(effectName + ' (' + speed + 'x) added! Click Render to apply.', 'success');
+                    
+                    if (data.edits) {
+                        renderEditsList(data.edits);
+                    }
+                    
+                    document.getElementById('speedSelect').value = '1.0';
+                }
+            } catch (error) {
+                console.error('Speed change error:', error);
+                showToast('Error adding speed change', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        const vfxEffectsByCategory = {
+            cinematic: ['cyberpunk', 'teal_orange', 'film_noir', 'film_grain', 'vignette', 'anamorphic_bars'],
+            anime: ['anime_cel', 'anime_pastel', 'anime_dark', 'anime_impact_flash', 'anime_shake', 'anime_punch_zoom', 'edge_pop'],
+            lighting: ['bloom', 'light_leak', 'flash_impact'],
+            motion: ['camera_shake', 'ground_pound', 'punch_zoom', 'motion_blur', 'speed_ramp'],
+            energy: ['energy_aura', 'chromatic_aberration', 'radial_blur']
+        };
+        
+        function updateVfxEffects() {
+            const category = document.getElementById('vfxCategory').value;
+            const effectSelect = document.getElementById('vfxEffect');
+            const effects = vfxEffectsByCategory[category] || [];
+            
+            effectSelect.innerHTML = effects.map(e => 
+                '<option value="' + e + '">' + e.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) + '</option>'
+            ).join('');
+        }
+        
+        async function applyVfxEffect() {
+            const effect = document.getElementById('vfxEffect').value;
+            const intensity = parseFloat(document.getElementById('vfxIntensity').value);
+            const beatSync = document.getElementById('vfxBeatSync').checked;
+            
+            showLoading('Adding ' + effect.replace(/_/g, ' ') + ' effect...');
+            
+            try {
+                const response = await secureFetch('/api/clips/' + clipId + '/vfx', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        effect: effect,
+                        intensity: intensity,
+                        beat_sync: beatSync,
+                        use_edit_stack: true
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    showToast(data.error, 'error');
+                } else if (data.success) {
+                    showToast(effect.replace(/_/g, ' ') + ' effect added! Click Render to apply.', 'success');
+                    
+                    if (data.edits) {
+                        renderEditsList(data.edits);
+                    }
+                }
+            } catch (error) {
+                console.error('VFX error:', error);
+                showToast('Error adding VFX effect', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        let smartVfxAnalysisData = null;
+        
+        async function analyzeSmartVfx() {
+            showLoading('Analyzing clip for AI effects...');
+            
+            try {
+                const response = await secureFetch('/api/clips/' + clipId + '/smart-vfx/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    showToast(data.error, 'error');
+                } else if (data.success) {
+                    smartVfxAnalysisData = data;
+                    
+                    document.getElementById('smartVfxAnalysis').style.display = 'block';
+                    document.getElementById('smartVfxContentType').textContent = 
+                        (data.content_type || 'unknown').replace(/_/g, ' ');
+                    document.getElementById('smartVfxEvents').textContent = 
+                        (data.event_graph?.events?.length || 0) + ' detected';
+                    document.getElementById('smartVfxSuggested').textContent = 
+                        (data.suggested_effects?.length || 0) + ' effects';
+                    
+                    showToast('Analysis complete! ' + (data.suggested_effects?.length || 0) + ' effects suggested', 'success');
+                }
+            } catch (error) {
+                console.error('Smart VFX analysis error:', error);
+                showToast('Error analyzing clip', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        async function applySmartVfx() {
+            if (!gateFeature('smart_vfx', 'Smart VFX', 'Pro')) return;
+            
+            const intensity = parseFloat(document.getElementById('smartVfxIntensity').value);
+            
+            const categories = [];
+            if (document.getElementById('smartVfxFocus').checked) categories.push('focus');
+            if (document.getElementById('smartVfxEnergy').checked) categories.push('energy');
+            if (document.getElementById('smartVfxMotion').checked) categories.push('motion');
+            if (document.getElementById('smartVfxAtmosphere').checked) categories.push('atmosphere');
+            
+            if (categories.length === 0) {
+                showToast('Please select at least one effect category', 'error');
+                return;
+            }
+            
+            showLoading('Applying Smart VFX effects...');
+            
+            try {
+                const response = await secureFetch('/api/clips/' + clipId + '/smart-vfx/apply', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        intensity: intensity,
+                        categories: categories,
+                        effect_type: 'auto'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    showToast(data.error, 'error');
+                } else if (data.success) {
+                    showToast('Smart VFX added! Click Render to apply.', 'success');
+                    
+                    if (data.analysis) {
+                        document.getElementById('smartVfxAnalysis').style.display = 'block';
+                        document.getElementById('smartVfxContentType').textContent = 
+                            (data.analysis.content_type || 'unknown').replace(/_/g, ' ');
+                        document.getElementById('smartVfxEvents').textContent = 
+                            'Analysis complete';
+                        document.getElementById('smartVfxSuggested').textContent = 
+                            (data.analysis.effects_count || 0) + ' applied';
+                    }
+                    
+                    if (data.edits) {
+                        renderEditsList(data.edits);
+                    }
+                }
+            } catch (error) {
+                console.error('Smart VFX error:', error);
+                showToast('Error applying Smart VFX', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        async function addAudioFromUrl() {
+            if (!gateFeature('ai_music', 'AI Background Music', 'Starter')) return;
+            const audioUrl = document.getElementById('audioUrl').value.trim();
+            const volume = parseFloat(document.getElementById('audioVolume').value);
+            const originalVolume = parseFloat(document.getElementById('originalVolume').value);
+            
+            if (!audioUrl) {
+                showToast('Please enter an audio URL', 'error');
+                return;
+            }
+            
+            showLoading('Downloading and adding music...');
+            
+            try {
+                const response = await secureFetch('/api/clips/' + clipId + '/add-audio', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        audio_url: audioUrl,
+                        volume: volume,
+                        original_volume: originalVolume,
+                        use_edit_stack: true
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    showToast(data.error, 'error');
+                } else if (data.success) {
+                    showToast('Background music added! Click Render to apply.', 'success');
+                    document.getElementById('audioUrl').value = '';
+                    
+                    if (data.edits) {
+                        renderEditsList(data.edits);
+                    }
+                }
+            } catch (error) {
+                console.error('Audio error:', error);
+                showToast('Error adding audio', 'error');
+            } finally {
+                hideLoading();
+                loadMusicLibrary();
+            }
+        }
+        
+        let currentPreviewAudio = null;
+        let currentPreviewPath = null;
+        
+        async function loadMusicLibrary() {
+            const container = document.getElementById('musicLibrary');
+            
+            try {
+                const response = await fetch('/api/audio/library');
+                const data = await response.json();
+                
+                if (!data.success || !data.audio || data.audio.length === 0) {
+                    container.innerHTML = `
+                        <p style="font-size: 11px; color: var(--color-neutral-500); text-align: center; padding: 16px;">
+                            No saved music yet. Download tracks above to add them to your library.
+                        </p>
+                    `;
+                    return;
+                }
+                
+                container.innerHTML = data.audio.map(track => `
+                    <div class="music-track" style="display: flex; align-items: center; gap: 8px; padding: 8px; margin-bottom: 6px; background: var(--color-neutral-800); border-radius: 6px; cursor: pointer;" data-path="${track.file_path}" data-id="${track.id}">
+                        <button onclick="togglePreviewTrack('${track.file_path}', this)" class="btn btn-ghost preview-btn" style="padding: 4px; width: 28px; height: 28px; flex-shrink: 0;" data-playing="false">
+                            <svg class="play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                            <svg class="pause-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                                <rect x="6" y="4" width="4" height="16"/>
+                                <rect x="14" y="4" width="4" height="16"/>
+                            </svg>
+                        </button>
+                        <div style="flex: 1; min-width: 0;">
+                            <div style="font-size: 12px; font-weight: 500; color: var(--color-neutral-200); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${track.title || 'Untitled'}</div>
+                            <div style="font-size: 10px; color: var(--color-neutral-500);">${formatDuration(track.duration)}</div>
+                        </div>
+                        <button onclick="useLibraryTrack('${track.file_path}')" class="btn btn-ghost" style="padding: 4px 8px; font-size: 10px; flex-shrink: 0;" title="Use this track">
+                            Use
+                        </button>
+                        <button onclick="deleteTrack(${track.id})" class="btn btn-ghost" style="padding: 4px; width: 24px; height: 24px; flex-shrink: 0; color: #EF4444;" title="Delete">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"/>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            </svg>
+                        </button>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Failed to load music library:', error);
+                container.innerHTML = `<p style="font-size: 11px; color: #EF4444; text-align: center;">Failed to load library</p>`;
+            }
+        }
+        
+        function formatDuration(seconds) {
+            if (!seconds) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        function resetAllPreviewButtons() {
+            document.querySelectorAll('.preview-btn').forEach(btn => {
+                btn.dataset.playing = 'false';
+                btn.querySelector('.play-icon').style.display = 'block';
+                btn.querySelector('.pause-icon').style.display = 'none';
+            });
+        }
+        
+        function togglePreviewTrack(path, btnElement) {
+            if (currentPreviewAudio && currentPreviewPath === path) {
+                currentPreviewAudio.pause();
+                currentPreviewAudio = null;
+                currentPreviewPath = null;
+                btnElement.dataset.playing = 'false';
+                btnElement.querySelector('.play-icon').style.display = 'block';
+                btnElement.querySelector('.pause-icon').style.display = 'none';
+                return;
+            }
+            
+            if (currentPreviewAudio) {
+                currentPreviewAudio.pause();
+                currentPreviewAudio = null;
+                resetAllPreviewButtons();
+            }
+            
+            currentPreviewAudio = new Audio('/' + path);
+            currentPreviewPath = path;
+            currentPreviewAudio.volume = 0.5;
+            currentPreviewAudio.play();
+            
+            btnElement.dataset.playing = 'true';
+            btnElement.querySelector('.play-icon').style.display = 'none';
+            btnElement.querySelector('.pause-icon').style.display = 'block';
+            
+            currentPreviewAudio.onended = function() {
+                currentPreviewAudio = null;
+                currentPreviewPath = null;
+                resetAllPreviewButtons();
+            };
+        }
+        
+        function previewTrack(path) {
+            togglePreviewTrack(path, event.target.closest('.preview-btn'));
+        }
+        
+        async function useLibraryTrack(path) {
+            const volume = parseFloat(document.getElementById('audioVolume').value);
+            const originalVolume = parseFloat(document.getElementById('originalVolume').value);
+            
+            if (currentPreviewAudio) {
+                currentPreviewAudio.pause();
+                currentPreviewAudio = null;
+                currentPreviewPath = null;
+                resetAllPreviewButtons();
+            }
+            
+            showLoading('Adding music from library...');
+            
+            try {
+                const response = await secureFetch('/api/clips/' + clipId + '/add-audio', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        audio_path: path,
+                        volume: volume,
+                        original_volume: originalVolume,
+                        use_edit_stack: true
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    showToast(data.error, 'error');
+                } else if (data.success) {
+                    showToast('Music added from library! Click Render to apply.', 'success');
+                    if (data.edits) renderEditsList(data.edits);
+                }
+            } catch (error) {
+                console.error('Error using library track:', error);
+                showToast('Error adding music', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        async function deleteTrack(trackId) {
+            if (!confirm('Delete this track from your library?')) return;
+            
+            try {
+                const response = await secureFetch('/api/audio/library/' + trackId, { method: 'DELETE' });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showToast('Track deleted', 'success');
+                    loadMusicLibrary();
+                } else {
+                    showToast(data.error || 'Failed to delete', 'error');
+                }
+            } catch (error) {
+                showToast('Error deleting track', 'error');
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', loadMusicLibrary);
+        
+        async function checkLogoStatus() {
+            try {
+                const response = await fetch('/api/user/custom-logo');
+                const data = await response.json();
+                
+                const previewContainer = document.getElementById('logoPreviewContainer');
+                const uploadContainer = document.getElementById('logoUploadContainer');
+                const applyBtn = document.getElementById('applyLogoBtn');
+                const statusEl = document.getElementById('logoStatus');
+                
+                if (data.has_logo && data.logo_path) {
+                    // Show preview and Apply button
+                    document.getElementById('logoPreview').src = data.logo_url + '?t=' + Date.now();
+                    previewContainer.style.display = 'block';
+                    uploadContainer.style.display = 'none';
+                    applyBtn.style.display = 'flex';
+                    statusEl.style.display = 'none';
+                } else {
+                    // Show upload area, hide Apply button
+                    previewContainer.style.display = 'none';
+                    uploadContainer.style.display = 'block';
+                    applyBtn.style.display = 'none';
+                    statusEl.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Logo status check failed:', error);
+            }
+        }
+        
+        async function applyLogo() {
+            const position = document.getElementById('logoPosition').value;
+            const size = document.getElementById('logoSize').value;
+            
+            // Show immediate preview on video
+            showLogoPreview(position, size);
+            
+            showLoading('Adding logo...');
+            
+            try {
+                const response = await secureFetch('/api/clips/' + clipId + '/apply-logo', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        logo_position: position,
+                        logo_size: size,
+                        use_edit_stack: true
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    showToast(data.error, 'error');
+                    hideLogoPreview();
+                } else if (data.success) {
+                    showToast('Logo applied! Preview shown on video.', 'success');
+                    
+                    if (data.edits) {
+                        renderEditsList(data.edits);
+                    }
+                }
+            } catch (error) {
+                console.error('Logo error:', error);
+                showToast('Error applying logo', 'error');
+                hideLogoPreview();
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        function showLogoPreview(position, size) {
+            const logoOverlay = document.getElementById('logoPreviewOverlay');
+            const logoSrc = document.getElementById('logoPreview').src;
+            
+            if (!logoSrc || !logoOverlay) return;
+            
+            logoOverlay.src = logoSrc;
+            logoOverlay.style.display = 'block';
+            
+            // Size percentages
+            const sizeMap = { small: '8%', medium: '15%', large: '25%' };
+            const sizeValue = sizeMap[size] || '15%';
+            logoOverlay.style.maxWidth = sizeValue;
+            logoOverlay.style.maxHeight = sizeValue;
+            
+            // Position with padding
+            const padding = '12px';
+            logoOverlay.style.top = '';
+            logoOverlay.style.bottom = '';
+            logoOverlay.style.left = '';
+            logoOverlay.style.right = '';
+            
+            if (position.includes('top')) {
+                logoOverlay.style.top = padding;
+            } else {
+                logoOverlay.style.bottom = padding;
+            }
+            if (position.includes('left')) {
+                logoOverlay.style.left = padding;
+            } else {
+                logoOverlay.style.right = padding;
+            }
+        }
+        
+        function hideLogoPreview() {
+            const logoOverlay = document.getElementById('logoPreviewOverlay');
+            if (logoOverlay) {
+                logoOverlay.style.display = 'none';
+            }
+        }
+        
+        // Update preview when position/size changes
+        document.getElementById('logoPosition').addEventListener('change', function() {
+            const logoOverlay = document.getElementById('logoPreviewOverlay');
+            if (logoOverlay && logoOverlay.style.display !== 'none') {
+                showLogoPreview(this.value, document.getElementById('logoSize').value);
+            }
+        });
+        
+        document.getElementById('logoSize').addEventListener('change', function() {
+            const logoOverlay = document.getElementById('logoPreviewOverlay');
+            if (logoOverlay && logoOverlay.style.display !== 'none') {
+                showLogoPreview(document.getElementById('logoPosition').value, this.value);
+            }
+        });
+        
+        checkLogoStatus();
+        updateVfxEffects();
+        
+        document.getElementById('captionStyle').value = '{{ clip.caption_style or "modern" }}';
+        document.getElementById('aspectRatio').value = '{{ clip.aspect_ratio or "original" }}';
+        document.getElementById('animatedCaptions').checked = {{ 'true' if clip.animated_captions != False else 'false' }};
+        
+        async function autoGenerateCaptions() {
+            const transcript = document.getElementById('transcriptText').value.trim();
+            
+            if (!transcript) {
+                showToast('Please add transcript text first (edit the Transcript field below)', 'error');
+                document.getElementById('transcriptText').focus();
+                return;
+            }
+            
+            // Non-blocking progress indicator
+            showProgressToast('Adding captions... You can navigate away.');
+            
+            // Disable buttons while processing
+            document.querySelectorAll('.regenerate-btn, .btn-brand').forEach(btn => btn.disabled = true);
+            
+            try {
+                const response = await secureFetch('/api/clips/' + clipId + '/captions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        transcript: transcript,
+                        style: document.getElementById('captionStyle').value,
+                        animated: document.getElementById('animatedCaptions').checked
+                    })
+                });
+                
+                const data = await response.json();
+                
+                hideProgressToast();
+                
+                if (data.success) {
+                    showToast('Clip regenerated with captions!', 'success');
+                    if (data.clip && data.clip.filepath) {
+                        video.src = '/clips/' + data.clip.filepath + '?t=' + Date.now();
+                        video.load();
+                    }
+                } else {
+                    showToast(data.error || 'Failed to generate captions', 'error');
+                }
+            } catch (error) {
+                console.error('Caption generation error:', error);
+                hideProgressToast();
+                showToast('Network error - please try again', 'error');
+            } finally {
+                document.querySelectorAll('.regenerate-btn, .btn-brand').forEach(btn => btn.disabled = false);
+            }
+        }
+        
+        function toggleManualCaptions() {
+            const transcriptArea = document.getElementById('transcriptText');
+            const panel = transcriptArea.closest('.panel');
+            
+            panel.style.boxShadow = '0 0 20px rgba(0, 212, 255, 0.5)';
+            transcriptArea.style.border = '2px solid var(--color-cyan)';
+            
+            transcriptArea.focus();
+            transcriptArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            showToast('Type or paste your transcript text, then click "Auto-Add Captions"', 'info');
+            
+            setTimeout(() => {
+                panel.style.boxShadow = '';
+                transcriptArea.style.border = '';
+            }, 3000);
+        }
+        
+        async function loadCustomLogo() {
+            try {
+                const response = await fetch('/api/user/custom-logo');
+                const data = await response.json();
+                if (data.logo_path) {
+                    document.getElementById('logoPreview').src = '/' + data.logo_path;
+                    document.getElementById('logoPreviewContainer').style.display = 'flex';
+                    document.getElementById('logoUploadContainer').querySelector('button').innerHTML = `
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        Replace Logo
+                    `;
+                }
+            } catch (error) {
+                console.log('No custom logo set');
+            }
+        }
+        
+        async function uploadCustomLogo(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (!file.type.match(/^image\/(png|jpeg|webp)$/)) {
+                showToast('Please upload a PNG, JPG, or WebP image', 'error');
+                return;
+            }
+            
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Logo file must be under 5MB', 'error');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            showLoading('Uploading logo...');
+            
+            try {
+                const response = await secureFetch('/api/user/custom-logo', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                hideLoading();
+                
+                if (data.success) {
+                    showToast('Logo uploaded! Now configure position and click Apply.', 'success');
+                    // Refresh the logo panel to show preview and Apply button
+                    await checkLogoStatus();
+                } else {
+                    showToast(data.error || 'Failed to upload logo', 'error');
+                }
+            } catch (error) {
+                hideLoading();
+                showToast('Network error - please try again', 'error');
+            }
+            
+            event.target.value = '';
+        }
+        
+        async function deleteCustomLogo() {
+            if (!confirm('Remove your custom logo?')) return;
+            
+            showLoading('Removing logo...');
+            
+            try {
+                const response = await secureFetch('/api/user/custom-logo', {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                hideLoading();
+                
+                if (data.success) {
+                    showToast('Logo removed', 'success');
+                    // Refresh the logo panel to show upload area and hide Apply button
+                    await checkLogoStatus();
+                } else {
+                    showToast(data.error || 'Failed to remove logo', 'error');
+                }
+            } catch (error) {
+                hideLoading();
+                showToast('Network error', 'error');
+            }
+        }
+        
+        checkLogoStatus();
+        
+        const editTypeIcons = {
+            vfx: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+            audio: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+            logo: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+            speed: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+            frenzy: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>',
+            smart_vfx: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>'
+        };
+        
+        const editTypeLabels = {
+            vfx: 'VFX Effect',
+            audio: 'Background Audio',
+            logo: 'Custom Logo',
+            speed: 'Speed Change',
+            frenzy: 'Frenzy Mode',
+            smart_vfx: 'Smart VFX'
+        };
+        
+        async function loadClipEdits() {
+            try {
+                const response = await fetch('/api/clips/' + clipId + '/edits');
+                const data = await response.json();
+                
+                if (data.success) {
+                    renderEditsList(data.edits);
+                }
+            } catch (error) {
+                console.error('Failed to load edits:', error);
+            }
+        }
+        
+        function renderEditsList(edits) {
+            const container = document.getElementById('editsList');
+            const countEl = document.getElementById('editsCount');
+            
+            countEl.textContent = edits.length + ' edit' + (edits.length !== 1 ? 's' : '');
+            
+            if (!edits || edits.length === 0) {
+                container.innerHTML = '<p style="font-size: 12px; color: var(--color-neutral-500); text-align: center; padding: 16px;">No edits applied yet</p>';
+                return;
+            }
+            
+            container.innerHTML = edits.map(edit => {
+                const icon = editTypeIcons[edit.edit_type] || '';
+                const label = editTypeLabels[edit.edit_type] || edit.edit_type;
+                const params = edit.params || {};
+                let detail = '';
+                
+                if (edit.edit_type === 'vfx' && params.effect) {
+                    detail = params.effect.replace(/_/g, ' ');
+                } else if (edit.edit_type === 'speed' && params.speed) {
+                    detail = params.speed + 'x';
+                } else if (edit.edit_type === 'audio' && params.volume) {
+                    detail = Math.round(params.volume * 100) + '%';
+                } else if (edit.edit_type === 'logo' && params.position) {
+                    detail = params.position;
+                } else if (edit.edit_type === 'frenzy' && params.intensity) {
+                    detail = Math.round(params.intensity * 100) + '% intensity';
+                }
+                
+                const enabledClass = edit.enabled ? '' : 'disabled';
+                const toggleIcon = edit.enabled ? 
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>' :
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+                
+                return `
+                    <div class="edit-item ${enabledClass}" data-edit-id="${edit.id}" style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: rgba(255,255,255,0.03); border-radius: 6px; margin-bottom: 6px; ${!edit.enabled ? 'opacity: 0.5;' : ''}">
+                        <span style="color: var(--color-cyan);">${icon}</span>
+                        <div style="flex: 1; min-width: 0;">
+                            <div style="font-size: 12px; font-weight: 500; color: var(--color-neutral-100);">${label}</div>
+                            ${detail ? '<div style="font-size: 10px; color: var(--color-neutral-500);">' + detail + '</div>' : ''}
+                        </div>
+                        <button onclick="toggleEdit(${edit.id})" style="background: none; border: none; color: var(--color-neutral-400); cursor: pointer; padding: 4px;" title="Toggle visibility">
+                            ${toggleIcon}
+                        </button>
+                        <button onclick="removeEdit(${edit.id})" style="background: none; border: none; color: var(--color-pink); cursor: pointer; padding: 4px;" title="Remove edit">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        async function toggleEdit(editId) {
+            try {
+                const response = await secureFetch('/api/clips/' + clipId + '/edits/' + editId + '/toggle', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    renderEditsList(data.edits);
+                    showToast('Edit toggled', 'success');
+                } else {
+                    showToast(data.error || 'Failed to toggle edit', 'error');
+                }
+            } catch (error) {
+                showToast('Error toggling edit', 'error');
+            }
+        }
+        
+        async function removeEdit(editId) {
+            if (!confirm('Remove this edit?')) return;
+            
+            try {
+                const response = await secureFetch('/api/clips/' + clipId + '/edits/' + editId, {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    renderEditsList(data.edits);
+                    showToast('Edit removed', 'success');
+                } else {
+                    showToast(data.error || 'Failed to remove edit', 'error');
+                }
+            } catch (error) {
+                showToast('Error removing edit', 'error');
+            }
+        }
+        
+        async function renderClip() {
+            showLoading('Rendering clip with all edits...');
+            
+            try {
+                const response = await secureFetch('/api/clips/' + clipId + '/render', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ force: true })
+                });
+                const data = await response.json();
+                
+                hideLoading();
+                
+                if (data.success && data.clip) {
+                    showToast('Clip rendered successfully!', 'success');
+                    if (data.clip.filepath) {
+                        const cacheBuster = Date.now();
+                        const filename = data.clip.filepath.split('/').pop();
+                        const newSrc = '/clips/' + filename + '?v=' + cacheBuster;
+                        
+                        video.pause();
+                        video.src = '';
+                        
+                        setTimeout(() => {
+                            video.src = newSrc;
+                            video.load();
+                            video.play().catch(() => {});
+                        }, 200);
+                    }
+                } else {
+                    showToast(data.error || 'Failed to render clip', 'error');
+                }
+            } catch (error) {
+                hideLoading();
+                showToast('Error rendering clip', 'error');
+            }
+        }
+        
+        async function revertToOriginal() {
+            if (!confirm('Revert to original? This will remove all edits.')) return;
+            
+            showLoading('Reverting to original...');
+            
+            try {
+                const response = await secureFetch('/api/clips/' + clipId + '/revert', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+                const data = await response.json();
+                
+                hideLoading();
+                
+                if (data.success && data.clip) {
+                    showToast('Reverted to original!', 'success');
+                    if (data.clip.filepath) {
+                        video.src = '/clips/' + data.clip.filepath + '?t=' + Date.now();
+                        video.load();
+                    }
+                    renderEditsList([]);
+                } else {
+                    showToast(data.error || 'Failed to revert', 'error');
+                }
+            } catch (error) {
+                hideLoading();
+                showToast('Error reverting clip', 'error');
+            }
+        }
+        
+        loadClipEdits();
+    </script>
+</body>
+</html>

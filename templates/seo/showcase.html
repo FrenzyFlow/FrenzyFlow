@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Frenzy Showcase - Viral AI Video Clips | Community Gallery</title>
+    <meta name="description" content="Browse viral clips created with Frenzy AI. Get inspired by the best content from our community of creators.">
+    <link rel="canonical" href="https://frenzyflow.app/showcase">
+    
+    <meta property="og:title" content="Frenzy Showcase - Viral AI Video Clips">
+    <meta property="og:description" content="Browse viral clips created with Frenzy AI.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://frenzyflow.app/showcase">
+    
+    <script type="application/ld+json">{{ schema|safe }}</script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-cyan: #00D4FF;
+            --color-pink: #FF0080;
+            --color-bg: #0a0a14;
+            --color-surface: rgba(255,255,255,0.05);
+            --color-glass: rgba(255,255,255,0.08);
+            --color-text: #ffffff;
+            --color-text-secondary: rgba(255,255,255,0.6);
+            --gradient-brand: linear-gradient(135deg, #00D4FF, #FF0080);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            background: var(--color-bg);
+            min-height: 100vh;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--color-text);
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .bg-orbs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s ease-in-out infinite;
+        }
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--color-cyan);
+            top: -200px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--color-pink);
+            bottom: -150px;
+            left: -100px;
+            animation-delay: -10s;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+        header {
+            padding: 20px 0;
+            position: relative;
+            z-index: 10;
+            background: rgba(10, 10, 20, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 70px;
+            width: auto;
+            filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.6));
+            transition: all 0.3s;
+        }
+        .logo:hover img {
+            filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.6)) drop-shadow(0 0 30px rgba(255, 0, 128, 0.6));
+            transform: scale(1.05);
+        }
+        nav { display: flex; gap: 8px; }
+        .nav-link {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .nav-link:hover {
+            color: var(--color-text);
+            background: var(--color-glass);
+        }
+        .hero {
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .lead {
+            font-size: 18px;
+            color: var(--color-text-secondary);
+        }
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 10px 22px;
+            background: var(--color-glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 25px;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .filter-btn:hover {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: rgba(0, 212, 255, 0.3);
+            color: var(--color-text);
+            transform: translateY(-2px);
+        }
+        .filter-btn.active {
+            background: var(--gradient-brand);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            padding: 20px 0 60px;
+            opacity: 1;
+            transition: opacity 0.2s ease;
+        }
+        .gallery.loading {
+            opacity: 0.5;
+        }
+        .clip-card {
+            background: var(--color-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .clip-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 212, 255, 0.15);
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+        .clip-card a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .clip-thumbnail {
+            aspect-ratio: 16/9;
+            background: #1a1a2e;
+            position: relative;
+            cursor: pointer;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .clip-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.2s;
+        }
+        .clip-thumbnail video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .clip-thumbnail video.playing {
+            opacity: 1;
+        }
+        .clip-duration {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(0,0,0,0.85);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .play-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+        @media (hover: hover) {
+            .clip-card:hover .play-overlay {
+                opacity: 0;
+            }
+        }
+        @media (hover: none) {
+            .play-overlay {
+                opacity: 1;
+                background: rgba(0,0,0,0.2);
+            }
+        }
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 212, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.4);
+        }
+        .play-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+            margin-left: 4px;
+        }
+        .clip-views {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+        .clip-info {
+            padding: 16px;
+        }
+        .clip-info h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .clip-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--color-text-secondary);
+        }
+        .clip-creator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .clip-creator-avatar {
+            width: 20px;
+            height: 20px;
+            background: var(--gradient-brand);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+            color: white;
+        }
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .video-modal.active {
+            display: flex;
+        }
+        .modal-content {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            background: var(--color-surface);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .modal-video {
+            width: 100%;
+            display: block;
+            background: #000;
+        }
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0,0,0,0.6);
+            border: none;
+            color: white;
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover {
+            background: rgba(0,0,0,0.8);
+        }
+        .modal-info {
+            padding: 16px 20px;
+            color: white;
+            background: var(--color-surface);
+        }
+        .modal-info h3 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+        .modal-info p {
+            color: var(--color-text-secondary);
+            font-size: 14px;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 40px 0;
+        }
+        .page-btn {
+            padding: 10px 20px;
+            background: var(--color-surface);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: var(--color-text);
+            text-decoration: none;
+        }
+        .page-btn:hover {
+            border-color: var(--color-cyan);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 80px 0;
+            color: var(--color-text-secondary);
+        }
+        .cta-section {
+            text-align: center;
+            padding: 60px 0;
+            background: var(--color-surface);
+        }
+        .cta-btn {
+            display: inline-block;
+            padding: 14px 36px;
+            background: var(--gradient-brand);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: var(--color-text-secondary);
+        }
+        footer a { color: var(--color-cyan); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+    
+    <header>
+        <div class="container header-inner">
+            <a href="/" class="logo"><img src="/static/images/frenzy-logo-transparent.png" alt="Frenzy"></a>
+            <nav>
+                <a href="/tools" class="nav-link">Tools</a>
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Community Showcase</h1>
+                <p class="lead">Discover viral clips created with Frenzy AI</p>
+            </div>
+        </section>
+        
+        <section class="container">
+            <div class="filters" id="categoryFilters">
+                <button class="filter-btn {% if category == 'all' %}active{% endif %}" data-category="all">All</button>
+                <button class="filter-btn {% if category == 'featured' %}active{% endif %}" data-category="featured">Featured</button>
+                <button class="filter-btn {% if category == 'podcasts' %}active{% endif %}" data-category="podcasts">Podcasts</button>
+                <button class="filter-btn {% if category == 'gaming' %}active{% endif %}" data-category="gaming">Gaming</button>
+                <button class="filter-btn {% if category == 'music' %}active{% endif %}" data-category="music">Music</button>
+            </div>
+            
+            {% if items %}
+            <div class="gallery">
+                {% for item in items %}
+                <div class="clip-card" 
+                     data-video-url="{{ item.video_url }}"
+                     data-title="{{ item.title | e }}"
+                     data-creator="{{ item.creator_name or 'Anonymous' }}"
+                     data-category="{{ item.category or 'General' }}"
+                     data-id="{{ item.id }}">
+                    <div class="clip-thumbnail">
+                        {% if item.thumbnail_url %}
+                        <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="lazy">
+                        {% endif %}
+                        <video muted loop playsinline preload="none"></video>
+                        <div class="play-overlay">
+                            <div class="play-btn">
+                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                        <span class="clip-views">{{ item.view_count or 0 }} views</span>
+                    </div>
+                    <div class="clip-info">
+                        <h3>{{ item.title }}</h3>
+                        <div class="clip-meta">
+                            <div class="clip-creator">
+                                <span class="clip-creator-avatar">{{ (item.creator_name or 'A')[0] | upper }}</span>
+                                <span>{{ item.creator_name or 'Anonymous' }}</span>
+                            </div>
+                            <span>•</span>
+                            <span>{{ item.category or 'General' }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            {% if pagination.has_prev or pagination.has_next %}
+            <div class="pagination">
+                {% if pagination.has_prev %}
+                <a href="/showcase?page={{ pagination.prev_num }}&category={{ category }}" class="page-btn">Previous</a>
+                {% endif %}
+                {% if pagination.has_next %}
+                <a href="/showcase?page={{ pagination.next_num }}&category={{ category }}" class="page-btn">Next</a>
+                {% endif %}
+            </div>
+            {% endif %}
+            
+            {% else %}
+            <div class="empty-state">
+                <h3>No clips yet</h3>
+                <p>Be the first to share your viral clip!</p>
+            </div>
+            {% endif %}
+        </section>
+        
+        <section class="cta-section">
+            <div class="container">
+                <h2>Create Your Own Viral Clips</h2>
+                <p style="color: var(--color-text-secondary); margin: 16px 0 24px;">Join thousands of creators using Frenzy AI</p>
+                <a href="/dashboard" class="cta-btn">Start Creating Free</a>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Frenzy. <a href="/">Home</a> | <a href="/tools">Tools</a></p>
+        </div>
+    </footer>
+    
+    <div id="videoModal" class="video-modal" onclick="closeVideo(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeVideo(event)">&times;</button>
+            <video id="modalVideo" class="modal-video" controls playsinline></video>
+            <div class="modal-info">
+                <h3 id="modalTitle"></h3>
+                <p id="modalMeta"></p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const supportsHover = window.matchMedia('(hover: hover)').matches;
+        let currentCategory = '{{ category }}';
+        
+        function getCSRFToken() {
+            // Try meta tag first (most reliable)
+            const metaTag = document.querySelector('meta[name="csrf-token"]');
+            if (metaTag) {
+                return metaTag.getAttribute('content');
+            }
+            // Fallback to cookie
+            const name = '_csrf_token=';
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name)) {
+                    return cookie.substring(name.length);
+                }
+            }
+            return '';
+        }
+        
+        function openVideo(videoUrl, title, creator, category, itemId) {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('modalVideo');
+            const titleEl = document.getElementById('modalTitle');
+            const metaEl = document.getElementById('modalMeta');
+            
+            video.src = videoUrl;
+            titleEl.textContent = title;
+            metaEl.textContent = `By ${creator} • ${category}`;
+            
+            modal.classList.add('active');
+            video.play();
+            
+            const csrfToken = getCSRFToken();
+            fetch(`/api/showcase/${itemId}/view`, { 
+                method: 'POST',
+                headers: { 'X-CSRFToken': csrfToken }
+            });
+        }
+        
+        function closeVideo(e) {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('modalVideo');
+            
+            video.pause();
+            video.src = '';
+            modal.classList.remove('active');
+        }
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeVideo(e);
+            }
+        });
+        
+        function initClipCards() {
+            document.querySelectorAll('.clip-card').forEach(card => {
+                const thumbnail = card.querySelector('.clip-thumbnail');
+                const video = thumbnail.querySelector('video');
+                const videoUrl = card.dataset.videoUrl;
+                let hoverTimeout;
+                
+                card.onclick = function() {
+                    openVideo(
+                        card.dataset.videoUrl,
+                        card.dataset.title,
+                        card.dataset.creator,
+                        card.dataset.category,
+                        card.dataset.id
+                    );
+                };
+                
+                if (supportsHover && video && videoUrl) {
+                    card.onmouseenter = function() {
+                        hoverTimeout = setTimeout(() => {
+                            if (!video.src) {
+                                video.src = videoUrl;
+                            }
+                            video.currentTime = 0;
+                            video.play().then(() => {
+                                video.classList.add('playing');
+                            }).catch(() => {});
+                        }, 200);
+                    };
+                    
+                    card.onmouseleave = function() {
+                        clearTimeout(hoverTimeout);
+                        video.pause();
+                        video.classList.remove('playing');
+                    };
+                }
+            });
+        }
+        
+        async function loadCategory(category) {
+            const gallery = document.querySelector('.gallery');
+            const emptyState = document.querySelector('.empty-state');
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.category === category);
+            });
+            
+            if (gallery) gallery.classList.add('loading');
+            
+            try {
+                const response = await fetch(`/api/showcase/items?category=${category}`);
+                const data = await response.json();
+                
+                history.replaceState({}, '', `/showcase?category=${category}`);
+                currentCategory = category;
+                
+                const container = document.querySelector('.gallery') || document.querySelector('.empty-state').parentNode;
+                
+                if (data.items && data.items.length > 0) {
+                    let html = '<div class="gallery">';
+                    data.items.forEach(item => {
+                        const creatorInitial = (item.creator_name || 'A')[0].toUpperCase();
+                        html += `
+                            <div class="clip-card" 
+                                 data-video-url="${item.video_url}"
+                                 data-title="${item.title}"
+                                 data-creator="${item.creator_name || 'Anonymous'}"
+                                 data-category="${item.category || 'General'}"
+                                 data-id="${item.id}">
+                                <div class="clip-thumbnail">
+                                    ${item.thumbnail_url ? `<img src="${item.thumbnail_url}" alt="${item.title}" loading="lazy">` : ''}
+                                    <video muted loop playsinline preload="none"></video>
+                                    <div class="play-overlay">
+                                        <div class="play-btn">
+                                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        </div>
+                                    </div>
+                                    <span class="clip-views">${item.view_count || 0} views</span>
+                                </div>
+                                <div class="clip-info">
+                                    <h3>${item.title}</h3>
+                                    <div class="clip-meta">
+                                        <div class="clip-creator">
+                                            <span class="clip-creator-avatar">${creatorInitial}</span>
+                                            <span>${item.creator_name || 'Anonymous'}</span>
+                                        </div>
+                                        <span>•</span>
+                                        <span>${item.category || 'General'}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                    
+                    if (gallery) {
+                        gallery.outerHTML = html;
+                    } else if (emptyState) {
+                        emptyState.outerHTML = html;
+                    }
+                    
+                    initClipCards();
+                } else {
+                    const newGallery = document.querySelector('.gallery');
+                    if (newGallery) {
+                        newGallery.outerHTML = '<div class="empty-state"><h3>No clips yet</h3><p>Be the first to share your viral clip!</p></div>';
+                    }
+                }
+            } catch (err) {
+                console.error('Failed to load category:', err);
+                if (gallery) gallery.classList.remove('loading');
+            }
+        }
+        
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => loadCategory(btn.dataset.category));
+        });
+        
+        initClipCards();
+    </script>
+</body>
+</html>

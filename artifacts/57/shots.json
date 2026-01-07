@@ -1,0 +1,95 @@
+{
+  "video_id": 0,
+  "total_shots": 8,
+  "is_multicam": true,
+  "shots": [
+    {
+      "shot_id": "shot_0000",
+      "start": 0.0,
+      "end": 1.502,
+      "angle_id": "A",
+      "shot_type": "closeup",
+      "layout_type": "single",
+      "speaker_on_screen_confidence": 0.0,
+      "keyframe_path": null,
+      "visual_hash": null
+    },
+    {
+      "shot_id": "shot_0004",
+      "start": 2.002,
+      "end": 2.669,
+      "angle_id": "B",
+      "shot_type": "medium",
+      "layout_type": "single",
+      "speaker_on_screen_confidence": 0.0,
+      "keyframe_path": null,
+      "visual_hash": null
+    },
+    {
+      "shot_id": "shot_0006",
+      "start": 2.836,
+      "end": 3.337,
+      "angle_id": "C",
+      "shot_type": "medium",
+      "layout_type": "single",
+      "speaker_on_screen_confidence": 0.0,
+      "keyframe_path": null,
+      "visual_hash": null
+    },
+    {
+      "shot_id": "shot_0010",
+      "start": 3.837,
+      "end": 5.506,
+      "angle_id": "D",
+      "shot_type": "closeup",
+      "layout_type": "single",
+      "speaker_on_screen_confidence": 0.0,
+      "keyframe_path": null,
+      "visual_hash": null
+    },
+    {
+      "shot_id": "shot_0030",
+      "start": 8.675,
+      "end": 11.178,
+      "angle_id": "E",
+      "shot_type": "closeup",
+      "layout_type": "single",
+      "speaker_on_screen_confidence": 0.0,
+      "keyframe_path": null,
+      "visual_hash": null
+    },
+    {
+      "shot_id": "shot_0033",
+      "start": 11.511,
+      "end": 13.18,
+      "angle_id": "F",
+      "shot_type": "screen_share",
+      "layout_type": "single",
+      "speaker_on_screen_confidence": 0.0,
+      "keyframe_path": null,
+      "visual_hash": null
+    },
+    {
+      "shot_id": "shot_0034",
+      "start": 13.18,
+      "end": 13.68,
+      "angle_id": "G",
+      "shot_type": "medium",
+      "layout_type": "single",
+      "speaker_on_screen_confidence": 0.0,
+      "keyframe_path": null,
+      "visual_hash": null
+    },
+    {
+      "shot_id": "shot_0035",
+      "start": 13.68,
+      "end": 15.015,
+      "angle_id": "H",
+      "shot_type": "wide",
+      "layout_type": "single",
+      "speaker_on_screen_confidence": 0.0,
+      "keyframe_path": null,
+      "visual_hash": null
+    }
+  ]
+}

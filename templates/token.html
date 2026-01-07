@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$FRENZY Token - The Utility Token for Creators</title>
+    <meta name="description" content="Frenzy Token powers viral rewards, subscription discounts, sponsor campaigns, and exclusive access on the Frenzy platform.">
+    <meta property="og:title" content="$FRENZY Token - The Utility Token for Creators">
+    <meta property="og:description" content="Earn rewards for viral content, get 15% subscription discounts, and access the Private Club.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="/static/images/frenzy-logo-transparent.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-base-black: #000000;
+            --color-base-white: #ffffff;
+            
+            --color-neutral-950: #050508;
+            --color-neutral-900: #0a0a10;
+            --color-neutral-850: #0f0f18;
+            --color-neutral-800: #14141f;
+            --color-neutral-700: #1a1a2e;
+            --color-neutral-600: #2a2a40;
+            --color-neutral-500: #3a3a55;
+            --color-neutral-400: #6a6a85;
+            --color-neutral-300: #9a9ab5;
+            --color-neutral-200: #cacade;
+            --color-neutral-100: #e4e4f0;
+            --color-neutral-50: #fafaff;
+
+            --color-cyan: #00D4FF;
+            --color-cyan-light: #33DFFF;
+            --color-cyan-dark: #00A8CC;
+            --color-cyan-glow: rgba(0, 212, 255, 0.6);
+            
+            --color-pink: #FF0080;
+            --color-pink-light: #FF3399;
+            --color-pink-dark: #CC0066;
+            --color-pink-glow: rgba(255, 0, 128, 0.6);
+            
+            --color-brand-500: var(--color-cyan);
+            --color-brand-glow: var(--color-cyan-glow);
+
+            --color-bg-primary: var(--color-neutral-950);
+            --color-bg-secondary: var(--color-neutral-900);
+            --color-bg-elevated: var(--color-neutral-850);
+            --color-bg-surface: rgba(0, 212, 255, 0.03);
+            --color-bg-surface-hover: rgba(0, 212, 255, 0.08);
+            
+            --color-border-subtle: rgba(0, 212, 255, 0.1);
+            --color-border-default: rgba(0, 212, 255, 0.2);
+            --color-border-strong: rgba(0, 212, 255, 0.35);
+            --color-border-pink: rgba(255, 0, 128, 0.4);
+
+            --color-text-primary: var(--color-neutral-50);
+            --color-text-secondary: var(--color-neutral-300);
+            --color-text-muted: var(--color-neutral-400);
+
+            --gradient-brand: linear-gradient(135deg, var(--color-cyan) 0%, var(--color-pink) 100%);
+            --gradient-brand-reverse: linear-gradient(135deg, var(--color-pink) 0%, var(--color-cyan) 100%);
+            --gradient-brand-subtle: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(255, 0, 128, 0.08) 100%);
+            --gradient-surface: linear-gradient(180deg, rgba(0, 212, 255, 0.05) 0%, rgba(255, 0, 128, 0.02) 100%);
+
+            --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            --font-family-display: 'Space Grotesk', var(--font-family-base);
+            
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 1.875rem;
+            --font-size-4xl: 2.25rem;
+            --font-size-5xl: 3rem;
+            --font-size-6xl: 3.75rem;
+            --font-size-7xl: 4.5rem;
+
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-5: 1.25rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-10: 2.5rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            --space-20: 5rem;
+            --space-24: 6rem;
+
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 20px;
+            --radius-full: 9999px;
+
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 32px var(--color-brand-glow);
+
+            --duration-fast: 150ms;
+            --duration-normal: 200ms;
+            --duration-slow: 300ms;
+            --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-normal);
+            line-height: 1.6;
+            color: var(--color-text-primary);
+            background: var(--color-bg-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-effects {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-gradient-primary {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0, 212, 255, 0.2), transparent 50%),
+                radial-gradient(ellipse 60% 50% at 90% 20%, rgba(255, 0, 128, 0.15), transparent 50%),
+                radial-gradient(ellipse 50% 40% at 10% 80%, rgba(0, 212, 255, 0.1), transparent 50%),
+                radial-gradient(ellipse 40% 30% at 70% 90%, rgba(255, 0, 128, 0.08), transparent 50%);
+            animation: bgPulse 8s ease-in-out infinite alternate;
+        }
+        
+        @keyframes bgPulse {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            padding: 0 var(--space-10);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(5, 5, 8, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border-subtle);
+            z-index: 100;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .nav-brand-logo {
+            height: 92px;
+            width: auto;
+            filter: drop-shadow(0 0 20px var(--color-cyan-glow));
+            transition: all var(--duration-slow) var(--ease-default);
+        }
+
+        .nav-brand:hover .nav-brand-logo {
+            filter: drop-shadow(0 0 20px var(--color-cyan-glow)) drop-shadow(0 0 30px var(--color-pink-glow));
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--space-8);
+        }
+
+        .nav-link {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            transition: color var(--duration-fast) var(--ease-default);
+        }
+
+        .nav-link:hover {
+            color: var(--color-cyan);
+        }
+
+        .nav-link.active {
+            color: var(--color-cyan);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            padding: var(--space-3) var(--space-6);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-semibold);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-default);
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-brand);
+            color: var(--color-base-black);
+            box-shadow: var(--shadow-md), 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg), 0 0 40px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--color-text-secondary);
+            border: 1px solid var(--color-border-default);
+        }
+
+        .btn-ghost:hover {
+            color: var(--color-text-primary);
+            border-color: var(--color-border-strong);
+            background: var(--color-bg-surface);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--color-border-default);
+            color: var(--color-text-primary);
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(5, 5, 8, 0.98);
+            z-index: 200;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-8);
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: var(--space-5);
+            right: var(--space-5);
+            background: transparent;
+            border: none;
+            color: var(--color-text-primary);
+            font-size: 32px;
+            cursor: pointer;
+        }
+
+        .mobile-nav a {
+            color: var(--color-text-primary);
+            text-decoration: none;
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+            font-family: var(--font-family-display);
+        }
+
+        .mobile-nav a.active {
+            color: var(--color-cyan);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 160px var(--space-10) var(--space-20);
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            background: var(--color-bg-surface);
+            border: 1px solid var(--color-border-default);
+            padding: var(--space-2) var(--space-5);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            color: var(--color-cyan);
+            margin-bottom: var(--space-6);
+        }
+
+        .hero h1 {
+            font-family: var(--font-family-display);
+            font-size: var(--font-size-7xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-4);
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: var(--font-size-xl);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-8);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .hero-tagline {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-8);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-10);
+        }
+
+        .tagline-item {
+            color: var(--color-text-muted);
+            font-size: var(--font-size-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: var(--font-weight-medium);
+        }
+
+        .section {
+            padding: var(--space-20) var(--space-10);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-family-display);
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            text-align: center;
+            margin-bottom: var(--space-4);
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            color: var(--color-text-secondary);
+            text-align: center;
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-16);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .utility-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-8);
+        }
+
+        .utility-card {
+            background: var(--gradient-surface);
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-10);
+            transition: all var(--duration-slow) var(--ease-default);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .utility-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-brand);
+            opacity: 0;
+            transition: opacity var(--duration-slow) var(--ease-default);
+        }
+
+        .utility-card:hover {
+            border-color: var(--color-border-strong);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .utility-card:hover::before {
+            opacity: 1;
+        }
+
+        .utility-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--gradient-brand);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: var(--space-6);
+        }
+
+        .utility-card h3 {
+            font-family: var(--font-family-display);
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-2);
+        }
+
+        .utility-card .card-subtitle {
+            color: var(--color-cyan);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-4);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .utility-card p {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-5);
+            line-height: 1.7;
+        }
+
+        .utility-card ul {
+            list-style: none;
+        }
+
+        .utility-card li {
+            color: var(--color-text-secondary);
+            padding: var(--space-2) 0;
+            padding-left: var(--space-8);
+            position: relative;
+        }
+
+        .utility-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--gradient-brand);
+            border-radius: 50%;
+        }
+
+        .utility-card li::after {
+            content: '\2713';
+            position: absolute;
+            left: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 11px;
+            color: var(--color-base-black);
+            font-weight: var(--font-weight-bold);
+        }
+
+        .highlight-text {
+            color: var(--color-cyan);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .pink-highlight {
+            color: var(--color-pink);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .token-supply-section {
+            background: var(--color-bg-secondary);
+            border-top: 1px solid var(--color-border-subtle);
+            border-bottom: 1px solid var(--color-border-subtle);
+            padding: var(--space-20) var(--space-10);
+        }
+
+        .token-supply-section .section-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .supply-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-6);
+            margin-top: var(--space-10);
+        }
+
+        .supply-item {
+            text-align: center;
+            padding: var(--space-8) var(--space-5);
+            background: var(--color-bg-surface);
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-xl);
+        }
+
+        .supply-value {
+            font-family: var(--font-family-display);
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-2);
+        }
+
+        .supply-label {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .supply-note {
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: var(--font-size-sm);
+            margin-top: var(--space-6);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .why-section {
+            background: linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-8);
+        }
+
+        .why-card {
+            background: var(--color-bg-surface);
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-10);
+            text-align: center;
+        }
+
+        .why-card h3 {
+            font-family: var(--font-family-display);
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-5);
+            color: var(--color-cyan);
+        }
+
+        .why-card ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .why-card li {
+            color: var(--color-text-secondary);
+            padding: var(--space-3) 0;
+            border-bottom: 1px solid var(--color-border-subtle);
+        }
+
+        .why-card li:last-child {
+            border-bottom: none;
+        }
+
+        .faq-section {
+            background: var(--color-bg-primary);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 1px solid var(--color-border-default);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-4);
+            overflow: hidden;
+            background: var(--color-bg-surface);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: var(--space-6);
+            background: transparent;
+            border: none;
+            color: var(--color-text-primary);
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-family-display);
+            transition: background var(--duration-fast) var(--ease-default);
+        }
+
+        .faq-question:hover {
+            background: var(--color-bg-surface-hover);
+        }
+
+        .faq-icon {
+            font-size: 24px;
+            color: var(--color-cyan);
+            transition: transform var(--duration-slow) var(--ease-default);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--duration-slow) var(--ease-default);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 400px;
+        }
+
+        .faq-answer-content {
+            padding: 0 var(--space-6) var(--space-6);
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: var(--space-24) var(--space-10);
+            background: linear-gradient(180deg, var(--color-bg-secondary) 0%, var(--color-bg-primary) 100%);
+        }
+
+        .cta-section h2 {
+            font-family: var(--font-family-display);
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-4);
+        }
+
+        .cta-section > p {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-8);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .disclaimer {
+            margin-top: var(--space-16);
+            padding: var(--space-8);
+            background: rgba(255, 0, 128, 0.05);
+            border: 1px solid var(--color-border-pink);
+            border-radius: var(--radius-lg);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .disclaimer p {
+            color: var(--color-text-muted);
+            font-size: var(--font-size-sm);
+            line-height: 1.7;
+            margin-bottom: var(--space-2);
+        }
+
+        .disclaimer p:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer {
+            padding: var(--space-10);
+            border-top: 1px solid var(--color-border-subtle);
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-8);
+            margin-bottom: var(--space-5);
+        }
+
+        .footer-links a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: var(--font-size-sm);
+            transition: color var(--duration-fast) var(--ease-default);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-cyan);
+        }
+
+        .footer-copyright {
+            color: var(--color-text-muted);
+            font-size: var(--font-size-sm);
+        }
+
+        @media (max-width: 1024px) {
+            .utility-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .supply-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                height: 70px;
+                padding: 0 var(--space-4);
+            }
+
+            .nav-brand-logo {
+                height: 65px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 120px var(--space-5) var(--space-12);
+            }
+
+            .hero h1 {
+                font-size: var(--font-size-4xl);
+            }
+
+            .hero-subtitle {
+                font-size: var(--font-size-base);
+            }
+
+            .hero-tagline {
+                gap: var(--space-4);
+            }
+
+            .section {
+                padding: var(--space-16) var(--space-5);
+            }
+
+            .section-title {
+                font-size: var(--font-size-3xl);
+            }
+
+            .utility-card {
+                padding: var(--space-8);
+            }
+
+            .supply-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: var(--space-4);
+            }
+
+            .supply-value {
+                font-size: var(--font-size-2xl);
+            }
+
+            .token-supply-section {
+                padding: var(--space-16) var(--space-5);
+            }
+
+            .cta-section {
+                padding: var(--space-16) var(--space-5);
+            }
+
+            .cta-section h2 {
+                font-size: var(--font-size-3xl);
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                gap: var(--space-4);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-effects" aria-hidden="true">
+        <div class="bg-gradient-primary"></div>
+    </div>
+
+    <nav class="nav">
+        <a href="/" class="nav-brand">
+            <img src="/static/images/frenzy-logo-transparent.png" alt="Frenzy" class="nav-brand-logo">
+        </a>
+        <div class="nav-menu">
+            <a href="/#features" class="nav-link">Features</a>
+            <a href="/#how-it-works" class="nav-link">How It Works</a>
+            <a href="/#pricing" class="nav-link">Pricing</a>
+            <a href="/token" class="nav-link active">$FRENZY</a>
+        </div>
+        <div class="nav-actions">
+            {% if user %}
+            <a href="/dashboard" class="btn btn-primary">Dashboard</a>
+            {% else %}
+            <a href="/auth/login" class="btn btn-ghost">Log in</a>
+            <a href="/auth/signup" class="btn btn-primary">Get Started</a>
+            {% endif %}
+        </div>
+        <button class="mobile-menu-btn" onclick="openMobileMenu()" aria-label="Open menu">&#9776;</button>
+    </nav>
+
+    <nav class="mobile-nav" id="mobileNav">
+        <button class="mobile-nav-close" onclick="closeMobileMenu()" aria-label="Close menu">&times;</button>
+        <a href="/#features" onclick="closeMobileMenu()">Features</a>
+        <a href="/#how-it-works" onclick="closeMobileMenu()">How It Works</a>
+        <a href="/#pricing" onclick="closeMobileMenu()">Pricing</a>
+        <a href="/token" class="active" onclick="closeMobileMenu()">$FRENZY</a>
+        {% if user %}
+        <a href="/dashboard" onclick="closeMobileMenu()">Dashboard</a>
+        {% else %}
+        <a href="/auth/signup" onclick="closeMobileMenu()">Get Started</a>
+        {% endif %}
+    </nav>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>Utility Token</span>
+        </div>
+        <h1>$FRENZY Token</h1>
+        <p class="hero-subtitle">The utility token powering the Frenzy creator platform. Reward performance. Reduce costs. Unlock access.</p>
+        <div class="hero-tagline">
+            <span class="tagline-item">No speculation</span>
+            <span class="tagline-item">No promises</span>
+            <span class="tagline-item">Just usage</span>
+        </div>
+        <a href="/auth/signup" class="btn btn-primary">Start Creating</a>
+    </section>
+
+    <section class="section" id="utilities">
+        <h2 class="section-title">What $FRENZY Token Is Used For</h2>
+        <p class="section-subtitle">Four core utilities that power the Frenzy ecosystem</p>
+        
+        <div class="utility-grid">
+            <div class="utility-card">
+                <div class="utility-icon">&#127942;</div>
+                <h3>Viral Performance Rewards</h3>
+                <div class="card-subtitle">Earned, not farmed</div>
+                <p>Creators earn $FRENZY Tokens only when their clips go viral. <span class="highlight-text">No posting = no rewards. No performance = no rewards.</span></p>
+                <ul>
+                    <li>Must be on a paid Frenzy subscription</li>
+                    <li>Clips must meet viral performance thresholds</li>
+                    <li>Tokens reward real reach and engagement</li>
+                    <li>Proof of creator performance</li>
+                </ul>
+            </div>
+            
+            <div class="utility-card">
+                <div class="utility-icon">&#128181;</div>
+                <h3>Subscription Discounts</h3>
+                <div class="card-subtitle">Real utility, every month</div>
+                <p>Receive a <span class="pink-highlight">15% discount</span> on your Frenzy subscription when paying with $FRENZY Tokens.</p>
+                <ul>
+                    <li>Discount applies every billing cycle</li>
+                    <li>Remains active as long as you pay with tokens</li>
+                    <li>No minimum holding requirement</li>
+                    <li>No lockups required</li>
+                </ul>
+            </div>
+            
+            <div class="utility-card">
+                <div class="utility-icon">&#128081;</div>
+                <h3>Private Club Access</h3>
+                <div class="card-subtitle">Community, access, and early value</div>
+                <p>Token holders gain access to the Frenzy Private Club with exclusive benefits and direct access to the team.</p>
+                <ul>
+                    <li>Live streams and AMAs</li>
+                    <li>Special giveaways and contests</li>
+                    <li>Early feature releases</li>
+                    <li>Exclusive merch drops</li>
+                </ul>
+            </div>
+            
+            <div class="utility-card">
+                <div class="utility-icon">&#128640;</div>
+                <h3>Sponsor Campaigns</h3>
+                <div class="card-subtitle">Performance-based on-platform rewards</div>
+                <p>Sponsors deposit $FRENZY Tokens into escrow pools on the Frenzy platform. Creators earn these tokens when their clips meet sponsor-defined KPIs. <span class="highlight-text">All rewards stay within the platform ecosystem.</span></p>
+                <ul>
+                    <li>Sponsors define on-platform performance thresholds</li>
+                    <li>Tokens held in smart escrow until KPIs are met</li>
+                    <li>Creators earn tokens redeemable for platform benefits</li>
+                    <li>Frenzy verifies all results before distribution</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="token-supply-section" id="tokenomics">
+        <div class="section-content">
+            <h2 class="section-title">Token Supply</h2>
+            <p class="section-subtitle">Fair launch. No private sales. No presale. No ICO. Everyone enters the same way.</p>
+            
+            <div class="supply-grid">
+                <div class="supply-item">
+                    <div class="supply-value">500M</div>
+                    <div class="supply-label">Total Supply (Fixed)</div>
+                </div>
+                <div class="supply-item">
+                    <div class="supply-value">Fair</div>
+                    <div class="supply-label">Launch Type</div>
+                </div>
+                <div class="supply-item">
+                    <div class="supply-value">20%</div>
+                    <div class="supply-label">Team (24mo Vesting)</div>
+                </div>
+                <div class="supply-item">
+                    <div class="supply-value">Auto</div>
+                    <div class="supply-label">Liquidity Locked</div>
+                </div>
+            </div>
+            <p class="supply-note">
+                Team tokens are locked for 24 months with linear vesting. There is no token sale, ICO, or presale. Tokens are earned through platform participation only.
+            </p>
+        </div>
+    </section>
+
+    <section class="section why-section" id="benefits">
+        <h2 class="section-title">Why This Model Works</h2>
+        <p class="section-subtitle">Aligned incentives for everyone in the ecosystem</p>
+        
+        <div class="why-grid">
+            <div class="why-card">
+                <h3>For Creators</h3>
+                <ul>
+                    <li>Earn rewards only for real performance</li>
+                    <li>Lower subscription costs using tokens</li>
+                    <li>Access private opportunities and early features</li>
+                    <li>Clear path from content to income</li>
+                </ul>
+            </div>
+            
+            <div class="why-card">
+                <h3>For Sponsors</h3>
+                <ul>
+                    <li>Performance-only payouts</li>
+                    <li>Transparent reward mechanics</li>
+                    <li>No agency markups</li>
+                    <li>No fake engagement</li>
+                </ul>
+            </div>
+            
+            <div class="why-card">
+                <h3>For Frenzy</h3>
+                <ul>
+                    <li>Tokens drive paid subscriptions</li>
+                    <li>Tokens increase creator retention</li>
+                    <li>Tokens power sponsor demand</li>
+                    <li>Platform revenue stays measurable</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Everything you need to know about $FRENZY Token</p>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>What is $FRENZY Token?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        $FRENZY Token is a utility token used within the Frenzy platform to power rewards, discounts, campaigns, and private access. It is used to access features and benefits through platform participation.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do creators earn $FRENZY Tokens?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Creators earn $FRENZY Tokens when they are on a paid Frenzy plan and their clips meet Frenzy's viral performance thresholds or hit sponsor-defined campaign KPIs. Tokens are distributed based on measurable platform activity.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>Can free users earn $FRENZY Tokens?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        No. Participation in viral rewards and sponsor campaigns requires an active paid subscription. This ensures tokens reward genuine platform engagement.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>What can $FRENZY Tokens be used for?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        Subscription payments with a 15% discount, access to the Frenzy Private Club, sponsor campaign participation, and platform rewards and incentives.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>Do $FRENZY Tokens represent ownership or profits?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        No. $FRENZY Tokens do not represent equity, revenue share, governance rights, or investment returns. They are utility tokens used for platform features and benefits.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>Is $FRENZY Token required to use Frenzy?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        No. Frenzy can be used without holding tokens. Tokens provide optional benefits like subscription discounts and Private Club access, but are not required to use the core platform features.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>Is $FRENZY Token a security or investment?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <strong>No. $FRENZY Token is not a security, investment contract, or financial instrument.</strong> It is a utility token with no expectation of profit, no ownership rights, no revenue share, and no governance rights. Tokens have no guaranteed value and should only be acquired for platform usage.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>Is there a token sale, ICO, or presale?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <strong>No.</strong> $FRENZY Token was launched fairly with no private sale, no ICO, no presale, and no insider allocations. Tokens are earned through platform participation (viral rewards, sponsor campaigns) or acquired on decentralized exchanges for platform utility purposes only.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>Will $FRENZY Token increase in value?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <div class="faq-answer-content">
+                        <strong>We make no promises or guarantees about token value.</strong> $FRENZY Token is designed for utility within the platform, not speculation. There is no expectation of profit, and tokens may have no value outside the platform. Only acquire tokens if you intend to use them for platform features.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Ready to Start Creating?</h2>
+        <p>Frenzy is the go-to platform for creators, where performance is rewarded, costs are reduced, and sponsors only pay for real results.</p>
+        <a href="/auth/signup" class="btn btn-primary">Get Started Free</a>
+        
+        <div class="disclaimer">
+            <p><strong>IMPORTANT LEGAL DISCLAIMER:</strong></p>
+            <p><strong>NOT A SECURITY:</strong> $FRENZY Token is a utility token, not a security, investment contract, or financial instrument. It does not represent equity, ownership, revenue share, governance rights, or any claim to profits.</p>
+            <p><strong>NO EXPECTATION OF PROFIT:</strong> Frenzy makes no promises, guarantees, or representations regarding token value. Tokens are designed for platform utility only and may have no value outside the Frenzy platform.</p>
+            <p><strong>NO TOKEN SALE:</strong> There is no ICO, presale, private sale, or token offering. Tokens are earned through platform participation or acquired on decentralized exchanges for utility purposes only.</p>
+            <p><strong>RISK NOTICE:</strong> Crypto assets are volatile and speculative. Only participate if you understand the risks and intend to use tokens for platform features. This is not financial advice.</p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="/terms">Terms of Service</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="mailto:support@frenzyflow.app">Contact</a>
+        </div>
+        <p class="footer-copyright">&copy; 2025 Frenzy. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function toggleFaq(button) {
+            const faqItem = button.parentElement;
+            const wasActive = faqItem.classList.contains('active');
+            
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            if (!wasActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        function openMobileMenu() {
+            document.getElementById('mobileNav').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileNav').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    </script>
+</body>
+</html>

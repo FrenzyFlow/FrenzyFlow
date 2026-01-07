@@ -1,0 +1,79 @@
+{
+  "total_candidates": 2,
+  "candidates": [
+    {
+      "candidate_id": "scene_0000",
+      "start": 0.0,
+      "end": 15.0,
+      "duration": 15.0,
+      "source_type": "scene_boundary",
+      "source_concept_id": null,
+      "transcript": "For too long noise has drowned out real creators The loudest accounts ruled the genuine ones ignored But that ends now BlaBla protocol changes the game Our six layer AI",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 8,
+        "audio_energy": 0.40799928456825196,
+        "motion": 0.3069017962962962,
+        "word_count": 30,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "B",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "serious",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "scene_0015",
+      "start": 6.8,
+      "end": 33.8,
+      "duration": 26.999999999999996,
+      "source_type": "scene_boundary",
+      "source_concept_id": null,
+      "transcript": "the genuine ones ignored But that ends now BlaBla protocol changes the game Our six layer AI system filters noise spots truths and rewards impact that actually matters Real influence earns fake engagement gets nothing This is the new BlaBla protocol Awareness transparency and real influence",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 9,
+        "audio_energy": 0.3869697341281965,
+        "motion": 0.21777835988562097,
+        "word_count": 46,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "B",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "serious",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    }
+  ]
+}

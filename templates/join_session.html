@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Join Session - Frenzy Live</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a14;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .join-container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00D4FF, #FF0080);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+        
+        .session-info {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .session-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .session-status {
+            font-size: 12px;
+            color: #00D4FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #00FF88;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-size: 16px;
+            color: white;
+            transition: all 0.2s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #00D4FF;
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .preview-section {
+            margin-bottom: 24px;
+        }
+        
+        .preview-video {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #1a1a2e;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .preview-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+        
+        .preview-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 14px;
+        }
+        
+        .media-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        
+        .media-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        
+        .media-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .media-btn.active {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: #00D4FF;
+        }
+        
+        .media-btn.muted {
+            background: rgba(255, 0, 128, 0.2);
+            border-color: #FF0080;
+        }
+        
+        .join-btn {
+            width: 100%;
+            padding: 14px 24px;
+            background: linear-gradient(135deg, #00D4FF, #FF0080);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .join-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 212, 255, 0.3);
+        }
+        
+        .join-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .error-message {
+            background: rgba(255, 0, 128, 0.1);
+            border: 1px solid #FF0080;
+            border-radius: 8px;
+            padding: 12px;
+            color: #FF0080;
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        
+        .error-message.visible {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="join-container">
+        <div class="logo">Frenzy Live</div>
+        <div class="subtitle">You've been invited to join a live session</div>
+        
+        <div class="session-info">
+            <div class="session-name">{{ session.name or 'Live Session' }}</div>
+            <div class="session-status">
+                <span class="status-dot"></span>
+                <span>Session is {{ session.status }}</span>
+            </div>
+        </div>
+        
+        <div class="error-message" id="errorMessage"></div>
+        
+        <div class="form-group">
+            <label class="form-label">Your Display Name</label>
+            <input type="text" class="form-input" id="displayName" placeholder="Enter your name" maxlength="50" required>
+        </div>
+        
+        <div class="preview-section">
+            <div class="preview-video">
+                <video id="previewVideo" autoplay muted playsinline></video>
+                <div class="preview-placeholder" id="previewPlaceholder">Camera preview</div>
+            </div>
+            <div class="media-controls">
+                <button class="media-btn active" id="cameraBtn" onclick="toggleCamera()">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1v-3.5l4 4v-11l-4 4z"/></svg>
+                    Camera
+                </button>
+                <button class="media-btn active" id="micBtn" onclick="toggleMic()">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14a3 3 0 003-3V6a3 3 0 00-6 0v5a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 0014 0h-2zm-5 9a7 7 0 01-7-7H3a9 9 0 0018 0h-2a7 7 0 01-7 7z"/></svg>
+                    Mic
+                </button>
+            </div>
+        </div>
+        
+        <button class="join-btn" id="joinBtn" onclick="joinSession()">
+            Join Session
+        </button>
+    </div>
+    
+    <script>
+        const sessionId = '{{ session.id }}';
+        const token = '{{ token }}';
+        let localStream = null;
+        let cameraEnabled = true;
+        let micEnabled = true;
+        
+        async function initMedia() {
+            try {
+                localStream = await navigator.mediaDevices.getUserMedia({
+                    video: true,
+                    audio: true
+                });
+                
+                const previewVideo = document.getElementById('previewVideo');
+                previewVideo.srcObject = localStream;
+                document.getElementById('previewPlaceholder').style.display = 'none';
+            } catch (err) {
+                console.error('Failed to get media:', err);
+                showError('Could not access camera/microphone. Please check permissions.');
+            }
+        }
+        
+        function toggleCamera() {
+            if (!localStream) return;
+            
+            const videoTrack = localStream.getVideoTracks()[0];
+            if (videoTrack) {
+                cameraEnabled = !cameraEnabled;
+                videoTrack.enabled = cameraEnabled;
+                
+                const btn = document.getElementById('cameraBtn');
+                btn.classList.toggle('active', cameraEnabled);
+                btn.classList.toggle('muted', !cameraEnabled);
+            }
+        }
+        
+        function toggleMic() {
+            if (!localStream) return;
+            
+            const audioTrack = localStream.getAudioTracks()[0];
+            if (audioTrack) {
+                micEnabled = !micEnabled;
+                audioTrack.enabled = micEnabled;
+                
+                const btn = document.getElementById('micBtn');
+                btn.classList.toggle('active', micEnabled);
+                btn.classList.toggle('muted', !micEnabled);
+            }
+        }
+        
+        function showError(message) {
+            const errorEl = document.getElementById('errorMessage');
+            errorEl.textContent = message;
+            errorEl.classList.add('visible');
+        }
+        
+        function getCSRFToken() {
+            // Try meta tag first (most reliable)
+            const metaTag = document.querySelector('meta[name="csrf-token"]');
+            if (metaTag) {
+                return metaTag.getAttribute('content');
+            }
+            // Fallback to cookie
+            const name = '_csrf_token=';
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name)) {
+                    return cookie.substring(name.length);
+                }
+            }
+            return '';
+        }
+        
+        async function joinSession() {
+            const displayName = document.getElementById('displayName').value.trim();
+            
+            if (!displayName) {
+                showError('Please enter your display name');
+                return;
+            }
+            
+            const joinBtn = document.getElementById('joinBtn');
+            joinBtn.disabled = true;
+            joinBtn.textContent = 'Joining...';
+            
+            try {
+                const csrfToken = getCSRFToken();
+                const response = await fetch(`/api/sessions/${sessionId}/join`, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrfToken
+                    },
+                    body: JSON.stringify({
+                        token: token,
+                        displayName: displayName
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    localStorage.setItem('participantId', data.participant.id);
+                    localStorage.setItem('participantName', displayName);
+                    localStorage.setItem('audioEnabled', micEnabled);
+                    localStorage.setItem('videoEnabled', cameraEnabled);
+                    
+                    window.location.href = `/live-studio?session=${sessionId}&participant=${data.participant.id}`;
+                } else {
+                    showError(data.error || 'Failed to join session');
+                    joinBtn.disabled = false;
+                    joinBtn.textContent = 'Join Session';
+                }
+            } catch (err) {
+                console.error('Join error:', err);
+                showError('Failed to join session. Please try again.');
+                joinBtn.disabled = false;
+                joinBtn.textContent = 'Join Session';
+            }
+        }
+        
+        initMedia();
+    </script>
+</body>
+</html>

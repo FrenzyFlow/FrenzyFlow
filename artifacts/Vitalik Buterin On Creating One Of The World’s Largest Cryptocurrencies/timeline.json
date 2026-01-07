@@ -1,0 +1,5826 @@
+{
+  "video_id": 0,
+  "duration": 123.16,
+  "words": [
+    {
+      "start": 6.940000057220459,
+      "end": 7.539999961853027,
+      "word": "So",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 7.760000228881836,
+      "end": 7.760000228881836,
+      "word": "I",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 7.760000228881836,
+      "end": 8.100000381469727,
+      "word": "first",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 8.100000381469727,
+      "end": 8.460000038146973,
+      "word": "got",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 8.460000038146973,
+      "end": 8.65999984741211,
+      "word": "into",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 8.65999984741211,
+      "end": 8.880000114440918,
+      "word": "the",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 8.880000114440918,
+      "end": 9.180000305175781,
+      "word": "crypto",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 9.180000305175781,
+      "end": 9.579999923706055,
+      "word": "space",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 9.579999923706055,
+      "end": 10.0,
+      "word": "back",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 10.0,
+      "end": 10.100000381469727,
+      "word": "when",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 10.100000381469727,
+      "end": 10.199999809265137,
+      "word": "it",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 10.199999809265137,
+      "end": 10.34000015258789,
+      "word": "was",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 10.34000015258789,
+      "end": 10.619999885559082,
+      "word": "just",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 10.619999885559082,
+      "end": 10.760000228881836,
+      "word": "called",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 10.760000228881836,
+      "end": 11.0,
+      "word": "the",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 11.0,
+      "end": 11.15999984741211,
+      "word": "Bitcoin",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 11.15999984741211,
+      "end": 11.520000457763672,
+      "word": "space",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 11.520000457763672,
+      "end": 11.819999694824219,
+      "word": "around",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 11.819999694824219,
+      "end": 12.619999885559082,
+      "word": "2011",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 12.960000038146973,
+      "end": 13.239999771118164,
+      "word": "I",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 13.239999771118164,
+      "end": 14.0600004196167,
+      "word": "heard",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 14.0600004196167,
+      "end": 14.34000015258789,
+      "word": "about",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 14.34000015258789,
+      "end": 14.600000381469727,
+      "word": "Bitcoin",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 14.600000381469727,
+      "end": 14.920000076293945,
+      "word": "in",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 14.920000076293945,
+      "end": 15.079999923706055,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 15.079999923706055,
+      "end": 15.079999923706055,
+      "word": "couple",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 15.079999923706055,
+      "end": 15.520000457763672,
+      "word": "of",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 15.520000457763672,
+      "end": 15.579999923706055,
+      "word": "places",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 15.880000114440918,
+      "end": 16.020000457763672,
+      "word": "I",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 16.020000457763672,
+      "end": 16.239999771118164,
+      "word": "thought",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 16.239999771118164,
+      "end": 16.440000534057617,
+      "word": "it",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 16.440000534057617,
+      "end": 16.579999923706055,
+      "word": "was",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 16.579999923706055,
+      "end": 16.84000015258789,
+      "word": "something",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 16.84000015258789,
+      "end": 17.239999771118164,
+      "word": "really",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 17.239999771118164,
+      "end": 17.479999542236328,
+      "word": "interesting",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 17.799999237060547,
+      "end": 18.040000915527344,
+      "word": "I",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 18.040000915527344,
+      "end": 18.540000915527344,
+      "word": "started",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 18.540000915527344,
+      "end": 18.8799991607666,
+      "word": "getting",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 18.8799991607666,
+      "end": 19.079999923706055,
+      "word": "into",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 19.079999923706055,
+      "end": 19.600000381469727,
+      "word": "the",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 19.600000381469727,
+      "end": 19.600000381469727,
+      "word": "community",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 19.600000381469727,
+      "end": 19.899999618530273,
+      "word": "more",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 19.899999618530273,
+      "end": 20.360000610351562,
+      "word": "and",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 20.360000610351562,
+      "end": 20.360000610351562,
+      "word": "more",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 20.84000015258789,
+      "end": 21.100000381469727,
+      "word": "I",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 21.100000381469727,
+      "end": 21.739999771118164,
+      "word": "co",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 21.739999771118164,
+      "end": 21.739999771118164,
+      "word": "founded",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 21.739999771118164,
+      "end": 22.420000076293945,
+      "word": "Bitcoin",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 22.420000076293945,
+      "end": 22.81999969482422,
+      "word": "Magazine",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 23.18000030517578,
+      "end": 23.239999771118164,
+      "word": "which",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 23.239999771118164,
+      "end": 23.5,
+      "word": "was",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 23.5,
+      "end": 23.799999237060547,
+      "word": "this",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 23.799999237060547,
+      "end": 24.3799991607666,
+      "word": "online",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 24.3799991607666,
+      "end": 24.84000015258789,
+      "word": "site",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 24.84000015258789,
+      "end": 25.34000015258789,
+      "word": "and",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 25.34000015258789,
+      "end": 25.979999542236328,
+      "word": "eventually",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 25.979999542236328,
+      "end": 26.219999313354492,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 26.219999313354492,
+      "end": 26.440000534057617,
+      "word": "print",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 26.440000534057617,
+      "end": 26.68000030517578,
+      "word": "magazine",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 26.68000030517578,
+      "end": 27.0,
+      "word": "that",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 27.0,
+      "end": 27.299999237060547,
+      "word": "talked",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 27.299999237060547,
+      "end": 27.899999618530273,
+      "word": "about",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 27.899999618530273,
+      "end": 28.65999984741211,
+      "word": "Bitcoin",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 28.65999984741211,
+      "end": 29.260000228881836,
+      "word": "related",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 29.260000228881836,
+      "end": 29.959999084472656,
+      "word": "technical",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 30.260000228881836,
+      "end": 30.420000076293945,
+      "word": "social",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 30.420000076293945,
+      "end": 30.84000015258789,
+      "word": "economic",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 30.940000534057617,
+      "end": 31.31999969482422,
+      "word": "whatever",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 31.31999969482422,
+      "end": 31.799999237060547,
+      "word": "topics",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 33.47999954223633,
+      "end": 34.119998931884766,
+      "word": "I",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 34.119998931884766,
+      "end": 34.7599983215332,
+      "word": "did",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 34.7599983215332,
+      "end": 34.939998626708984,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 34.939998626708984,
+      "end": 35.099998474121094,
+      "word": "lot",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 35.099998474121094,
+      "end": 35.29999923706055,
+      "word": "of",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 35.29999923706055,
+      "end": 35.619998931884766,
+      "word": "Bitcoin",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 35.619998931884766,
+      "end": 36.060001373291016,
+      "word": "related",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 36.060001373291016,
+      "end": 36.34000015258789,
+      "word": "things",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 36.34000015258789,
+      "end": 36.540000915527344,
+      "word": "for",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 36.540000915527344,
+      "end": 36.86000061035156,
+      "word": "about",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 36.86000061035156,
+      "end": 37.099998474121094,
+      "word": "two",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 37.099998474121094,
+      "end": 37.400001525878906,
+      "word": "years",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 37.70000076293945,
+      "end": 38.18000030517578,
+      "word": "eventually",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 38.18000030517578,
+      "end": 38.560001373291016,
+      "word": "dropped",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 38.560001373291016,
+      "end": 38.779998779296875,
+      "word": "out",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 38.779998779296875,
+      "end": 39.31999969482422,
+      "word": "of",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 39.31999969482422,
+      "end": 39.31999969482422,
+      "word": "university",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 39.31999969482422,
+      "end": 39.63999938964844,
+      "word": "to",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 39.63999938964844,
+      "end": 39.7599983215332,
+      "word": "join",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 39.7599983215332,
+      "end": 39.959999084472656,
+      "word": "the",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 39.959999084472656,
+      "end": 40.18000030517578,
+      "word": "space",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 40.18000030517578,
+      "end": 40.58000183105469,
+      "word": "full",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 40.58000183105469,
+      "end": 40.619998931884766,
+      "word": "time",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 41.400001525878906,
+      "end": 41.86000061035156,
+      "word": "Soon",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 41.86000061035156,
+      "end": 42.15999984741211,
+      "word": "after",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 42.15999984741211,
+      "end": 42.540000915527344,
+      "word": "that",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 42.560001373291016,
+      "end": 42.7400016784668,
+      "word": "I",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 42.7400016784668,
+      "end": 43.060001373291016,
+      "word": "started",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 43.060001373291016,
+      "end": 43.959999084472656,
+      "word": "to",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 43.959999084472656,
+      "end": 43.959999084472656,
+      "word": "realize",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 43.959999084472656,
+      "end": 45.02000045776367,
+      "word": "that",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 45.02000045776367,
+      "end": 45.31999969482422,
+      "word": "there",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 45.31999969482422,
+      "end": 45.68000030517578,
+      "word": "were",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 45.68000030517578,
+      "end": 46.36000061035156,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 46.36000061035156,
+      "end": 46.47999954223633,
+      "word": "lot",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 46.47999954223633,
+      "end": 46.7400016784668,
+      "word": "more",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 46.7400016784668,
+      "end": 47.18000030517578,
+      "word": "interesting",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 47.18000030517578,
+      "end": 47.5,
+      "word": "things",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 47.5,
+      "end": 47.720001220703125,
+      "word": "that",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 47.720001220703125,
+      "end": 47.91999816894531,
+      "word": "you",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 47.91999816894531,
+      "end": 48.119998931884766,
+      "word": "could",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 48.119998931884766,
+      "end": 48.279998779296875,
+      "word": "do",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 48.279998779296875,
+      "end": 48.52000045776367,
+      "word": "with",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 48.52000045776367,
+      "end": 49.0,
+      "word": "blockchains",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 49.0,
+      "end": 49.47999954223633,
+      "word": "than",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 49.47999954223633,
+      "end": 50.20000076293945,
+      "word": "just",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 50.20000076293945,
+      "end": 50.97999954223633,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 50.97999954223633,
+      "end": 51.20000076293945,
+      "word": "single",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 51.20000076293945,
+      "end": 51.439998626708984,
+      "word": "peer",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 51.439998626708984,
+      "end": 51.5,
+      "word": "to",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 51.5,
+      "end": 51.65999984741211,
+      "word": "peer",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 51.65999984741211,
+      "end": 52.119998931884766,
+      "word": "currency",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 52.47999954223633,
+      "end": 52.779998779296875,
+      "word": "This",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 52.779998779296875,
+      "end": 52.939998626708984,
+      "word": "was",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 52.939998626708984,
+      "end": 53.2400016784668,
+      "word": "something",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 53.2400016784668,
+      "end": 53.439998626708984,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 53.439998626708984,
+      "end": 53.52000045776367,
+      "word": "lot",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 53.52000045776367,
+      "end": 53.63999938964844,
+      "word": "of",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 53.63999938964844,
+      "end": 53.91999816894531,
+      "word": "other",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 53.91999816894531,
+      "end": 54.08000183105469,
+      "word": "people",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 54.08000183105469,
+      "end": 54.29999923706055,
+      "word": "were",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 54.29999923706055,
+      "end": 54.560001373291016,
+      "word": "starting",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 54.560001373291016,
+      "end": 55.400001525878906,
+      "word": "to",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 55.400001525878906,
+      "end": 55.400001525878906,
+      "word": "recognize",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 55.400001525878906,
+      "end": 55.540000915527344,
+      "word": "at",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 55.540000915527344,
+      "end": 55.68000030517578,
+      "word": "the",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 55.68000030517578,
+      "end": 55.91999816894531,
+      "word": "same",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 55.91999816894531,
+      "end": 56.2599983215332,
+      "word": "time",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 57.36000061035156,
+      "end": 57.65999984741211,
+      "word": "I",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 57.65999984741211,
+      "end": 57.959999084472656,
+      "word": "came",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 57.959999084472656,
+      "end": 58.29999923706055,
+      "word": "up",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 58.29999923706055,
+      "end": 58.65999984741211,
+      "word": "with",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 58.65999984741211,
+      "end": 59.36000061035156,
+      "word": "the",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 59.36000061035156,
+      "end": 60.040000915527344,
+      "word": "idea",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 60.040000915527344,
+      "end": 60.47999954223633,
+      "word": "behind",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 60.47999954223633,
+      "end": 60.91999816894531,
+      "word": "Ethereum",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 61.13999938964844,
+      "end": 61.279998779296875,
+      "word": "this",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 61.279998779296875,
+      "end": 61.599998474121094,
+      "word": "idea",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 61.599998474121094,
+      "end": 62.36000061035156,
+      "word": "of",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 62.36000061035156,
+      "end": 62.560001373291016,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 62.560001373291016,
+      "end": 62.880001068115234,
+      "word": "blockchain",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 62.880001068115234,
+      "end": 63.220001220703125,
+      "word": "with",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 63.220001220703125,
+      "end": 63.560001373291016,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 63.560001373291016,
+      "end": 63.560001373291016,
+      "word": "built",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 63.560001373291016,
+      "end": 63.7599983215332,
+      "word": "in",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 63.7599983215332,
+      "end": 64.0999984741211,
+      "word": "programming",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 64.0999984741211,
+      "end": 64.5999984741211,
+      "word": "language",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 64.5999984741211,
+      "end": 65.27999877929688,
+      "word": "as",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 65.27999877929688,
+      "end": 66.4800033569336,
+      "word": "what",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 66.4800033569336,
+      "end": 66.76000213623047,
+      "word": "I",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 66.76000213623047,
+      "end": 67.0,
+      "word": "thought",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 67.0,
+      "end": 67.30000305175781,
+      "word": "was",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 67.30000305175781,
+      "end": 68.31999969482422,
+      "word": "the",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 68.31999969482422,
+      "end": 69.95999908447266,
+      "word": "simplest",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 69.95999908447266,
+      "end": 70.22000122070312,
+      "word": "and",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 70.22000122070312,
+      "end": 70.73999786376953,
+      "word": "most",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 70.73999786376953,
+      "end": 71.12000274658203,
+      "word": "logical",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 71.12000274658203,
+      "end": 71.36000061035156,
+      "word": "way",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 71.36000061035156,
+      "end": 71.62000274658203,
+      "word": "to",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 71.62000274658203,
+      "end": 72.36000061035156,
+      "word": "actually",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 72.36000061035156,
+      "end": 72.45999908447266,
+      "word": "build",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 72.45999908447266,
+      "end": 72.94000244140625,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 72.94000244140625,
+      "end": 72.94000244140625,
+      "word": "platform",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 72.94000244140625,
+      "end": 73.16000366210938,
+      "word": "that",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 73.16000366210938,
+      "end": 73.30000305175781,
+      "word": "can",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 73.30000305175781,
+      "end": 73.45999908447266,
+      "word": "be",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 73.45999908447266,
+      "end": 73.55999755859375,
+      "word": "used",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 73.55999755859375,
+      "end": 73.73999786376953,
+      "word": "for",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 73.73999786376953,
+      "end": 73.91999816894531,
+      "word": "many",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 73.91999816894531,
+      "end": 74.12000274658203,
+      "word": "more",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 74.12000274658203,
+      "end": 74.30000305175781,
+      "word": "kinds",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 74.30000305175781,
+      "end": 75.05999755859375,
+      "word": "of",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 75.05999755859375,
+      "end": 75.05999755859375,
+      "word": "applications",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 80.62000274658203,
+      "end": 81.05999755859375,
+      "word": "Just",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 81.05999755859375,
+      "end": 81.5,
+      "word": "too",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 81.5,
+      "end": 81.83999633789062,
+      "word": "limited",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 81.83999633789062,
+      "end": 82.5,
+      "word": "functionality",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 83.81999969482422,
+      "end": 84.26000213623047,
+      "word": "Think",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 84.26000213623047,
+      "end": 84.45999908447266,
+      "word": "of",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 84.45999908447266,
+      "end": 84.62000274658203,
+      "word": "the",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 84.62000274658203,
+      "end": 84.95999908447266,
+      "word": "difference",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 84.95999908447266,
+      "end": 85.4000015258789,
+      "word": "between",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 85.4000015258789,
+      "end": 85.76000213623047,
+      "word": "something",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 85.76000213623047,
+      "end": 86.0,
+      "word": "like",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 86.0,
+      "end": 86.0999984741211,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 86.0999984741211,
+      "end": 86.33999633789062,
+      "word": "pocket",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 86.33999633789062,
+      "end": 86.80000305175781,
+      "word": "calculator",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 86.80000305175781,
+      "end": 87.05999755859375,
+      "word": "and",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 87.05999755859375,
+      "end": 87.23999786376953,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 87.23999786376953,
+      "end": 87.55999755859375,
+      "word": "smartphone",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 87.81999969482422,
+      "end": 88.26000213623047,
+      "word": "where",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 88.26000213623047,
+      "end": 88.62000274658203,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 88.62000274658203,
+      "end": 88.62000274658203,
+      "word": "pocket",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 88.62000274658203,
+      "end": 89.08000183105469,
+      "word": "calculator",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 89.08000183105469,
+      "end": 89.4000015258789,
+      "word": "does",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 89.4000015258789,
+      "end": 89.76000213623047,
+      "word": "one",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 89.76000213623047,
+      "end": 89.9800033569336,
+      "word": "thing",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 89.9800033569336,
+      "end": 90.0999984741211,
+      "word": "and",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 90.0999984741211,
+      "end": 90.23999786376953,
+      "word": "it",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 90.23999786376953,
+      "end": 90.4000015258789,
+      "word": "does",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 90.4000015258789,
+      "end": 90.72000122070312,
+      "word": "one",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 90.72000122070312,
+      "end": 90.86000061035156,
+      "word": "thing",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 90.86000061035156,
+      "end": 91.22000122070312,
+      "word": "well",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 91.44000244140625,
+      "end": 91.45999908447266,
+      "word": "but",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 91.45999908447266,
+      "end": 92.23999786376953,
+      "word": "really",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 92.23999786376953,
+      "end": 92.5,
+      "word": "people",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 92.5,
+      "end": 92.69999694824219,
+      "word": "want",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 92.69999694824219,
+      "end": 92.81999969482422,
+      "word": "to",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 92.81999969482422,
+      "end": 92.91999816894531,
+      "word": "do",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 92.91999816894531,
+      "end": 93.0999984741211,
+      "word": "all",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 93.0999984741211,
+      "end": 93.19999694824219,
+      "word": "of",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 93.19999694824219,
+      "end": 93.27999877929688,
+      "word": "these",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 93.27999877929688,
+      "end": 93.55999755859375,
+      "word": "other",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 93.55999755859375,
+      "end": 93.81999969482422,
+      "word": "things",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 94.44000244140625,
+      "end": 94.87999725341797,
+      "word": "If",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 94.87999725341797,
+      "end": 94.9800033569336,
+      "word": "you",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 94.9800033569336,
+      "end": 95.0999984741211,
+      "word": "have",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 95.0999984741211,
+      "end": 95.22000122070312,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 95.22000122070312,
+      "end": 95.5999984741211,
+      "word": "smartphone",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 95.73999786376953,
+      "end": 95.87999725341797,
+      "word": "then",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 95.87999725341797,
+      "end": 96.0,
+      "word": "on",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 96.0,
+      "end": 96.12000274658203,
+      "word": "the",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 96.12000274658203,
+      "end": 96.45999908447266,
+      "word": "smartphone",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 96.45999908447266,
+      "end": 96.63999938964844,
+      "word": "you",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 96.63999938964844,
+      "end": 96.80000305175781,
+      "word": "have",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 96.80000305175781,
+      "end": 97.18000030517578,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 97.18000030517578,
+      "end": 97.18000030517578,
+      "word": "pocket",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 97.18000030517578,
+      "end": 97.58000183105469,
+      "word": "calculator",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 97.58000183105469,
+      "end": 97.86000061035156,
+      "word": "as",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 97.86000061035156,
+      "end": 98.19999694824219,
+      "word": "an",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 98.19999694824219,
+      "end": 98.19999694824219,
+      "word": "app",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 98.36000061035156,
+      "end": 98.37999725341797,
+      "word": "you",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 98.37999725341797,
+      "end": 98.5,
+      "word": "have",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 98.5,
+      "end": 98.77999877929688,
+      "word": "playing",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 98.77999877929688,
+      "end": 99.0,
+      "word": "music",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 99.0,
+      "end": 99.18000030517578,
+      "word": "as",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 99.18000030517578,
+      "end": 99.37999725341797,
+      "word": "an",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 99.37999725341797,
+      "end": 99.45999908447266,
+      "word": "app",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 99.55999755859375,
+      "end": 99.58000183105469,
+      "word": "you",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 99.58000183105469,
+      "end": 99.68000030517578,
+      "word": "have",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 99.68000030517578,
+      "end": 99.81999969482422,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 99.81999969482422,
+      "end": 99.94000244140625,
+      "word": "web",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 99.94000244140625,
+      "end": 100.13999938964844,
+      "word": "browser",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 100.13999938964844,
+      "end": 100.44000244140625,
+      "word": "as",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 100.44000244140625,
+      "end": 100.66000366210938,
+      "word": "an",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 100.66000366210938,
+      "end": 100.69999694824219,
+      "word": "app",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 100.72000122070312,
+      "end": 100.86000061035156,
+      "word": "and",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 100.86000061035156,
+      "end": 101.0,
+      "word": "pretty",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 101.0,
+      "end": 101.19999694824219,
+      "word": "much",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 101.19999694824219,
+      "end": 101.54000091552734,
+      "word": "everything",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 101.54000091552734,
+      "end": 101.87999725341797,
+      "word": "else",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 103.0999984741211,
+      "end": 103.54000091552734,
+      "word": "Basically",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 103.54000091552734,
+      "end": 103.9800033569336,
+      "word": "taking",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 103.9800033569336,
+      "end": 104.27999877929688,
+      "word": "that",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 104.27999877929688,
+      "end": 104.72000122070312,
+      "word": "same",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 104.72000122070312,
+      "end": 105.04000091552734,
+      "word": "kind",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.04000091552734,
+      "end": 105.04000091552734,
+      "word": "of",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.04000091552734,
+      "end": 105.04000091552734,
+      "word": "idea",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.04000091552734,
+      "end": 105.04000091552734,
+      "word": "and",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.04000091552734,
+      "end": 105.04000091552734,
+      "word": "putting",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.04000091552734,
+      "end": 105.04000091552734,
+      "word": "it",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.04000091552734,
+      "end": 105.04000091552734,
+      "word": "into",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.04000091552734,
+      "end": 105.04000091552734,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.04000091552734,
+      "end": 105.04000091552734,
+      "word": "blockchain",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.04000091552734,
+      "end": 105.04000091552734,
+      "word": "I",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.04000091552734,
+      "end": 105.04000091552734,
+      "word": "think",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.04000091552734,
+      "end": 105.04000091552734,
+      "word": "it's",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.04000091552734,
+      "end": 105.4800033569336,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.4800033569336,
+      "end": 105.4800033569336,
+      "word": "new",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.4800033569336,
+      "end": 105.4800033569336,
+      "word": "idea",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.4800033569336,
+      "end": 105.87999725341797,
+      "word": "of",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 105.87999725341797,
+      "end": 106.23999786376953,
+      "word": "increasing",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 106.23999786376953,
+      "end": 106.5999984741211,
+      "word": "the",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 106.5999984741211,
+      "end": 106.73999786376953,
+      "word": "power",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 106.73999786376953,
+      "end": 106.9000015258789,
+      "word": "of",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 106.9000015258789,
+      "end": 107.05999755859375,
+      "word": "the",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 107.05999755859375,
+      "end": 107.30000305175781,
+      "word": "system",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 107.30000305175781,
+      "end": 107.55999755859375,
+      "word": "by",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 107.55999755859375,
+      "end": 107.77999877929688,
+      "word": "making",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 107.77999877929688,
+      "end": 107.9800033569336,
+      "word": "it",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 107.9800033569336,
+      "end": 108.08000183105469,
+      "word": "more",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 108.08000183105469,
+      "end": 108.41999816894531,
+      "word": "general",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 108.41999816894531,
+      "end": 108.81999969482422,
+      "word": "purpose",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 108.81999969482422,
+      "end": 109.22000122070312,
+      "word": "and",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 109.22000122070312,
+      "end": 109.55999755859375,
+      "word": "applying",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 109.55999755859375,
+      "end": 109.69999694824219,
+      "word": "it",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 109.69999694824219,
+      "end": 110.0199966430664,
+      "word": "to",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 110.0199966430664,
+      "end": 110.27999877929688,
+      "word": "blockchains",
+      "confidence": 1.0,
+      "speaker_id": null
+    }
+  ],
+  "speakers": [
+    {
+      "start": 6.940000057220459,
+      "end": 75.05999755859375,
+      "speaker_id": "SPEAKER_0",
+      "confidence": 0.7
+    },
+    {
+      "start": 80.62000274658203,
+      "end": 110.27999877929688,
+      "speaker_id": "SPEAKER_1",
+      "confidence": 0.7
+    }
+  ],
+  "scenes": [
+    {
+      "time": 4.171,
+      "confidence": 0.3734222222222222,
+      "scene_type": "cut"
+    },
+    {
+      "time": 7.174,
+      "confidence": 1.0,
+      "scene_type": "cut"
+    },
+    {
+      "time": 75.409,
+      "confidence": 1.0,
+      "scene_type": "cut"
+    },
+    {
+      "time": 79.913,
+      "confidence": 1.0,
+      "scene_type": "cut"
+    },
+    {
+      "time": 110.61,
+      "confidence": 1.0,
+      "scene_type": "cut"
+    }
+  ],
+  "ocr_events": [],
+  "audio_energy": [
+    {
+      "time": 0.0,
+      "energy": 0.20984089542138823,
+      "is_spike": false
+    },
+    {
+      "time": 0.5,
+      "energy": 0.20704295587812208,
+      "is_spike": false
+    },
+    {
+      "time": 1.0,
+      "energy": 0.017938238068439163,
+      "is_spike": false
+    },
+    {
+      "time": 1.5,
+      "energy": 0.1947633916480456,
+      "is_spike": false
+    },
+    {
+      "time": 2.0,
+      "energy": 0.07498516064862433,
+      "is_spike": false
+    },
+    {
+      "time": 2.5,
+      "energy": 0.1947768501644895,
+      "is_spike": false
+    },
+    {
+      "time": 3.0,
+      "energy": 0.20794137037576238,
+      "is_spike": false
+    },
+    {
+      "time": 3.5,
+      "energy": 0.07279047766535127,
+      "is_spike": false
+    },
+    {
+      "time": 4.0,
+      "energy": 0.025203732734458206,
+      "is_spike": false
+    },
+    {
+      "time": 4.5,
+      "energy": 0.2065922101689703,
+      "is_spike": false
+    },
+    {
+      "time": 5.0,
+      "energy": 0.017776229809776875,
+      "is_spike": false
+    },
+    {
+      "time": 5.5,
+      "energy": 0.20981812613547,
+      "is_spike": false
+    },
+    {
+      "time": 6.0,
+      "energy": 0.20536505086978651,
+      "is_spike": false
+    },
+    {
+      "time": 6.5,
+      "energy": 0.017913499134730768,
+      "is_spike": false
+    },
+    {
+      "time": 7.0,
+      "energy": 0.18379583172300182,
+      "is_spike": false
+    },
+    {
+      "time": 7.5,
+      "energy": 0.2341999377988816,
+      "is_spike": false
+    },
+    {
+      "time": 8.0,
+      "energy": 0.2205343879591117,
+      "is_spike": false
+    },
+    {
+      "time": 8.5,
+      "energy": 0.15827556087801425,
+      "is_spike": false
+    },
+    {
+      "time": 9.0,
+      "energy": 0.2064129532757089,
+      "is_spike": false
+    },
+    {
+      "time": 9.5,
+      "energy": 0.17884253787200627,
+      "is_spike": false
+    },
+    {
+      "time": 10.0,
+      "energy": 0.1527482909233357,
+      "is_spike": false
+    },
+    {
+      "time": 10.5,
+      "energy": 0.15363306468660973,
+      "is_spike": false
+    },
+    {
+      "time": 11.0,
+      "energy": 0.1169072430818553,
+      "is_spike": false
+    },
+    {
+      "time": 11.5,
+      "energy": 0.12001618417426044,
+      "is_spike": false
+    },
+    {
+      "time": 12.0,
+      "energy": 0.13945734935814605,
+      "is_spike": false
+    },
+    {
+      "time": 12.5,
+      "energy": 0.09677069803148058,
+      "is_spike": false
+    },
+    {
+      "time": 13.0,
+      "energy": 0.12649757573764014,
+      "is_spike": false
+    },
+    {
+      "time": 13.5,
+      "energy": 0.14243754056603194,
+      "is_spike": false
+    },
+    {
+      "time": 14.0,
+      "energy": 0.23284294785863713,
+      "is_spike": false
+    },
+    {
+      "time": 14.5,
+      "energy": 0.17214559886909686,
+      "is_spike": false
+    },
+    {
+      "time": 15.0,
+      "energy": 0.17936234314927982,
+      "is_spike": false
+    },
+    {
+      "time": 15.5,
+      "energy": 0.1541559050401573,
+      "is_spike": false
+    },
+    {
+      "time": 16.0,
+      "energy": 0.1862304014654965,
+      "is_spike": false
+    },
+    {
+      "time": 16.5,
+      "energy": 0.13097186837256314,
+      "is_spike": false
+    },
+    {
+      "time": 17.0,
+      "energy": 0.12459782591401827,
+      "is_spike": false
+    },
+    {
+      "time": 17.5,
+      "energy": 0.13894483591519333,
+      "is_spike": false
+    },
+    {
+      "time": 18.0,
+      "energy": 0.17479857407885224,
+      "is_spike": false
+    },
+    {
+      "time": 18.5,
+      "energy": 0.15199321031299393,
+      "is_spike": false
+    },
+    {
+      "time": 19.0,
+      "energy": 0.12640684547820186,
+      "is_spike": false
+    },
+    {
+      "time": 19.5,
+      "energy": 0.15074241065058633,
+      "is_spike": false
+    },
+    {
+      "time": 20.0,
+      "energy": 0.1323644813762363,
+      "is_spike": false
+    },
+    {
+      "time": 20.5,
+      "energy": 0.1699670720316144,
+      "is_spike": false
+    },
+    {
+      "time": 21.0,
+      "energy": 0.16750265340808781,
+      "is_spike": false
+    },
+    {
+      "time": 21.5,
+      "energy": 0.19183260279147024,
+      "is_spike": false
+    },
+    {
+      "time": 22.0,
+      "energy": 0.14687538653566157,
+      "is_spike": false
+    },
+    {
+      "time": 22.5,
+      "energy": 0.14095590701527905,
+      "is_spike": false
+    },
+    {
+      "time": 23.0,
+      "energy": 0.11520943683678868,
+      "is_spike": false
+    },
+    {
+      "time": 23.5,
+      "energy": 0.14311889748998907,
+      "is_spike": false
+    },
+    {
+      "time": 24.0,
+      "energy": 0.14955836586430063,
+      "is_spike": false
+    },
+    {
+      "time": 24.5,
+      "energy": 0.12804668637356453,
+      "is_spike": false
+    },
+    {
+      "time": 25.0,
+      "energy": 0.13214778572208466,
+      "is_spike": false
+    },
+    {
+      "time": 25.5,
+      "energy": 0.13917413814175392,
+      "is_spike": false
+    },
+    {
+      "time": 26.0,
+      "energy": 0.1186193512459076,
+      "is_spike": false
+    },
+    {
+      "time": 26.5,
+      "energy": 0.089666468223913,
+      "is_spike": false
+    },
+    {
+      "time": 27.0,
+      "energy": 0.13628801991554504,
+      "is_spike": false
+    },
+    {
+      "time": 27.5,
+      "energy": 0.0796151642747787,
+      "is_spike": false
+    },
+    {
+      "time": 28.0,
+      "energy": 0.11266825307068534,
+      "is_spike": false
+    },
+    {
+      "time": 28.5,
+      "energy": 0.19948038018812778,
+      "is_spike": false
+    },
+    {
+      "time": 29.0,
+      "energy": 0.14728951500361456,
+      "is_spike": false
+    },
+    {
+      "time": 29.5,
+      "energy": 0.10684811468856154,
+      "is_spike": false
+    },
+    {
+      "time": 30.0,
+      "energy": 0.09723092948619795,
+      "is_spike": false
+    },
+    {
+      "time": 30.5,
+      "energy": 0.11363525610478466,
+      "is_spike": false
+    },
+    {
+      "time": 31.0,
+      "energy": 0.12323605256275455,
+      "is_spike": false
+    },
+    {
+      "time": 31.5,
+      "energy": 0.0660160526879637,
+      "is_spike": false
+    },
+    {
+      "time": 32.0,
+      "energy": 0.03058900431527643,
+      "is_spike": false
+    },
+    {
+      "time": 32.5,
+      "energy": 0.22968495781178186,
+      "is_spike": false
+    },
+    {
+      "time": 33.0,
+      "energy": 0.25485249162996226,
+      "is_spike": false
+    },
+    {
+      "time": 33.5,
+      "energy": 0.22695583375956654,
+      "is_spike": false
+    },
+    {
+      "time": 34.0,
+      "energy": 0.12911436388430994,
+      "is_spike": false
+    },
+    {
+      "time": 34.5,
+      "energy": 0.29915309653461725,
+      "is_spike": false
+    },
+    {
+      "time": 35.0,
+      "energy": 0.18514763604350987,
+      "is_spike": false
+    },
+    {
+      "time": 35.5,
+      "energy": 0.17264623058801487,
+      "is_spike": false
+    },
+    {
+      "time": 36.0,
+      "energy": 0.1069788963359129,
+      "is_spike": false
+    },
+    {
+      "time": 36.5,
+      "energy": 0.15004976866026817,
+      "is_spike": false
+    },
+    {
+      "time": 37.0,
+      "energy": 0.19474790282567872,
+      "is_spike": false
+    },
+    {
+      "time": 37.5,
+      "energy": 0.13848528962944043,
+      "is_spike": false
+    },
+    {
+      "time": 38.0,
+      "energy": 0.18220514451436326,
+      "is_spike": false
+    },
+    {
+      "time": 38.5,
+      "energy": 0.13909063548186842,
+      "is_spike": false
+    },
+    {
+      "time": 39.0,
+      "energy": 0.12525039742451918,
+      "is_spike": false
+    },
+    {
+      "time": 39.5,
+      "energy": 0.09718732457861981,
+      "is_spike": false
+    },
+    {
+      "time": 40.0,
+      "energy": 0.11038847435307728,
+      "is_spike": false
+    },
+    {
+      "time": 40.5,
+      "energy": 0.07713084774427156,
+      "is_spike": false
+    },
+    {
+      "time": 41.0,
+      "energy": 0.1915578939805144,
+      "is_spike": false
+    },
+    {
+      "time": 41.5,
+      "energy": 0.20393644816155349,
+      "is_spike": false
+    },
+    {
+      "time": 42.0,
+      "energy": 0.17728334634491194,
+      "is_spike": false
+    },
+    {
+      "time": 42.5,
+      "energy": 0.1667831179406357,
+      "is_spike": false
+    },
+    {
+      "time": 43.0,
+      "energy": 0.14162217303003793,
+      "is_spike": false
+    },
+    {
+      "time": 43.5,
+      "energy": 0.20581408742782892,
+      "is_spike": false
+    },
+    {
+      "time": 44.0,
+      "energy": 0.1928104668580002,
+      "is_spike": false
+    },
+    {
+      "time": 44.5,
+      "energy": 0.11188620289159874,
+      "is_spike": false
+    },
+    {
+      "time": 45.0,
+      "energy": 0.25912591822075615,
+      "is_spike": false
+    },
+    {
+      "time": 45.5,
+      "energy": 0.2457504596816657,
+      "is_spike": false
+    },
+    {
+      "time": 46.0,
+      "energy": 0.22014229357111276,
+      "is_spike": false
+    },
+    {
+      "time": 46.5,
+      "energy": 0.11758290617687589,
+      "is_spike": false
+    },
+    {
+      "time": 47.0,
+      "energy": 0.10275118914762009,
+      "is_spike": false
+    },
+    {
+      "time": 47.5,
+      "energy": 0.0950615871882539,
+      "is_spike": false
+    },
+    {
+      "time": 48.0,
+      "energy": 0.13541075997682014,
+      "is_spike": false
+    },
+    {
+      "time": 48.5,
+      "energy": 0.16748695327173996,
+      "is_spike": false
+    },
+    {
+      "time": 49.0,
+      "energy": 0.15746747618159124,
+      "is_spike": false
+    },
+    {
+      "time": 49.5,
+      "energy": 0.1629224489481115,
+      "is_spike": false
+    },
+    {
+      "time": 50.0,
+      "energy": 0.013779124609350189,
+      "is_spike": false
+    },
+    {
+      "time": 50.5,
+      "energy": 0.14927466670118542,
+      "is_spike": false
+    },
+    {
+      "time": 51.0,
+      "energy": 0.18963504132609565,
+      "is_spike": false
+    },
+    {
+      "time": 51.5,
+      "energy": 0.15287717686512267,
+      "is_spike": false
+    },
+    {
+      "time": 52.0,
+      "energy": 0.09130197593699711,
+      "is_spike": false
+    },
+    {
+      "time": 52.5,
+      "energy": 0.19916042658181368,
+      "is_spike": false
+    },
+    {
+      "time": 53.0,
+      "energy": 0.2368920564492402,
+      "is_spike": false
+    },
+    {
+      "time": 53.5,
+      "energy": 0.16196221851484377,
+      "is_spike": false
+    },
+    {
+      "time": 54.0,
+      "energy": 0.17005594505926572,
+      "is_spike": false
+    },
+    {
+      "time": 54.5,
+      "energy": 0.14242875834956928,
+      "is_spike": false
+    },
+    {
+      "time": 55.0,
+      "energy": 0.08747437828444396,
+      "is_spike": false
+    },
+    {
+      "time": 55.5,
+      "energy": 0.08742776559108667,
+      "is_spike": false
+    },
+    {
+      "time": 56.0,
+      "energy": 0.07474792516351207,
+      "is_spike": false
+    },
+    {
+      "time": 56.5,
+      "energy": 0.17587387940296875,
+      "is_spike": false
+    },
+    {
+      "time": 57.0,
+      "energy": 0.17190854621716747,
+      "is_spike": false
+    },
+    {
+      "time": 57.5,
+      "energy": 0.17544408072089523,
+      "is_spike": false
+    },
+    {
+      "time": 58.0,
+      "energy": 0.23171657757646516,
+      "is_spike": false
+    },
+    {
+      "time": 58.5,
+      "energy": 0.12015517034755517,
+      "is_spike": false
+    },
+    {
+      "time": 59.0,
+      "energy": 0.18280838794691562,
+      "is_spike": false
+    },
+    {
+      "time": 59.5,
+      "energy": 0.18250690001339676,
+      "is_spike": false
+    },
+    {
+      "time": 60.0,
+      "energy": 0.14315968187656747,
+      "is_spike": false
+    },
+    {
+      "time": 60.5,
+      "energy": 0.15263952252365703,
+      "is_spike": false
+    },
+    {
+      "time": 61.0,
+      "energy": 0.11005621630557721,
+      "is_spike": false
+    },
+    {
+      "time": 61.5,
+      "energy": 0.1612940503087451,
+      "is_spike": false
+    },
+    {
+      "time": 62.0,
+      "energy": 0.04991926141280538,
+      "is_spike": false
+    },
+    {
+      "time": 62.5,
+      "energy": 0.18021796633174508,
+      "is_spike": false
+    },
+    {
+      "time": 63.0,
+      "energy": 0.15912856266239572,
+      "is_spike": false
+    },
+    {
+      "time": 63.5,
+      "energy": 0.1619828330487524,
+      "is_spike": false
+    },
+    {
+      "time": 64.0,
+      "energy": 0.14538104429825094,
+      "is_spike": false
+    },
+    {
+      "time": 64.5,
+      "energy": 0.16732028560518297,
+      "is_spike": false
+    },
+    {
+      "time": 65.0,
+      "energy": 0.16055358893917632,
+      "is_spike": false
+    },
+    {
+      "time": 65.5,
+      "energy": 0.10419585349835185,
+      "is_spike": false
+    },
+    {
+      "time": 66.0,
+      "energy": 0.15898439318845106,
+      "is_spike": false
+    },
+    {
+      "time": 66.5,
+      "energy": 0.182101712567455,
+      "is_spike": false
+    },
+    {
+      "time": 67.0,
+      "energy": 0.1258256892838263,
+      "is_spike": false
+    },
+    {
+      "time": 67.5,
+      "energy": 0.10874986906888671,
+      "is_spike": false
+    },
+    {
+      "time": 68.0,
+      "energy": 0.0971691397641247,
+      "is_spike": false
+    },
+    {
+      "time": 68.5,
+      "energy": 0.04138908378123391,
+      "is_spike": false
+    },
+    {
+      "time": 69.0,
+      "energy": 0.11347324047435148,
+      "is_spike": false
+    },
+    {
+      "time": 69.5,
+      "energy": 0.1644965489987556,
+      "is_spike": false
+    },
+    {
+      "time": 70.0,
+      "energy": 0.13410574385070162,
+      "is_spike": false
+    },
+    {
+      "time": 70.5,
+      "energy": 0.15079598958941182,
+      "is_spike": false
+    },
+    {
+      "time": 71.0,
+      "energy": 0.14605536354410267,
+      "is_spike": false
+    },
+    {
+      "time": 71.5,
+      "energy": 0.13533744071301926,
+      "is_spike": false
+    },
+    {
+      "time": 72.0,
+      "energy": 0.15440403145238793,
+      "is_spike": false
+    },
+    {
+      "time": 72.5,
+      "energy": 0.15949038941657268,
+      "is_spike": false
+    },
+    {
+      "time": 73.0,
+      "energy": 0.09474205798508918,
+      "is_spike": false
+    },
+    {
+      "time": 73.5,
+      "energy": 0.08155608718851096,
+      "is_spike": false
+    },
+    {
+      "time": 74.0,
+      "energy": 0.06852012210839967,
+      "is_spike": false
+    },
+    {
+      "time": 74.5,
+      "energy": 0.07009124608323068,
+      "is_spike": false
+    },
+    {
+      "time": 75.0,
+      "energy": 0.14694122155219072,
+      "is_spike": false
+    },
+    {
+      "time": 75.5,
+      "energy": 0.07026560863964675,
+      "is_spike": false
+    },
+    {
+      "time": 76.0,
+      "energy": 0.027508406692318625,
+      "is_spike": false
+    },
+    {
+      "time": 76.5,
+      "energy": 0.19588103884118033,
+      "is_spike": false
+    },
+    {
+      "time": 77.0,
+      "energy": 0.019402521550046015,
+      "is_spike": false
+    },
+    {
+      "time": 77.5,
+      "energy": 0.2053249405302483,
+      "is_spike": false
+    },
+    {
+      "time": 78.0,
+      "energy": 0.18905465807538305,
+      "is_spike": false
+    },
+    {
+      "time": 78.5,
+      "energy": 0.022442297620787404,
+      "is_spike": false
+    },
+    {
+      "time": 79.0,
+      "energy": 0.20548147473677522,
+      "is_spike": false
+    },
+    {
+      "time": 79.5,
+      "energy": 0.02197674412873754,
+      "is_spike": false
+    },
+    {
+      "time": 80.0,
+      "energy": 0.1369456527650659,
+      "is_spike": false
+    },
+    {
+      "time": 80.5,
+      "energy": 0.07399618903193596,
+      "is_spike": false
+    },
+    {
+      "time": 81.0,
+      "energy": 0.15913946136172513,
+      "is_spike": false
+    },
+    {
+      "time": 81.5,
+      "energy": 0.1686815115091159,
+      "is_spike": false
+    },
+    {
+      "time": 82.0,
+      "energy": 0.1414343776058353,
+      "is_spike": false
+    },
+    {
+      "time": 82.5,
+      "energy": 0.08316917807998345,
+      "is_spike": false
+    },
+    {
+      "time": 83.0,
+      "energy": 0.299311123519491,
+      "is_spike": false
+    },
+    {
+      "time": 83.5,
+      "energy": 0.15166441270944214,
+      "is_spike": false
+    },
+    {
+      "time": 84.0,
+      "energy": 0.2249201358538181,
+      "is_spike": false
+    },
+    {
+      "time": 84.5,
+      "energy": 0.17685850595532576,
+      "is_spike": false
+    },
+    {
+      "time": 85.0,
+      "energy": 0.12120613112586343,
+      "is_spike": false
+    },
+    {
+      "time": 85.5,
+      "energy": 0.12848356524279672,
+      "is_spike": false
+    },
+    {
+      "time": 86.0,
+      "energy": 0.1734790801040575,
+      "is_spike": false
+    },
+    {
+      "time": 86.5,
+      "energy": 0.1574580331032685,
+      "is_spike": false
+    },
+    {
+      "time": 87.0,
+      "energy": 0.12052513741954415,
+      "is_spike": false
+    },
+    {
+      "time": 87.5,
+      "energy": 0.06911178472228886,
+      "is_spike": false
+    },
+    {
+      "time": 88.0,
+      "energy": 0.2631219624931564,
+      "is_spike": false
+    },
+    {
+      "time": 88.5,
+      "energy": 0.21474659967040224,
+      "is_spike": false
+    },
+    {
+      "time": 89.0,
+      "energy": 0.1960593196649932,
+      "is_spike": false
+    },
+    {
+      "time": 89.5,
+      "energy": 0.14374412921055246,
+      "is_spike": false
+    },
+    {
+      "time": 90.0,
+      "energy": 0.14241718086751332,
+      "is_spike": false
+    },
+    {
+      "time": 90.5,
+      "energy": 0.14006194165886035,
+      "is_spike": false
+    },
+    {
+      "time": 91.0,
+      "energy": 0.20913239363797756,
+      "is_spike": false
+    },
+    {
+      "time": 91.5,
+      "energy": 0.12450712551396408,
+      "is_spike": false
+    },
+    {
+      "time": 92.0,
+      "energy": 0.24460622356912753,
+      "is_spike": false
+    },
+    {
+      "time": 92.5,
+      "energy": 0.17173879947466736,
+      "is_spike": false
+    },
+    {
+      "time": 93.0,
+      "energy": 0.13476072732810548,
+      "is_spike": false
+    },
+    {
+      "time": 93.5,
+      "energy": 0.07088305427780324,
+      "is_spike": false
+    },
+    {
+      "time": 94.0,
+      "energy": 0.08410192931050987,
+      "is_spike": false
+    },
+    {
+      "time": 94.5,
+      "energy": 0.1737128878026901,
+      "is_spike": false
+    },
+    {
+      "time": 95.0,
+      "energy": 0.20035812239899334,
+      "is_spike": false
+    },
+    {
+      "time": 95.5,
+      "energy": 0.18929709090804855,
+      "is_spike": false
+    },
+    {
+      "time": 96.0,
+      "energy": 0.1715096732002309,
+      "is_spike": false
+    },
+    {
+      "time": 96.5,
+      "energy": 0.16895577036609316,
+      "is_spike": false
+    },
+    {
+      "time": 97.0,
+      "energy": 0.11852846395486613,
+      "is_spike": false
+    },
+    {
+      "time": 97.5,
+      "energy": 0.12811125945345317,
+      "is_spike": false
+    },
+    {
+      "time": 98.0,
+      "energy": 0.14963070700477893,
+      "is_spike": false
+    },
+    {
+      "time": 98.5,
+      "energy": 0.150733267147634,
+      "is_spike": false
+    },
+    {
+      "time": 99.0,
+      "energy": 0.14620673413440985,
+      "is_spike": false
+    },
+    {
+      "time": 99.5,
+      "energy": 0.18866824886888095,
+      "is_spike": false
+    },
+    {
+      "time": 100.0,
+      "energy": 0.13584200872244934,
+      "is_spike": false
+    },
+    {
+      "time": 100.5,
+      "energy": 0.12091589710931314,
+      "is_spike": false
+    },
+    {
+      "time": 101.0,
+      "energy": 0.11536803328370472,
+      "is_spike": false
+    },
+    {
+      "time": 101.5,
+      "energy": 0.07953396982579204,
+      "is_spike": false
+    },
+    {
+      "time": 102.0,
+      "energy": 0.08641798899824041,
+      "is_spike": false
+    },
+    {
+      "time": 102.5,
+      "energy": 0.2844849913571892,
+      "is_spike": false
+    },
+    {
+      "time": 103.0,
+      "energy": 0.20233659398388615,
+      "is_spike": false
+    },
+    {
+      "time": 103.5,
+      "energy": 0.2207442567118112,
+      "is_spike": false
+    },
+    {
+      "time": 104.0,
+      "energy": 0.22249024583675572,
+      "is_spike": false
+    },
+    {
+      "time": 104.5,
+      "energy": 0.18537366290144888,
+      "is_spike": false
+    },
+    {
+      "time": 105.0,
+      "energy": 0.21980383207817378,
+      "is_spike": false
+    },
+    {
+      "time": 105.5,
+      "energy": 0.16608406268739334,
+      "is_spike": false
+    },
+    {
+      "time": 106.0,
+      "energy": 0.12537461617588308,
+      "is_spike": false
+    },
+    {
+      "time": 106.5,
+      "energy": 0.16899510973693885,
+      "is_spike": false
+    },
+    {
+      "time": 107.0,
+      "energy": 0.12947647985251992,
+      "is_spike": false
+    },
+    {
+      "time": 107.5,
+      "energy": 0.11264178568586349,
+      "is_spike": false
+    },
+    {
+      "time": 108.0,
+      "energy": 0.13558776029752834,
+      "is_spike": false
+    },
+    {
+      "time": 108.5,
+      "energy": 0.12125912153834036,
+      "is_spike": false
+    },
+    {
+      "time": 109.0,
+      "energy": 0.11379935028373404,
+      "is_spike": false
+    },
+    {
+      "time": 109.5,
+      "energy": 0.08285283966919903,
+      "is_spike": false
+    },
+    {
+      "time": 110.0,
+      "energy": 0.043529534040120395,
+      "is_spike": false
+    },
+    {
+      "time": 110.5,
+      "energy": 0.013648390885009118,
+      "is_spike": false
+    },
+    {
+      "time": 111.0,
+      "energy": 0.014473502858672464,
+      "is_spike": false
+    },
+    {
+      "time": 111.5,
+      "energy": 0.01567128895464569,
+      "is_spike": false
+    },
+    {
+      "time": 112.0,
+      "energy": 0.00132573045903004,
+      "is_spike": false
+    },
+    {
+      "time": 112.5,
+      "energy": 0.0006832816037330436,
+      "is_spike": false
+    },
+    {
+      "time": 113.0,
+      "energy": 0.0011180669702660928,
+      "is_spike": false
+    },
+    {
+      "time": 113.5,
+      "energy": 0.0005988415900720323,
+      "is_spike": false
+    },
+    {
+      "time": 114.0,
+      "energy": 0.000494935601871597,
+      "is_spike": false
+    },
+    {
+      "time": 114.5,
+      "energy": 0.0011050412888213724,
+      "is_spike": false
+    },
+    {
+      "time": 115.0,
+      "energy": 0.0004927055408659416,
+      "is_spike": false
+    },
+    {
+      "time": 115.5,
+      "energy": 0.001122519487581396,
+      "is_spike": false
+    },
+    {
+      "time": 116.0,
+      "energy": 0.0005244568619057244,
+      "is_spike": false
+    },
+    {
+      "time": 116.5,
+      "energy": 0.0007571137629180967,
+      "is_spike": false
+    },
+    {
+      "time": 117.0,
+      "energy": 0.001045770051206287,
+      "is_spike": false
+    },
+    {
+      "time": 117.5,
+      "energy": 0.00040566765954411503,
+      "is_spike": false
+    },
+    {
+      "time": 118.0,
+      "energy": 0.0,
+      "is_spike": false
+    },
+    {
+      "time": 118.5,
+      "energy": 0.0,
+      "is_spike": false
+    },
+    {
+      "time": 119.0,
+      "energy": 0.0,
+      "is_spike": false
+    },
+    {
+      "time": 119.5,
+      "energy": 0.0,
+      "is_spike": false
+    },
+    {
+      "time": 120.0,
+      "energy": 0.0,
+      "is_spike": false
+    },
+    {
+      "time": 120.5,
+      "energy": 0.0,
+      "is_spike": false
+    },
+    {
+      "time": 121.0,
+      "energy": 0.0,
+      "is_spike": false
+    },
+    {
+      "time": 121.5,
+      "energy": 0.0,
+      "is_spike": false
+    },
+    {
+      "time": 122.0,
+      "energy": 0.0,
+      "is_spike": false
+    },
+    {
+      "time": 122.5,
+      "energy": 0.0,
+      "is_spike": false
+    },
+    {
+      "time": 123.0,
+      "energy": 0.0,
+      "is_spike": false
+    }
+  ],
+  "motion_stats": [
+    {
+      "time": 0.25,
+      "magnitude": 0.022055555555555557,
+      "is_spike": false
+    },
+    {
+      "time": 0.5,
+      "magnitude": 0.02448888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 0.751,
+      "magnitude": 0.027741666666666664,
+      "is_spike": false
+    },
+    {
+      "time": 1.001,
+      "magnitude": 0.016615277777777777,
+      "is_spike": false
+    },
+    {
+      "time": 1.251,
+      "magnitude": 0.0197125,
+      "is_spike": false
+    },
+    {
+      "time": 1.501,
+      "magnitude": 0.0194875,
+      "is_spike": false
+    },
+    {
+      "time": 1.752,
+      "magnitude": 0.02140416666666667,
+      "is_spike": false
+    },
+    {
+      "time": 2.002,
+      "magnitude": 0.011886111111111111,
+      "is_spike": false
+    },
+    {
+      "time": 2.252,
+      "magnitude": 0.01936527777777778,
+      "is_spike": false
+    },
+    {
+      "time": 2.502,
+      "magnitude": 0.011440277777777778,
+      "is_spike": false
+    },
+    {
+      "time": 2.753,
+      "magnitude": 0.008316666666666667,
+      "is_spike": false
+    },
+    {
+      "time": 3.003,
+      "magnitude": 0.022068055555555556,
+      "is_spike": false
+    },
+    {
+      "time": 3.253,
+      "magnitude": 0.020958333333333332,
+      "is_spike": false
+    },
+    {
+      "time": 3.503,
+      "magnitude": 0.01775138888888889,
+      "is_spike": false
+    },
+    {
+      "time": 3.754,
+      "magnitude": 0.023093055555555554,
+      "is_spike": false
+    },
+    {
+      "time": 4.004,
+      "magnitude": 0.3425236111111111,
+      "is_spike": false
+    },
+    {
+      "time": 4.254,
+      "magnitude": 0.7516944444444446,
+      "is_spike": true
+    },
+    {
+      "time": 4.504,
+      "magnitude": 0.24912083333333332,
+      "is_spike": false
+    },
+    {
+      "time": 4.755,
+      "magnitude": 0.45418888888888886,
+      "is_spike": false
+    },
+    {
+      "time": 5.005,
+      "magnitude": 0.36609722222222224,
+      "is_spike": false
+    },
+    {
+      "time": 5.255,
+      "magnitude": 0.23674166666666668,
+      "is_spike": false
+    },
+    {
+      "time": 5.505,
+      "magnitude": 0.13390833333333332,
+      "is_spike": false
+    },
+    {
+      "time": 5.756,
+      "magnitude": 0.1286875,
+      "is_spike": false
+    },
+    {
+      "time": 6.006,
+      "magnitude": 0.12668333333333334,
+      "is_spike": false
+    },
+    {
+      "time": 6.256,
+      "magnitude": 0.13283333333333333,
+      "is_spike": false
+    },
+    {
+      "time": 6.506,
+      "magnitude": 0.12122638888888888,
+      "is_spike": false
+    },
+    {
+      "time": 6.757,
+      "magnitude": 0.11740416666666667,
+      "is_spike": false
+    },
+    {
+      "time": 7.007,
+      "magnitude": 0.11771111111111111,
+      "is_spike": false
+    },
+    {
+      "time": 7.257,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 7.507,
+      "magnitude": 0.05199583333333333,
+      "is_spike": false
+    },
+    {
+      "time": 7.758,
+      "magnitude": 0.053684722222222224,
+      "is_spike": false
+    },
+    {
+      "time": 8.008,
+      "magnitude": 0.04916527777777777,
+      "is_spike": false
+    },
+    {
+      "time": 8.258,
+      "magnitude": 0.028655555555555556,
+      "is_spike": false
+    },
+    {
+      "time": 8.508,
+      "magnitude": 0.03172083333333333,
+      "is_spike": false
+    },
+    {
+      "time": 8.759,
+      "magnitude": 0.03881944444444445,
+      "is_spike": false
+    },
+    {
+      "time": 9.009,
+      "magnitude": 0.0157375,
+      "is_spike": false
+    },
+    {
+      "time": 9.259,
+      "magnitude": 0.03558333333333333,
+      "is_spike": false
+    },
+    {
+      "time": 9.509,
+      "magnitude": 0.035104166666666665,
+      "is_spike": false
+    },
+    {
+      "time": 9.76,
+      "magnitude": 0.043083333333333335,
+      "is_spike": false
+    },
+    {
+      "time": 10.01,
+      "magnitude": 0.04649166666666667,
+      "is_spike": false
+    },
+    {
+      "time": 10.26,
+      "magnitude": 0.05877361111111111,
+      "is_spike": false
+    },
+    {
+      "time": 10.51,
+      "magnitude": 0.05264027777777778,
+      "is_spike": false
+    },
+    {
+      "time": 10.761,
+      "magnitude": 0.053268055555555555,
+      "is_spike": false
+    },
+    {
+      "time": 11.011,
+      "magnitude": 0.06446805555555556,
+      "is_spike": false
+    },
+    {
+      "time": 11.261,
+      "magnitude": 0.05282361111111111,
+      "is_spike": false
+    },
+    {
+      "time": 11.511,
+      "magnitude": 0.03737638888888889,
+      "is_spike": false
+    },
+    {
+      "time": 11.762,
+      "magnitude": 0.05962638888888889,
+      "is_spike": false
+    },
+    {
+      "time": 12.012,
+      "magnitude": 0.056279166666666665,
+      "is_spike": false
+    },
+    {
+      "time": 12.262,
+      "magnitude": 0.07377500000000001,
+      "is_spike": false
+    },
+    {
+      "time": 12.512,
+      "magnitude": 0.04265138888888889,
+      "is_spike": false
+    },
+    {
+      "time": 12.763,
+      "magnitude": 0.03581527777777778,
+      "is_spike": false
+    },
+    {
+      "time": 13.013,
+      "magnitude": 0.028870833333333335,
+      "is_spike": false
+    },
+    {
+      "time": 13.263,
+      "magnitude": 0.02570972222222222,
+      "is_spike": false
+    },
+    {
+      "time": 13.513,
+      "magnitude": 0.02722638888888889,
+      "is_spike": false
+    },
+    {
+      "time": 13.764,
+      "magnitude": 0.026194444444444444,
+      "is_spike": false
+    },
+    {
+      "time": 14.014,
+      "magnitude": 0.034006944444444444,
+      "is_spike": false
+    },
+    {
+      "time": 14.264,
+      "magnitude": 0.05397777777777778,
+      "is_spike": false
+    },
+    {
+      "time": 14.514,
+      "magnitude": 0.04366805555555556,
+      "is_spike": false
+    },
+    {
+      "time": 14.765,
+      "magnitude": 0.02777638888888889,
+      "is_spike": false
+    },
+    {
+      "time": 15.015,
+      "magnitude": 0.08991388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 15.265,
+      "magnitude": 0.11526388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 15.515,
+      "magnitude": 0.054295833333333335,
+      "is_spike": false
+    },
+    {
+      "time": 15.766,
+      "magnitude": 0.04993611111111111,
+      "is_spike": false
+    },
+    {
+      "time": 16.016,
+      "magnitude": 0.09789999999999999,
+      "is_spike": false
+    },
+    {
+      "time": 16.266,
+      "magnitude": 0.04456527777777777,
+      "is_spike": false
+    },
+    {
+      "time": 16.516,
+      "magnitude": 0.04381388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 16.767,
+      "magnitude": 0.05418611111111111,
+      "is_spike": false
+    },
+    {
+      "time": 17.017,
+      "magnitude": 0.05811388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 17.267,
+      "magnitude": 0.0789138888888889,
+      "is_spike": false
+    },
+    {
+      "time": 17.517,
+      "magnitude": 0.062295833333333335,
+      "is_spike": false
+    },
+    {
+      "time": 17.768,
+      "magnitude": 0.06968055555555557,
+      "is_spike": false
+    },
+    {
+      "time": 18.018,
+      "magnitude": 0.05091944444444445,
+      "is_spike": false
+    },
+    {
+      "time": 18.268,
+      "magnitude": 0.020683333333333335,
+      "is_spike": false
+    },
+    {
+      "time": 18.518,
+      "magnitude": 0.049947222222222226,
+      "is_spike": false
+    },
+    {
+      "time": 18.769,
+      "magnitude": 0.05240972222222222,
+      "is_spike": false
+    },
+    {
+      "time": 19.019,
+      "magnitude": 0.041744444444444445,
+      "is_spike": false
+    },
+    {
+      "time": 19.269,
+      "magnitude": 0.05544444444444444,
+      "is_spike": false
+    },
+    {
+      "time": 19.519,
+      "magnitude": 0.05374583333333334,
+      "is_spike": false
+    },
+    {
+      "time": 19.77,
+      "magnitude": 0.03842916666666667,
+      "is_spike": false
+    },
+    {
+      "time": 20.02,
+      "magnitude": 0.030806944444444446,
+      "is_spike": false
+    },
+    {
+      "time": 20.27,
+      "magnitude": 0.024945833333333334,
+      "is_spike": false
+    },
+    {
+      "time": 20.52,
+      "magnitude": 0.0369875,
+      "is_spike": false
+    },
+    {
+      "time": 20.771,
+      "magnitude": 0.03653194444444444,
+      "is_spike": false
+    },
+    {
+      "time": 21.021,
+      "magnitude": 0.04224583333333334,
+      "is_spike": false
+    },
+    {
+      "time": 21.271,
+      "magnitude": 0.06865694444444444,
+      "is_spike": false
+    },
+    {
+      "time": 21.521,
+      "magnitude": 0.019618055555555555,
+      "is_spike": false
+    },
+    {
+      "time": 21.772,
+      "magnitude": 0.02040138888888889,
+      "is_spike": false
+    },
+    {
+      "time": 22.022,
+      "magnitude": 0.027569444444444445,
+      "is_spike": false
+    },
+    {
+      "time": 22.272,
+      "magnitude": 0.04638055555555556,
+      "is_spike": false
+    },
+    {
+      "time": 22.522,
+      "magnitude": 0.041681944444444445,
+      "is_spike": false
+    },
+    {
+      "time": 22.773,
+      "magnitude": 0.044109722222222224,
+      "is_spike": false
+    },
+    {
+      "time": 23.023,
+      "magnitude": 0.01966388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 23.273,
+      "magnitude": 0.025483333333333334,
+      "is_spike": false
+    },
+    {
+      "time": 23.523,
+      "magnitude": 0.05324583333333333,
+      "is_spike": false
+    },
+    {
+      "time": 23.774,
+      "magnitude": 0.061379166666666665,
+      "is_spike": false
+    },
+    {
+      "time": 24.024,
+      "magnitude": 0.06641805555555556,
+      "is_spike": false
+    },
+    {
+      "time": 24.274,
+      "magnitude": 0.057341666666666666,
+      "is_spike": false
+    },
+    {
+      "time": 24.524,
+      "magnitude": 0.026129166666666665,
+      "is_spike": false
+    },
+    {
+      "time": 24.775,
+      "magnitude": 0.046598611111111105,
+      "is_spike": false
+    },
+    {
+      "time": 25.025,
+      "magnitude": 0.047480555555555554,
+      "is_spike": false
+    },
+    {
+      "time": 25.275,
+      "magnitude": 0.01616527777777778,
+      "is_spike": false
+    },
+    {
+      "time": 25.525,
+      "magnitude": 0.05654027777777777,
+      "is_spike": false
+    },
+    {
+      "time": 25.776,
+      "magnitude": 0.0776236111111111,
+      "is_spike": false
+    },
+    {
+      "time": 26.026,
+      "magnitude": 0.06132222222222222,
+      "is_spike": false
+    },
+    {
+      "time": 26.276,
+      "magnitude": 0.08388472222222224,
+      "is_spike": false
+    },
+    {
+      "time": 26.526,
+      "magnitude": 0.047219444444444446,
+      "is_spike": false
+    },
+    {
+      "time": 26.777,
+      "magnitude": 0.022066666666666665,
+      "is_spike": false
+    },
+    {
+      "time": 27.027,
+      "magnitude": 0.03986805555555556,
+      "is_spike": false
+    },
+    {
+      "time": 27.277,
+      "magnitude": 0.03089027777777778,
+      "is_spike": false
+    },
+    {
+      "time": 27.527,
+      "magnitude": 0.025115277777777778,
+      "is_spike": false
+    },
+    {
+      "time": 27.778,
+      "magnitude": 0.07991527777777778,
+      "is_spike": false
+    },
+    {
+      "time": 28.028,
+      "magnitude": 0.03179722222222223,
+      "is_spike": false
+    },
+    {
+      "time": 28.278,
+      "magnitude": 0.04747083333333333,
+      "is_spike": false
+    },
+    {
+      "time": 28.528,
+      "magnitude": 0.07442361111111112,
+      "is_spike": false
+    },
+    {
+      "time": 28.779,
+      "magnitude": 0.06784027777777778,
+      "is_spike": false
+    },
+    {
+      "time": 29.029,
+      "magnitude": 0.11147361111111112,
+      "is_spike": false
+    },
+    {
+      "time": 29.279,
+      "magnitude": 0.06105138888888889,
+      "is_spike": false
+    },
+    {
+      "time": 29.529,
+      "magnitude": 0.05883055555555556,
+      "is_spike": false
+    },
+    {
+      "time": 29.78,
+      "magnitude": 0.05015555555555555,
+      "is_spike": false
+    },
+    {
+      "time": 30.03,
+      "magnitude": 0.06949444444444444,
+      "is_spike": false
+    },
+    {
+      "time": 30.28,
+      "magnitude": 0.10852222222222223,
+      "is_spike": false
+    },
+    {
+      "time": 30.53,
+      "magnitude": 0.05424305555555556,
+      "is_spike": false
+    },
+    {
+      "time": 30.781,
+      "magnitude": 0.06335416666666666,
+      "is_spike": false
+    },
+    {
+      "time": 31.031,
+      "magnitude": 0.06450555555555555,
+      "is_spike": false
+    },
+    {
+      "time": 31.281,
+      "magnitude": 0.0378125,
+      "is_spike": false
+    },
+    {
+      "time": 31.531,
+      "magnitude": 0.036375000000000005,
+      "is_spike": false
+    },
+    {
+      "time": 31.782,
+      "magnitude": 0.04099722222222222,
+      "is_spike": false
+    },
+    {
+      "time": 32.032,
+      "magnitude": 0.050230555555555556,
+      "is_spike": false
+    },
+    {
+      "time": 32.282,
+      "magnitude": 0.063925,
+      "is_spike": false
+    },
+    {
+      "time": 32.532,
+      "magnitude": 0.04366666666666666,
+      "is_spike": false
+    },
+    {
+      "time": 32.783,
+      "magnitude": 0.036102777777777775,
+      "is_spike": false
+    },
+    {
+      "time": 33.033,
+      "magnitude": 0.030929166666666664,
+      "is_spike": false
+    },
+    {
+      "time": 33.283,
+      "magnitude": 0.03016111111111111,
+      "is_spike": false
+    },
+    {
+      "time": 33.533,
+      "magnitude": 0.035791666666666666,
+      "is_spike": false
+    },
+    {
+      "time": 33.784,
+      "magnitude": 0.03527361111111111,
+      "is_spike": false
+    },
+    {
+      "time": 34.034,
+      "magnitude": 0.04600972222222222,
+      "is_spike": false
+    },
+    {
+      "time": 34.284,
+      "magnitude": 0.03489027777777778,
+      "is_spike": false
+    },
+    {
+      "time": 34.534,
+      "magnitude": 0.0373875,
+      "is_spike": false
+    },
+    {
+      "time": 34.785,
+      "magnitude": 0.0335125,
+      "is_spike": false
+    },
+    {
+      "time": 35.035,
+      "magnitude": 0.052270833333333336,
+      "is_spike": false
+    },
+    {
+      "time": 35.285,
+      "magnitude": 0.06036388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 35.535,
+      "magnitude": 0.08048888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 35.786,
+      "magnitude": 0.044948611111111106,
+      "is_spike": false
+    },
+    {
+      "time": 36.036,
+      "magnitude": 0.06310694444444445,
+      "is_spike": false
+    },
+    {
+      "time": 36.286,
+      "magnitude": 0.054518055555555556,
+      "is_spike": false
+    },
+    {
+      "time": 36.536,
+      "magnitude": 0.031988888888888886,
+      "is_spike": false
+    },
+    {
+      "time": 36.787,
+      "magnitude": 0.031140277777777777,
+      "is_spike": false
+    },
+    {
+      "time": 37.037,
+      "magnitude": 0.072525,
+      "is_spike": false
+    },
+    {
+      "time": 37.287,
+      "magnitude": 0.04824583333333333,
+      "is_spike": false
+    },
+    {
+      "time": 37.537,
+      "magnitude": 0.05042777777777777,
+      "is_spike": false
+    },
+    {
+      "time": 37.788,
+      "magnitude": 0.04681250000000001,
+      "is_spike": false
+    },
+    {
+      "time": 38.038,
+      "magnitude": 0.035679166666666665,
+      "is_spike": false
+    },
+    {
+      "time": 38.288,
+      "magnitude": 0.040391666666666666,
+      "is_spike": false
+    },
+    {
+      "time": 38.538,
+      "magnitude": 0.04794027777777778,
+      "is_spike": false
+    },
+    {
+      "time": 38.789,
+      "magnitude": 0.044368055555555556,
+      "is_spike": false
+    },
+    {
+      "time": 39.039,
+      "magnitude": 0.09415833333333333,
+      "is_spike": false
+    },
+    {
+      "time": 39.289,
+      "magnitude": 0.047216666666666664,
+      "is_spike": false
+    },
+    {
+      "time": 39.539,
+      "magnitude": 0.062143055555555556,
+      "is_spike": false
+    },
+    {
+      "time": 39.79,
+      "magnitude": 0.07345277777777777,
+      "is_spike": false
+    },
+    {
+      "time": 40.04,
+      "magnitude": 0.05625277777777778,
+      "is_spike": false
+    },
+    {
+      "time": 40.29,
+      "magnitude": 0.05467361111111111,
+      "is_spike": false
+    },
+    {
+      "time": 40.54,
+      "magnitude": 0.04370277777777778,
+      "is_spike": false
+    },
+    {
+      "time": 40.791,
+      "magnitude": 0.05591527777777777,
+      "is_spike": false
+    },
+    {
+      "time": 41.041,
+      "magnitude": 0.039075,
+      "is_spike": false
+    },
+    {
+      "time": 41.291,
+      "magnitude": 0.025256944444444443,
+      "is_spike": false
+    },
+    {
+      "time": 41.541,
+      "magnitude": 0.045331944444444446,
+      "is_spike": false
+    },
+    {
+      "time": 41.792,
+      "magnitude": 0.038240277777777776,
+      "is_spike": false
+    },
+    {
+      "time": 42.042,
+      "magnitude": 0.038765277777777774,
+      "is_spike": false
+    },
+    {
+      "time": 42.292,
+      "magnitude": 0.03073888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 42.542,
+      "magnitude": 0.03142777777777778,
+      "is_spike": false
+    },
+    {
+      "time": 42.793,
+      "magnitude": 0.08694305555555555,
+      "is_spike": false
+    },
+    {
+      "time": 43.043,
+      "magnitude": 0.04124861111111112,
+      "is_spike": false
+    },
+    {
+      "time": 43.293,
+      "magnitude": 0.05918055555555555,
+      "is_spike": false
+    },
+    {
+      "time": 43.543,
+      "magnitude": 0.04107638888888889,
+      "is_spike": false
+    },
+    {
+      "time": 43.794,
+      "magnitude": 0.03338055555555555,
+      "is_spike": false
+    },
+    {
+      "time": 44.044,
+      "magnitude": 0.05916388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 44.294,
+      "magnitude": 0.046961111111111106,
+      "is_spike": false
+    },
+    {
+      "time": 44.544,
+      "magnitude": 0.04966944444444445,
+      "is_spike": false
+    },
+    {
+      "time": 44.795,
+      "magnitude": 0.038018055555555555,
+      "is_spike": false
+    },
+    {
+      "time": 45.045,
+      "magnitude": 0.03519166666666666,
+      "is_spike": false
+    },
+    {
+      "time": 45.295,
+      "magnitude": 0.013834722222222222,
+      "is_spike": false
+    },
+    {
+      "time": 45.545,
+      "magnitude": 0.042569444444444444,
+      "is_spike": false
+    },
+    {
+      "time": 45.796,
+      "magnitude": 0.04228333333333333,
+      "is_spike": false
+    },
+    {
+      "time": 46.046,
+      "magnitude": 0.06346666666666667,
+      "is_spike": false
+    },
+    {
+      "time": 46.296,
+      "magnitude": 0.04411388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 46.546,
+      "magnitude": 0.0683388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 46.797,
+      "magnitude": 0.031325,
+      "is_spike": false
+    },
+    {
+      "time": 47.047,
+      "magnitude": 0.06185833333333333,
+      "is_spike": false
+    },
+    {
+      "time": 47.297,
+      "magnitude": 0.08536388888888888,
+      "is_spike": false
+    },
+    {
+      "time": 47.547,
+      "magnitude": 0.06787777777777777,
+      "is_spike": false
+    },
+    {
+      "time": 47.798,
+      "magnitude": 0.06814305555555555,
+      "is_spike": false
+    },
+    {
+      "time": 48.048,
+      "magnitude": 0.04824166666666667,
+      "is_spike": false
+    },
+    {
+      "time": 48.298,
+      "magnitude": 0.06687361111111112,
+      "is_spike": false
+    },
+    {
+      "time": 48.548,
+      "magnitude": 0.06743333333333333,
+      "is_spike": false
+    },
+    {
+      "time": 48.799,
+      "magnitude": 0.029588888888888887,
+      "is_spike": false
+    },
+    {
+      "time": 49.049,
+      "magnitude": 0.04550972222222223,
+      "is_spike": false
+    },
+    {
+      "time": 49.299,
+      "magnitude": 0.030275,
+      "is_spike": false
+    },
+    {
+      "time": 49.549,
+      "magnitude": 0.03812361111111111,
+      "is_spike": false
+    },
+    {
+      "time": 49.8,
+      "magnitude": 0.020530555555555555,
+      "is_spike": false
+    },
+    {
+      "time": 50.05,
+      "magnitude": 0.022375,
+      "is_spike": false
+    },
+    {
+      "time": 50.3,
+      "magnitude": 0.08068472222222223,
+      "is_spike": false
+    },
+    {
+      "time": 50.55,
+      "magnitude": 0.056875,
+      "is_spike": false
+    },
+    {
+      "time": 50.801,
+      "magnitude": 0.03584166666666667,
+      "is_spike": false
+    },
+    {
+      "time": 51.051,
+      "magnitude": 0.05862777777777778,
+      "is_spike": false
+    },
+    {
+      "time": 51.301,
+      "magnitude": 0.03521666666666667,
+      "is_spike": false
+    },
+    {
+      "time": 51.551,
+      "magnitude": 0.05755277777777778,
+      "is_spike": false
+    },
+    {
+      "time": 51.802,
+      "magnitude": 0.05327361111111111,
+      "is_spike": false
+    },
+    {
+      "time": 52.052,
+      "magnitude": 0.03902777777777778,
+      "is_spike": false
+    },
+    {
+      "time": 52.302,
+      "magnitude": 0.05840555555555556,
+      "is_spike": false
+    },
+    {
+      "time": 52.552,
+      "magnitude": 0.040884722222222225,
+      "is_spike": false
+    },
+    {
+      "time": 52.803,
+      "magnitude": 0.05264444444444444,
+      "is_spike": false
+    },
+    {
+      "time": 53.053,
+      "magnitude": 0.04574166666666667,
+      "is_spike": false
+    },
+    {
+      "time": 53.303,
+      "magnitude": 0.09809305555555556,
+      "is_spike": false
+    },
+    {
+      "time": 53.553,
+      "magnitude": 0.04179444444444444,
+      "is_spike": false
+    },
+    {
+      "time": 53.804,
+      "magnitude": 0.05600694444444445,
+      "is_spike": false
+    },
+    {
+      "time": 54.054,
+      "magnitude": 0.09521388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 54.304,
+      "magnitude": 0.04265555555555555,
+      "is_spike": false
+    },
+    {
+      "time": 54.554,
+      "magnitude": 0.04280833333333334,
+      "is_spike": false
+    },
+    {
+      "time": 54.805,
+      "magnitude": 0.04713055555555556,
+      "is_spike": false
+    },
+    {
+      "time": 55.055,
+      "magnitude": 0.08487222222222222,
+      "is_spike": false
+    },
+    {
+      "time": 55.305,
+      "magnitude": 0.04928472222222222,
+      "is_spike": false
+    },
+    {
+      "time": 55.555,
+      "magnitude": 0.037705555555555555,
+      "is_spike": false
+    },
+    {
+      "time": 55.806,
+      "magnitude": 0.05693888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 56.056,
+      "magnitude": 0.04853611111111111,
+      "is_spike": false
+    },
+    {
+      "time": 56.306,
+      "magnitude": 0.05155833333333334,
+      "is_spike": false
+    },
+    {
+      "time": 56.556,
+      "magnitude": 0.049319444444444444,
+      "is_spike": false
+    },
+    {
+      "time": 56.807,
+      "magnitude": 0.024826388888888887,
+      "is_spike": false
+    },
+    {
+      "time": 57.057,
+      "magnitude": 0.0374125,
+      "is_spike": false
+    },
+    {
+      "time": 57.307,
+      "magnitude": 0.05252916666666667,
+      "is_spike": false
+    },
+    {
+      "time": 57.557,
+      "magnitude": 0.030825,
+      "is_spike": false
+    },
+    {
+      "time": 57.808,
+      "magnitude": 0.040674999999999996,
+      "is_spike": false
+    },
+    {
+      "time": 58.058,
+      "magnitude": 0.029095833333333335,
+      "is_spike": false
+    },
+    {
+      "time": 58.308,
+      "magnitude": 0.039316666666666666,
+      "is_spike": false
+    },
+    {
+      "time": 58.558,
+      "magnitude": 0.03179861111111111,
+      "is_spike": false
+    },
+    {
+      "time": 58.809,
+      "magnitude": 0.028605555555555554,
+      "is_spike": false
+    },
+    {
+      "time": 59.059,
+      "magnitude": 0.041694444444444444,
+      "is_spike": false
+    },
+    {
+      "time": 59.309,
+      "magnitude": 0.04306388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 59.559,
+      "magnitude": 0.017583333333333333,
+      "is_spike": false
+    },
+    {
+      "time": 59.81,
+      "magnitude": 0.02610972222222222,
+      "is_spike": false
+    },
+    {
+      "time": 60.06,
+      "magnitude": 0.104075,
+      "is_spike": false
+    },
+    {
+      "time": 60.31,
+      "magnitude": 0.09375972222222222,
+      "is_spike": false
+    },
+    {
+      "time": 60.56,
+      "magnitude": 0.09365972222222223,
+      "is_spike": false
+    },
+    {
+      "time": 60.811,
+      "magnitude": 0.045129166666666665,
+      "is_spike": false
+    },
+    {
+      "time": 61.061,
+      "magnitude": 0.09633888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 61.311,
+      "magnitude": 0.05245555555555556,
+      "is_spike": false
+    },
+    {
+      "time": 61.561,
+      "magnitude": 0.03947222222222222,
+      "is_spike": false
+    },
+    {
+      "time": 61.812,
+      "magnitude": 0.03102777777777778,
+      "is_spike": false
+    },
+    {
+      "time": 62.062,
+      "magnitude": 0.05025555555555556,
+      "is_spike": false
+    },
+    {
+      "time": 62.312,
+      "magnitude": 0.05926111111111111,
+      "is_spike": false
+    },
+    {
+      "time": 62.562,
+      "magnitude": 0.05590416666666667,
+      "is_spike": false
+    },
+    {
+      "time": 62.813,
+      "magnitude": 0.04799722222222222,
+      "is_spike": false
+    },
+    {
+      "time": 63.063,
+      "magnitude": 0.05899027777777777,
+      "is_spike": false
+    },
+    {
+      "time": 63.313,
+      "magnitude": 0.059220833333333334,
+      "is_spike": false
+    },
+    {
+      "time": 63.563,
+      "magnitude": 0.0771,
+      "is_spike": false
+    },
+    {
+      "time": 63.814,
+      "magnitude": 0.03017638888888889,
+      "is_spike": false
+    },
+    {
+      "time": 64.064,
+      "magnitude": 0.0783361111111111,
+      "is_spike": false
+    },
+    {
+      "time": 64.314,
+      "magnitude": 0.04458472222222223,
+      "is_spike": false
+    },
+    {
+      "time": 64.564,
+      "magnitude": 0.04085,
+      "is_spike": false
+    },
+    {
+      "time": 64.815,
+      "magnitude": 0.020772222222222223,
+      "is_spike": false
+    },
+    {
+      "time": 65.065,
+      "magnitude": 0.06233611111111111,
+      "is_spike": false
+    },
+    {
+      "time": 65.315,
+      "magnitude": 0.0355375,
+      "is_spike": false
+    },
+    {
+      "time": 65.566,
+      "magnitude": 0.09765138888888888,
+      "is_spike": false
+    },
+    {
+      "time": 65.816,
+      "magnitude": 0.05645833333333333,
+      "is_spike": false
+    },
+    {
+      "time": 66.066,
+      "magnitude": 0.04055555555555555,
+      "is_spike": false
+    },
+    {
+      "time": 66.316,
+      "magnitude": 0.04473194444444444,
+      "is_spike": false
+    },
+    {
+      "time": 66.566,
+      "magnitude": 0.04969305555555556,
+      "is_spike": false
+    },
+    {
+      "time": 66.817,
+      "magnitude": 0.02484027777777778,
+      "is_spike": false
+    },
+    {
+      "time": 67.067,
+      "magnitude": 0.03324166666666667,
+      "is_spike": false
+    },
+    {
+      "time": 67.317,
+      "magnitude": 0.03980277777777778,
+      "is_spike": false
+    },
+    {
+      "time": 67.567,
+      "magnitude": 0.02140416666666667,
+      "is_spike": false
+    },
+    {
+      "time": 67.818,
+      "magnitude": 0.06036805555555556,
+      "is_spike": false
+    },
+    {
+      "time": 68.068,
+      "magnitude": 0.06799027777777777,
+      "is_spike": false
+    },
+    {
+      "time": 68.318,
+      "magnitude": 0.034697222222222227,
+      "is_spike": false
+    },
+    {
+      "time": 68.569,
+      "magnitude": 0.06204861111111111,
+      "is_spike": false
+    },
+    {
+      "time": 68.819,
+      "magnitude": 0.055954166666666666,
+      "is_spike": false
+    },
+    {
+      "time": 69.069,
+      "magnitude": 0.0636638888888889,
+      "is_spike": false
+    },
+    {
+      "time": 69.319,
+      "magnitude": 0.03373333333333334,
+      "is_spike": false
+    },
+    {
+      "time": 69.569,
+      "magnitude": 0.03426805555555556,
+      "is_spike": false
+    },
+    {
+      "time": 69.82,
+      "magnitude": 0.038155555555555554,
+      "is_spike": false
+    },
+    {
+      "time": 70.07,
+      "magnitude": 0.05455,
+      "is_spike": false
+    },
+    {
+      "time": 70.32,
+      "magnitude": 0.052612500000000006,
+      "is_spike": false
+    },
+    {
+      "time": 70.57,
+      "magnitude": 0.0837138888888889,
+      "is_spike": false
+    },
+    {
+      "time": 70.821,
+      "magnitude": 0.07030138888888889,
+      "is_spike": false
+    },
+    {
+      "time": 71.071,
+      "magnitude": 0.0764625,
+      "is_spike": false
+    },
+    {
+      "time": 71.321,
+      "magnitude": 0.07645833333333334,
+      "is_spike": false
+    },
+    {
+      "time": 71.572,
+      "magnitude": 0.0699625,
+      "is_spike": false
+    },
+    {
+      "time": 71.822,
+      "magnitude": 0.05707638888888889,
+      "is_spike": false
+    },
+    {
+      "time": 72.072,
+      "magnitude": 0.06567222222222222,
+      "is_spike": false
+    },
+    {
+      "time": 72.322,
+      "magnitude": 0.0677625,
+      "is_spike": false
+    },
+    {
+      "time": 72.572,
+      "magnitude": 0.08109861111111112,
+      "is_spike": false
+    },
+    {
+      "time": 72.823,
+      "magnitude": 0.07858888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 73.073,
+      "magnitude": 0.04698055555555555,
+      "is_spike": false
+    },
+    {
+      "time": 73.323,
+      "magnitude": 0.02560555555555556,
+      "is_spike": false
+    },
+    {
+      "time": 73.573,
+      "magnitude": 0.0600875,
+      "is_spike": false
+    },
+    {
+      "time": 73.824,
+      "magnitude": 0.07264444444444444,
+      "is_spike": false
+    },
+    {
+      "time": 74.074,
+      "magnitude": 0.025668055555555555,
+      "is_spike": false
+    },
+    {
+      "time": 74.324,
+      "magnitude": 0.14173472222222222,
+      "is_spike": false
+    },
+    {
+      "time": 74.575,
+      "magnitude": 0.11430833333333335,
+      "is_spike": false
+    },
+    {
+      "time": 74.825,
+      "magnitude": 0.050397222222222225,
+      "is_spike": false
+    },
+    {
+      "time": 75.075,
+      "magnitude": 0.0729,
+      "is_spike": false
+    },
+    {
+      "time": 75.325,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 75.575,
+      "magnitude": 0.035791666666666666,
+      "is_spike": false
+    },
+    {
+      "time": 75.826,
+      "magnitude": 0.07789583333333333,
+      "is_spike": false
+    },
+    {
+      "time": 76.076,
+      "magnitude": 0.1056,
+      "is_spike": false
+    },
+    {
+      "time": 76.326,
+      "magnitude": 0.06852916666666667,
+      "is_spike": false
+    },
+    {
+      "time": 76.576,
+      "magnitude": 0.02774861111111111,
+      "is_spike": false
+    },
+    {
+      "time": 76.827,
+      "magnitude": 0.003933333333333333,
+      "is_spike": false
+    },
+    {
+      "time": 77.077,
+      "magnitude": 0.0014305555555555556,
+      "is_spike": false
+    },
+    {
+      "time": 77.327,
+      "magnitude": 0.0007430555555555555,
+      "is_spike": false
+    },
+    {
+      "time": 77.578,
+      "magnitude": 0.0019125000000000001,
+      "is_spike": false
+    },
+    {
+      "time": 77.828,
+      "magnitude": 0.000738888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 78.078,
+      "magnitude": 0.0012444444444444445,
+      "is_spike": false
+    },
+    {
+      "time": 78.328,
+      "magnitude": 0.0007569444444444444,
+      "is_spike": false
+    },
+    {
+      "time": 78.578,
+      "magnitude": 0.0015166666666666668,
+      "is_spike": false
+    },
+    {
+      "time": 78.829,
+      "magnitude": 0.0008194444444444445,
+      "is_spike": false
+    },
+    {
+      "time": 79.079,
+      "magnitude": 0.001676388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 79.329,
+      "magnitude": 0.0007791666666666666,
+      "is_spike": false
+    },
+    {
+      "time": 79.579,
+      "magnitude": 0.0006222222222222223,
+      "is_spike": false
+    },
+    {
+      "time": 79.83,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 80.08,
+      "magnitude": 0.033093055555555556,
+      "is_spike": false
+    },
+    {
+      "time": 80.33,
+      "magnitude": 0.060059722222222216,
+      "is_spike": false
+    },
+    {
+      "time": 80.581,
+      "magnitude": 0.03379027777777778,
+      "is_spike": false
+    },
+    {
+      "time": 80.831,
+      "magnitude": 0.057202777777777776,
+      "is_spike": false
+    },
+    {
+      "time": 81.081,
+      "magnitude": 0.042623611111111105,
+      "is_spike": false
+    },
+    {
+      "time": 81.331,
+      "magnitude": 0.04981666666666666,
+      "is_spike": false
+    },
+    {
+      "time": 81.581,
+      "magnitude": 0.04743055555555555,
+      "is_spike": false
+    },
+    {
+      "time": 81.832,
+      "magnitude": 0.10013472222222224,
+      "is_spike": false
+    },
+    {
+      "time": 82.082,
+      "magnitude": 0.14460277777777777,
+      "is_spike": false
+    },
+    {
+      "time": 82.332,
+      "magnitude": 0.0704763888888889,
+      "is_spike": false
+    },
+    {
+      "time": 82.582,
+      "magnitude": 0.07950694444444445,
+      "is_spike": false
+    },
+    {
+      "time": 82.833,
+      "magnitude": 0.05398611111111111,
+      "is_spike": false
+    },
+    {
+      "time": 83.083,
+      "magnitude": 0.05623611111111111,
+      "is_spike": false
+    },
+    {
+      "time": 83.333,
+      "magnitude": 0.045347222222222226,
+      "is_spike": false
+    },
+    {
+      "time": 83.584,
+      "magnitude": 0.05843888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 83.834,
+      "magnitude": 0.11839027777777777,
+      "is_spike": false
+    },
+    {
+      "time": 84.084,
+      "magnitude": 0.054531944444444445,
+      "is_spike": false
+    },
+    {
+      "time": 84.334,
+      "magnitude": 0.05142083333333333,
+      "is_spike": false
+    },
+    {
+      "time": 84.584,
+      "magnitude": 0.06970694444444445,
+      "is_spike": false
+    },
+    {
+      "time": 84.835,
+      "magnitude": 0.06798333333333333,
+      "is_spike": false
+    },
+    {
+      "time": 85.085,
+      "magnitude": 0.05052916666666667,
+      "is_spike": false
+    },
+    {
+      "time": 85.335,
+      "magnitude": 0.014779166666666668,
+      "is_spike": false
+    },
+    {
+      "time": 85.585,
+      "magnitude": 0.1346652777777778,
+      "is_spike": false
+    },
+    {
+      "time": 85.836,
+      "magnitude": 0.07949722222222222,
+      "is_spike": false
+    },
+    {
+      "time": 86.086,
+      "magnitude": 0.028654166666666665,
+      "is_spike": false
+    },
+    {
+      "time": 86.336,
+      "magnitude": 0.10287222222222223,
+      "is_spike": false
+    },
+    {
+      "time": 86.587,
+      "magnitude": 0.15180416666666666,
+      "is_spike": false
+    },
+    {
+      "time": 86.837,
+      "magnitude": 0.0882263888888889,
+      "is_spike": false
+    },
+    {
+      "time": 87.087,
+      "magnitude": 0.16643472222222222,
+      "is_spike": false
+    },
+    {
+      "time": 87.337,
+      "magnitude": 0.1478486111111111,
+      "is_spike": false
+    },
+    {
+      "time": 87.587,
+      "magnitude": 0.1167986111111111,
+      "is_spike": false
+    },
+    {
+      "time": 87.838,
+      "magnitude": 0.10928611111111111,
+      "is_spike": false
+    },
+    {
+      "time": 88.088,
+      "magnitude": 0.08847361111111111,
+      "is_spike": false
+    },
+    {
+      "time": 88.338,
+      "magnitude": 0.048556944444444444,
+      "is_spike": false
+    },
+    {
+      "time": 88.588,
+      "magnitude": 0.0546875,
+      "is_spike": false
+    },
+    {
+      "time": 88.839,
+      "magnitude": 0.04398888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 89.089,
+      "magnitude": 0.022283333333333336,
+      "is_spike": false
+    },
+    {
+      "time": 89.339,
+      "magnitude": 0.06215,
+      "is_spike": false
+    },
+    {
+      "time": 89.589,
+      "magnitude": 0.038206944444444446,
+      "is_spike": false
+    },
+    {
+      "time": 89.84,
+      "magnitude": 0.04534861111111111,
+      "is_spike": false
+    },
+    {
+      "time": 90.09,
+      "magnitude": 0.05372222222222222,
+      "is_spike": false
+    },
+    {
+      "time": 90.34,
+      "magnitude": 0.05786527777777778,
+      "is_spike": false
+    },
+    {
+      "time": 90.59,
+      "magnitude": 0.045901388888888894,
+      "is_spike": false
+    },
+    {
+      "time": 90.841,
+      "magnitude": 0.09246944444444445,
+      "is_spike": false
+    },
+    {
+      "time": 91.091,
+      "magnitude": 0.07465833333333333,
+      "is_spike": false
+    },
+    {
+      "time": 91.341,
+      "magnitude": 0.06689166666666667,
+      "is_spike": false
+    },
+    {
+      "time": 91.591,
+      "magnitude": 0.07590416666666668,
+      "is_spike": false
+    },
+    {
+      "time": 91.842,
+      "magnitude": 0.0649138888888889,
+      "is_spike": false
+    },
+    {
+      "time": 92.092,
+      "magnitude": 0.1318666666666667,
+      "is_spike": false
+    },
+    {
+      "time": 92.342,
+      "magnitude": 0.12000694444444444,
+      "is_spike": false
+    },
+    {
+      "time": 92.592,
+      "magnitude": 0.09420833333333332,
+      "is_spike": false
+    },
+    {
+      "time": 92.843,
+      "magnitude": 0.06727916666666667,
+      "is_spike": false
+    },
+    {
+      "time": 93.093,
+      "magnitude": 0.06948750000000001,
+      "is_spike": false
+    },
+    {
+      "time": 93.343,
+      "magnitude": 0.0997875,
+      "is_spike": false
+    },
+    {
+      "time": 93.593,
+      "magnitude": 0.07288055555555556,
+      "is_spike": false
+    },
+    {
+      "time": 93.844,
+      "magnitude": 0.07359722222222223,
+      "is_spike": false
+    },
+    {
+      "time": 94.094,
+      "magnitude": 0.106375,
+      "is_spike": false
+    },
+    {
+      "time": 94.344,
+      "magnitude": 0.05068333333333333,
+      "is_spike": false
+    },
+    {
+      "time": 94.594,
+      "magnitude": 0.05267361111111111,
+      "is_spike": false
+    },
+    {
+      "time": 94.845,
+      "magnitude": 0.08149722222222222,
+      "is_spike": false
+    },
+    {
+      "time": 95.095,
+      "magnitude": 0.06620416666666666,
+      "is_spike": false
+    },
+    {
+      "time": 95.345,
+      "magnitude": 0.07180555555555555,
+      "is_spike": false
+    },
+    {
+      "time": 95.595,
+      "magnitude": 0.026116666666666667,
+      "is_spike": false
+    },
+    {
+      "time": 95.846,
+      "magnitude": 0.03265,
+      "is_spike": false
+    },
+    {
+      "time": 96.096,
+      "magnitude": 0.08962361111111111,
+      "is_spike": false
+    },
+    {
+      "time": 96.346,
+      "magnitude": 0.02081388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 96.596,
+      "magnitude": 0.052898611111111105,
+      "is_spike": false
+    },
+    {
+      "time": 96.847,
+      "magnitude": 0.12433888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 97.097,
+      "magnitude": 0.12623333333333334,
+      "is_spike": false
+    },
+    {
+      "time": 97.347,
+      "magnitude": 0.05518888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 97.597,
+      "magnitude": 0.04398055555555556,
+      "is_spike": false
+    },
+    {
+      "time": 97.848,
+      "magnitude": 0.048363888888888894,
+      "is_spike": false
+    },
+    {
+      "time": 98.098,
+      "magnitude": 0.0767,
+      "is_spike": false
+    },
+    {
+      "time": 98.348,
+      "magnitude": 0.07272777777777778,
+      "is_spike": false
+    },
+    {
+      "time": 98.598,
+      "magnitude": 0.08684861111111111,
+      "is_spike": false
+    },
+    {
+      "time": 98.849,
+      "magnitude": 0.06116666666666666,
+      "is_spike": false
+    },
+    {
+      "time": 99.099,
+      "magnitude": 0.07205138888888889,
+      "is_spike": false
+    },
+    {
+      "time": 99.349,
+      "magnitude": 0.06757222222222223,
+      "is_spike": false
+    },
+    {
+      "time": 99.599,
+      "magnitude": 0.08438888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 99.85,
+      "magnitude": 0.068325,
+      "is_spike": false
+    },
+    {
+      "time": 100.1,
+      "magnitude": 0.09333194444444444,
+      "is_spike": false
+    },
+    {
+      "time": 100.35,
+      "magnitude": 0.09766805555555555,
+      "is_spike": false
+    },
+    {
+      "time": 100.6,
+      "magnitude": 0.057169444444444446,
+      "is_spike": false
+    },
+    {
+      "time": 100.851,
+      "magnitude": 0.04045416666666667,
+      "is_spike": false
+    },
+    {
+      "time": 101.101,
+      "magnitude": 0.06189027777777777,
+      "is_spike": false
+    },
+    {
+      "time": 101.351,
+      "magnitude": 0.07368333333333334,
+      "is_spike": false
+    },
+    {
+      "time": 101.601,
+      "magnitude": 0.07249166666666666,
+      "is_spike": false
+    },
+    {
+      "time": 101.852,
+      "magnitude": 0.04824305555555555,
+      "is_spike": false
+    },
+    {
+      "time": 102.102,
+      "magnitude": 0.09102083333333333,
+      "is_spike": false
+    },
+    {
+      "time": 102.352,
+      "magnitude": 0.041972222222222216,
+      "is_spike": false
+    },
+    {
+      "time": 102.602,
+      "magnitude": 0.09539305555555556,
+      "is_spike": false
+    },
+    {
+      "time": 102.853,
+      "magnitude": 0.0511125,
+      "is_spike": false
+    },
+    {
+      "time": 103.103,
+      "magnitude": 0.022799999999999997,
+      "is_spike": false
+    },
+    {
+      "time": 103.353,
+      "magnitude": 0.056140277777777775,
+      "is_spike": false
+    },
+    {
+      "time": 103.603,
+      "magnitude": 0.05255416666666667,
+      "is_spike": false
+    },
+    {
+      "time": 103.854,
+      "magnitude": 0.09600138888888889,
+      "is_spike": false
+    },
+    {
+      "time": 104.104,
+      "magnitude": 0.07515694444444444,
+      "is_spike": false
+    },
+    {
+      "time": 104.354,
+      "magnitude": 0.09335,
+      "is_spike": false
+    },
+    {
+      "time": 104.604,
+      "magnitude": 0.07596944444444445,
+      "is_spike": false
+    },
+    {
+      "time": 104.855,
+      "magnitude": 0.13505972222222223,
+      "is_spike": false
+    },
+    {
+      "time": 105.105,
+      "magnitude": 0.09703194444444443,
+      "is_spike": false
+    },
+    {
+      "time": 105.355,
+      "magnitude": 0.06289583333333333,
+      "is_spike": false
+    },
+    {
+      "time": 105.605,
+      "magnitude": 0.06673194444444444,
+      "is_spike": false
+    },
+    {
+      "time": 105.856,
+      "magnitude": 0.06878888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 106.106,
+      "magnitude": 0.051775,
+      "is_spike": false
+    },
+    {
+      "time": 106.356,
+      "magnitude": 0.08089166666666667,
+      "is_spike": false
+    },
+    {
+      "time": 106.606,
+      "magnitude": 0.05798333333333333,
+      "is_spike": false
+    },
+    {
+      "time": 106.857,
+      "magnitude": 0.03992222222222222,
+      "is_spike": false
+    },
+    {
+      "time": 107.107,
+      "magnitude": 0.0797625,
+      "is_spike": false
+    },
+    {
+      "time": 107.357,
+      "magnitude": 0.0908611111111111,
+      "is_spike": false
+    },
+    {
+      "time": 107.607,
+      "magnitude": 0.03732638888888889,
+      "is_spike": false
+    },
+    {
+      "time": 107.858,
+      "magnitude": 0.069325,
+      "is_spike": false
+    },
+    {
+      "time": 108.108,
+      "magnitude": 0.03406527777777778,
+      "is_spike": false
+    },
+    {
+      "time": 108.358,
+      "magnitude": 0.04967083333333333,
+      "is_spike": false
+    },
+    {
+      "time": 108.608,
+      "magnitude": 0.04145694444444445,
+      "is_spike": false
+    },
+    {
+      "time": 108.859,
+      "magnitude": 0.028351388888888888,
+      "is_spike": false
+    },
+    {
+      "time": 109.109,
+      "magnitude": 0.046830555555555556,
+      "is_spike": false
+    },
+    {
+      "time": 109.359,
+      "magnitude": 0.04661805555555556,
+      "is_spike": false
+    },
+    {
+      "time": 109.609,
+      "magnitude": 0.08342638888888888,
+      "is_spike": false
+    },
+    {
+      "time": 109.86,
+      "magnitude": 0.0956263888888889,
+      "is_spike": false
+    },
+    {
+      "time": 110.11,
+      "magnitude": 0.053152777777777785,
+      "is_spike": false
+    },
+    {
+      "time": 110.36,
+      "magnitude": 0.05005833333333334,
+      "is_spike": false
+    },
+    {
+      "time": 110.61,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 110.861,
+      "magnitude": 0.010406944444444444,
+      "is_spike": false
+    },
+    {
+      "time": 111.111,
+      "magnitude": 0.004688888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 111.361,
+      "magnitude": 0.0033125,
+      "is_spike": false
+    },
+    {
+      "time": 111.611,
+      "magnitude": 0.0037319444444444444,
+      "is_spike": false
+    },
+    {
+      "time": 111.862,
+      "magnitude": 0.0028666666666666667,
+      "is_spike": false
+    },
+    {
+      "time": 112.112,
+      "magnitude": 0.0023902777777777776,
+      "is_spike": false
+    },
+    {
+      "time": 112.362,
+      "magnitude": 0.002065277777777778,
+      "is_spike": false
+    },
+    {
+      "time": 112.612,
+      "magnitude": 0.002116666666666667,
+      "is_spike": false
+    },
+    {
+      "time": 112.863,
+      "magnitude": 0.0019416666666666666,
+      "is_spike": false
+    },
+    {
+      "time": 113.113,
+      "magnitude": 0.0017402777777777779,
+      "is_spike": false
+    },
+    {
+      "time": 113.363,
+      "magnitude": 0.0014000000000000002,
+      "is_spike": false
+    },
+    {
+      "time": 113.613,
+      "magnitude": 0.0038916666666666665,
+      "is_spike": false
+    },
+    {
+      "time": 113.864,
+      "magnitude": 0.010347222222222223,
+      "is_spike": false
+    },
+    {
+      "time": 114.114,
+      "magnitude": 0.010284722222222223,
+      "is_spike": false
+    },
+    {
+      "time": 114.364,
+      "magnitude": 0.06497222222222222,
+      "is_spike": false
+    },
+    {
+      "time": 114.614,
+      "magnitude": 0.09884722222222223,
+      "is_spike": false
+    },
+    {
+      "time": 114.865,
+      "magnitude": 0.08467083333333333,
+      "is_spike": false
+    },
+    {
+      "time": 115.115,
+      "magnitude": 0.0028958333333333336,
+      "is_spike": false
+    },
+    {
+      "time": 115.365,
+      "magnitude": 0.0034555555555555555,
+      "is_spike": false
+    },
+    {
+      "time": 115.615,
+      "magnitude": 0.005940277777777778,
+      "is_spike": false
+    },
+    {
+      "time": 115.866,
+      "magnitude": 0.0019055555555555555,
+      "is_spike": false
+    },
+    {
+      "time": 116.116,
+      "magnitude": 0.0031027777777777777,
+      "is_spike": false
+    },
+    {
+      "time": 116.366,
+      "magnitude": 0.004884722222222222,
+      "is_spike": false
+    },
+    {
+      "time": 116.616,
+      "magnitude": 0.0029249999999999996,
+      "is_spike": false
+    },
+    {
+      "time": 116.867,
+      "magnitude": 0.002258333333333333,
+      "is_spike": false
+    },
+    {
+      "time": 117.117,
+      "magnitude": 0.005705555555555556,
+      "is_spike": false
+    },
+    {
+      "time": 117.367,
+      "magnitude": 0.005908333333333333,
+      "is_spike": false
+    },
+    {
+      "time": 117.617,
+      "magnitude": 0.0015986111111111112,
+      "is_spike": false
+    },
+    {
+      "time": 117.868,
+      "magnitude": 0.0016902777777777777,
+      "is_spike": false
+    },
+    {
+      "time": 118.118,
+      "magnitude": 0.005681944444444444,
+      "is_spike": false
+    },
+    {
+      "time": 118.368,
+      "magnitude": 0.004729166666666666,
+      "is_spike": false
+    },
+    {
+      "time": 118.618,
+      "magnitude": 0.0017430555555555554,
+      "is_spike": false
+    },
+    {
+      "time": 118.869,
+      "magnitude": 0.0033875,
+      "is_spike": false
+    },
+    {
+      "time": 119.119,
+      "magnitude": 0.0197,
+      "is_spike": false
+    },
+    {
+      "time": 119.369,
+      "magnitude": 0.002841666666666667,
+      "is_spike": false
+    },
+    {
+      "time": 119.619,
+      "magnitude": 0.0019638888888888887,
+      "is_spike": false
+    },
+    {
+      "time": 119.87,
+      "magnitude": 0.005247222222222222,
+      "is_spike": false
+    },
+    {
+      "time": 120.12,
+      "magnitude": 0.005955555555555555,
+      "is_spike": false
+    },
+    {
+      "time": 120.37,
+      "magnitude": 0.0011972222222222221,
+      "is_spike": false
+    },
+    {
+      "time": 120.62,
+      "magnitude": 0.0011222222222222222,
+      "is_spike": false
+    },
+    {
+      "time": 120.871,
+      "magnitude": 0.0045625,
+      "is_spike": false
+    },
+    {
+      "time": 121.121,
+      "magnitude": 0.004893055555555556,
+      "is_spike": false
+    },
+    {
+      "time": 121.371,
+      "magnitude": 0.0022722222222222224,
+      "is_spike": false
+    },
+    {
+      "time": 121.621,
+      "magnitude": 0.0020680555555555556,
+      "is_spike": false
+    },
+    {
+      "time": 121.872,
+      "magnitude": 0.0024208333333333334,
+      "is_spike": false
+    },
+    {
+      "time": 122.122,
+      "magnitude": 0.006215277777777778,
+      "is_spike": false
+    },
+    {
+      "time": 122.372,
+      "magnitude": 0.002856944444444444,
+      "is_spike": false
+    },
+    {
+      "time": 122.622,
+      "magnitude": 0.08891388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 122.873,
+      "magnitude": 0.26008055555555554,
+      "is_spike": false
+    },
+    {
+      "time": 123.123,
+      "magnitude": 0.26684583333333334,
+      "is_spike": false
+    }
+  ]
+}

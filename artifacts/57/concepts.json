@@ -1,0 +1,20 @@
+{
+  "video_id": 0,
+  "total_concepts": 1,
+  "concepts": [
+    {
+      "concept_id": "concept_001",
+      "start": 0.0,
+      "end": 14.899999618530273,
+      "concept_label": "intro",
+      "concept_summary": "L unico limite \u00e8 quanto riusciranno a sopravvivere Quindi teoricamente potrebber...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.65,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    }
+  ]
+}

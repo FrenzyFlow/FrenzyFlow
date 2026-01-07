@@ -1,0 +1,168 @@
+{
+  "packages": [
+    {
+      "candidate_id": "window_0105",
+      "rank": 1,
+      "start": 45.0,
+      "end": 90.0,
+      "duration": 45.0,
+      "final_score": 0.8284,
+      "platform": "shorts",
+      "title": "Why Use an AWD Dyno for RWD Cars? Explained!",
+      "description": "Join me at Hydra Motorsports as we explore the benefits of using an all-wheel-drive dyno for rear-wheel-drive cars. We'll compare the McLaren 765 and 720 to see which packs more power.",
+      "hook_text": "Discover the power difference!",
+      "hashtags": [
+        "carperformance",
+        "dynamometer",
+        "McLaren"
+      ],
+      "lower_third": "Hydra Motorsports Visit",
+      "broll_prompts": [],
+      "cta": "Like and follow for more car insights!"
+    },
+    {
+      "candidate_id": "signal_1403",
+      "rank": 2,
+      "start": 219.853,
+      "end": 279.853,
+      "duration": 60.0,
+      "final_score": 0.8015,
+      "platform": "youtube",
+      "title": "720S vs 765LT: Can the Dyno Numbers Surprise Us?",
+      "description": "Join us as we put a McLaren 765LT on the dyno to see if it can outshine a stock 720S. With different dyno readings, can the 765LT hit the magic number? Watch to find out!",
+      "hook_text": "Guess the horsepower!",
+      "hashtags": [
+        "McLaren",
+        "DynoTest",
+        "CarPerformance",
+        "Supercar",
+        "Horsepower"
+      ],
+      "lower_third": "Dyno Test Reaction",
+      "broll_prompts": [],
+      "cta": "Subscribe for more car tests!"
+    },
+    {
+      "candidate_id": "scene_25259",
+      "rank": 3,
+      "start": 288.305,
+      "end": 331.248,
+      "duration": 42.942999999999984,
+      "final_score": 0.7718,
+      "platform": "shorts",
+      "title": "Unlocking Speed: Inside the 151 MPH Dyno Test",
+      "description": "Explore the dynamics of a high-speed test as we delve into gear ratios and drivetrain efficiency. Discover how this vehicle reaches 151 MPH, surpassing previous records.",
+      "hook_text": "Revving to 151 MPH!",
+      "hashtags": [
+        "carperformance",
+        "dynotest",
+        "speedanalysis"
+      ],
+      "lower_third": "Speed Test Breakdown",
+      "broll_prompts": [],
+      "cta": "Like and share for more insights!"
+    },
+    {
+      "candidate_id": "signal_2427",
+      "rank": 4,
+      "start": 541.5800170898438,
+      "end": 601.5800170898438,
+      "duration": 60.0,
+      "final_score": 0.7223,
+      "platform": "youtube",
+      "title": "Unleashing Power: McLaren 765LT vs 720S Dyno Comparison",
+      "description": "Discover the impressive power difference between the McLaren 765LT and 720S on the dyno. Witness how the 765LT achieves over 110 more horsepower than the 720S, making it a speed demon on the track. Special thanks to Hydro Motorworks for this revealing performance test.",
+      "hook_text": "McLaren 765LT Dyno Power!",
+      "hashtags": [
+        "McLaren",
+        "DynoTest",
+        "Supercars",
+        "Performance",
+        "CarComparison"
+      ],
+      "lower_third": "McLaren Dyno Test",
+      "broll_prompts": [],
+      "cta": "Like, comment, and subscribe for more!"
+    },
+    {
+      "candidate_id": "signal_0030",
+      "rank": 5,
+      "start": 8.0,
+      "end": 38.538,
+      "duration": 30.537999999999997,
+      "final_score": 0.6838,
+      "platform": "shorts",
+      "title": "Dyno Day Thrills: McLaren 765LT Performance Unleashed!",
+      "description": "Join Brooks from Drag Times as he takes the McLaren 765LT for a thrilling dyno test. Discover the power and performance of this incredible machine in perfect weather conditions.",
+      "hook_text": "Unleash the McLaren 765LT!",
+      "hashtags": [
+        "McLaren",
+        "DynoDay",
+        "CarPerformance"
+      ],
+      "lower_third": "Brooks | Drag Times",
+      "broll_prompts": [],
+      "cta": "Like & Subscribe for More!"
+    },
+    {
+      "candidate_id": "signal_1834",
+      "rank": 6,
+      "start": 373.0,
+      "end": 432.549,
+      "duration": 59.54899999999998,
+      "final_score": 0.6191,
+      "platform": "shorts",
+      "title": "Unbelievable Dyno Run: 765 HP to the Wheels!",
+      "description": "Watch as we test a car's power on the dyno, hitting an incredible 765 horsepower! See the comparison with the 720 and witness the excitement as we make another pass.",
+      "hook_text": "765 HP on the Dyno!",
+      "hashtags": [
+        "carperformance",
+        "dynotest",
+        "supercars"
+      ],
+      "lower_third": "Epic Dyno Results",
+      "broll_prompts": [],
+      "cta": "Like and subscribe for more!"
+    },
+    {
+      "candidate_id": "scene_10886",
+      "rank": 7,
+      "start": 101.118,
+      "end": 160.577,
+      "duration": 59.459,
+      "final_score": 0.6027,
+      "platform": "shorts",
+      "title": "Unlocking McLaren's Power: Sunoco 260GT & Dyno Secrets!",
+      "description": "Discover the impact of Sunoco 260GT 100 octane fuel on McLaren performance. Join us at Hydra Motorworks as we explore the 765's unique features on the dyno.",
+      "hook_text": "Boost Your McLaren's Power",
+      "hashtags": [
+        "McLaren",
+        "DynoTest",
+        "CarPerformance"
+      ],
+      "lower_third": "McLaren Performance Tips",
+      "broll_prompts": [],
+      "cta": "Like & Share for More Tips"
+    },
+    {
+      "candidate_id": "scene_32803",
+      "rank": 8,
+      "start": 467.233,
+      "end": 520.82,
+      "duration": 53.587000000000046,
+      "final_score": 0.5907,
+      "platform": "shorts",
+      "title": "Unleashing 770 HP: McLaren 765LT Dyno Test Results",
+      "description": "Discover the impressive power of the McLaren 765LT as it hits 770 horsepower on a cool day in South Florida. Watch as we break down the dyno results and reveal the true potential of this supercar.",
+      "hook_text": "McLaren 765LT: 770 HP Revealed!",
+      "hashtags": [
+        "McLaren",
+        "Supercars",
+        "DynoTest"
+      ],
+      "lower_third": "McLaren 765LT Dyno Test",
+      "broll_prompts": [],
+      "cta": "Like, share, and follow for more!"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "assets": [
+    {
+      "id": "fire_glow_01",
+      "category": "fire",
+      "file": "fire/fire_glow_01.mp4",
+      "duration": 3.0,
+      "blend_mode": "screen",
+      "opacity": 0.7,
+      "description": "Orange fire glow effect"
+    },
+    {
+      "id": "energy_glow_01",
+      "category": "energy",
+      "file": "energy/energy_glow_01.mp4",
+      "duration": 3.0,
+      "blend_mode": "screen",
+      "opacity": 0.6,
+      "description": "Blue energy glow effect"
+    },
+    {
+      "id": "purple_glow_01",
+      "category": "glows",
+      "file": "glows/purple_glow_01.mp4",
+      "duration": 3.0,
+      "blend_mode": "screen",
+      "opacity": 0.5,
+      "description": "Purple ambient glow"
+    },
+    {
+      "id": "impact_burst_01",
+      "category": "impacts",
+      "file": "impacts/impact_burst_01.mp4",
+      "duration": 2.0,
+      "blend_mode": "screen",
+      "opacity": 0.8,
+      "description": "Orange impact burst"
+    },
+    {
+      "id": "electric_01",
+      "category": "lightning",
+      "file": "lightning/electric_01.mp4",
+      "duration": 3.0,
+      "blend_mode": "screen",
+      "opacity": 0.7,
+      "description": "Blue electric effect"
+    },
+    {
+      "id": "sparkles_01",
+      "category": "particles",
+      "file": "particles/sparkles_01.mp4",
+      "duration": 3.0,
+      "blend_mode": "screen",
+      "opacity": 0.6,
+      "description": "White sparkle particles"
+    },
+    {
+      "id": "smoke_01",
+      "category": "smoke",
+      "file": "smoke/smoke_01.mp4",
+      "duration": 3.0,
+      "blend_mode": "screen",
+      "opacity": 0.4,
+      "description": "Blue smoke effect"
+    }
+  ],
+  "categories": {
+    "fire": {"trigger_events": ["beat", "drop", "peak"]},
+    "energy": {"trigger_events": ["beat", "motion_spike", "highlight_moment"]},
+    "glows": {"trigger_events": ["speech_emphasis", "face_reaction"]},
+    "impacts": {"trigger_events": ["drop", "peak", "scene_cut"]},
+    "lightning": {"trigger_events": ["drop", "peak", "motion_spike"]},
+    "particles": {"trigger_events": ["beat", "highlight_moment"]},
+    "smoke": {"trigger_events": ["scene_cut", "ambient"]}
+  }
+}

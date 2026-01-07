@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ item.title }} | Frenzy Showcase</title>
+    <meta name="description" content="{{ item.description or 'Watch this viral clip created with Frenzy AI. Create your own viral content today.' }}">
+    <link rel="canonical" href="https://frenzyflow.app/showcase/{{ item.id }}">
+    
+    <meta property="og:title" content="{{ item.title }}">
+    <meta property="og:description" content="{{ item.description or 'Created with Frenzy AI' }}">
+    <meta property="og:type" content="video.other">
+    <meta property="og:url" content="https://frenzyflow.app/showcase/{{ item.id }}">
+    {% if item.thumbnail_url %}
+    <meta property="og:image" content="https://frenzyflow.app{{ item.thumbnail_url }}">
+    {% endif %}
+    <meta property="og:video" content="https://frenzyflow.app{{ item.video_url }}">
+    
+    <meta name="twitter:card" content="player">
+    <meta name="twitter:title" content="{{ item.title }}">
+    <meta name="twitter:player" content="https://frenzyflow.app/embed/{{ item.id }}">
+    
+    <script type="application/ld+json">{{ video_schema|safe }}</script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-cyan: #00D4FF;
+            --color-pink: #FF0080;
+            --color-bg: #0a0a14;
+            --color-surface: rgba(255,255,255,0.03);
+            --color-text: #ffffff;
+            --color-text-secondary: rgba(255,255,255,0.7);
+            --gradient-brand: linear-gradient(135deg, #00D4FF, #FF0080);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 70px;
+            width: auto;
+            filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.6));
+            transition: all 0.3s;
+        }
+        .logo:hover img {
+            filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.6)) drop-shadow(0 0 30px rgba(255, 0, 128, 0.6));
+            transform: scale(1.05);
+        }
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+            padding: 40px 0;
+        }
+        @media (max-width: 800px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+        .video-container {
+            background: #000;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 9/16;
+            max-height: 80vh;
+        }
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .sidebar h1 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        .meta {
+            display: flex;
+            gap: 16px;
+            color: var(--color-text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .description {
+            color: var(--color-text-secondary);
+            margin-bottom: 30px;
+        }
+        .embed-section {
+            background: var(--color-surface);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .embed-section h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: var(--color-cyan);
+        }
+        .embed-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .embed-tab {
+            padding: 6px 14px;
+            background: rgba(255,255,255,0.05);
+            border: none;
+            border-radius: 6px;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .embed-tab.active {
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--color-cyan);
+        }
+        .code-block {
+            background: #0d0d1a;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .copy-btn {
+            margin-top: 10px;
+            padding: 8px 16px;
+            background: var(--gradient-brand);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .cta-btn {
+            display: block;
+            text-align: center;
+            padding: 14px;
+            background: var(--gradient-brand);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(0, 212, 255, 0.15);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            color: var(--color-cyan);
+            font-size: 12px;
+            margin-right: 8px;
+        }
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: var(--color-text-secondary);
+        }
+        footer a { color: var(--color-cyan); text-decoration: none; }
+        @media (max-width: 768px) {
+            .content { grid-template-columns: 1fr; }
+            .sidebar h1 { font-size: 20px; }
+            .video-container { max-height: 60vh; }
+            .logo img { height: 50px; }
+            .embed-section { padding: 16px; }
+            .code-block { font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a href="/" class="logo"><img src="/static/images/frenzy-logo-transparent.png" alt="Frenzy"></a>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="content">
+            <div class="video-container">
+                <video src="{{ item.video_url }}" controls playsinline poster="{{ item.thumbnail_url or '' }}"></video>
+            </div>
+            
+            <div class="sidebar">
+                <h1>{{ item.title }}</h1>
+                <div class="meta">
+                    <span>{{ item.view_count or 0 }} views</span>
+                    {% if item.like_count %}<span>{{ item.like_count }} likes</span>{% endif %}
+                </div>
+                
+                {% if item.category %}
+                <span class="badge">{{ item.category }}</span>
+                {% endif %}
+                
+                {% if item.description %}
+                <p class="description">{{ item.description }}</p>
+                {% endif %}
+                
+                <div class="embed-section">
+                    <h3>Embed This Clip</h3>
+                    <div class="embed-tabs">
+                        <button class="embed-tab active" onclick="showEmbed('iframe')">iFrame</button>
+                        <button class="embed-tab" onclick="showEmbed('html')">HTML</button>
+                        <button class="embed-tab" onclick="showEmbed('notion')">Notion</button>
+                    </div>
+                    <div id="embed-iframe" class="code-block">{{ embed_codes.iframe }}</div>
+                    <div id="embed-html" class="code-block" style="display:none;">{{ embed_codes.html }}</div>
+                    <div id="embed-notion" class="code-block" style="display:none;">{{ embed_codes.notion }}</div>
+                    <button class="copy-btn" onclick="copyEmbed()">Copy Code</button>
+                </div>
+                
+                <a href="/dashboard" class="cta-btn">Create Your Own Clips</a>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Frenzy. <a href="/showcase">Back to Showcase</a></p>
+        </div>
+    </footer>
+    
+    <script>
+        let currentEmbed = 'iframe';
+        function showEmbed(type) {
+            document.querySelectorAll('.embed-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('[id^="embed-"]').forEach(e => e.style.display = 'none');
+            event.target.classList.add('active');
+            document.getElementById('embed-' + type).style.display = 'block';
+            currentEmbed = type;
+        }
+        function copyEmbed() {
+            const code = document.getElementById('embed-' + currentEmbed).textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                event.target.textContent = 'Copied!';
+                setTimeout(() => event.target.textContent = 'Copy Code', 2000);
+            });
+        }
+    </script>
+</body>
+</html>

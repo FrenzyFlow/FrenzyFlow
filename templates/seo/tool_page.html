@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.meta_title }}</title>
+    <meta name="description" content="{{ page.meta_description }}">
+    <link rel="canonical" href="https://frenzyflow.app/tools/{{ page.slug }}">
+    
+    <meta property="og:title" content="{{ page.meta_title }}">
+    <meta property="og:description" content="{{ page.meta_description }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://frenzyflow.app/tools/{{ page.slug }}">
+    
+    <script type="application/ld+json">{{ software_schema|safe }}</script>
+    <script type="application/ld+json">{{ faq_schema|safe }}</script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-cyan: #00D4FF;
+            --color-pink: #FF0080;
+            --color-bg: #0a0a14;
+            --color-surface: rgba(255,255,255,0.03);
+            --color-text: #ffffff;
+            --color-text-secondary: rgba(255,255,255,0.7);
+            --gradient-brand: linear-gradient(135deg, #00D4FF, #FF0080);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
+            height: 70px;
+            width: auto;
+            filter: drop-shadow(0 0 15px rgba(0, 212, 255, 0.6));
+            transition: all 0.3s;
+        }
+        .logo:hover img {
+            filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.6)) drop-shadow(0 0 30px rgba(255, 0, 128, 0.6));
+            transform: scale(1.05);
+        }
+        .nav-link {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            margin-left: 30px;
+        }
+        .nav-link:hover { color: var(--color-cyan); }
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(0, 212, 255, 0.15);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            color: var(--color-cyan);
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-transform: capitalize;
+        }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .lead {
+            font-size: 20px;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        .cta-btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--gradient-brand);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+        }
+        .features {
+            padding: 60px 0;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .feature {
+            background: var(--color-surface);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 30px;
+        }
+        .feature h3 {
+            color: var(--color-cyan);
+            margin-bottom: 10px;
+        }
+        .feature p {
+            color: var(--color-text-secondary);
+            font-size: 15px;
+        }
+        .faq {
+            padding: 60px 0;
+        }
+        .faq h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+        }
+        .faq-item {
+            background: var(--color-surface);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+        .faq-item h3 {
+            color: var(--color-text);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        .faq-item p {
+            color: var(--color-text-secondary);
+        }
+        .final-cta {
+            text-align: center;
+            padding: 80px 0;
+            background: var(--color-surface);
+            margin-top: 60px;
+        }
+        .final-cta h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        .final-cta p {
+            color: var(--color-text-secondary);
+            margin-bottom: 30px;
+        }
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: var(--color-text-secondary);
+        }
+        footer a {
+            color: var(--color-cyan);
+            text-decoration: none;
+        }
+        @media (max-width: 768px) {
+            .hero { padding: 50px 0 40px; }
+            h1 { font-size: 28px; }
+            .lead { font-size: 16px; }
+            .cta-btn { padding: 14px 32px; font-size: 16px; width: 100%; text-align: center; }
+            .feature-grid { gap: 16px; }
+            .feature { padding: 20px; }
+            .faq h2 { font-size: 24px; }
+            .logo img { height: 50px; }
+            .nav-link { margin-left: 16px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="/" class="logo"><img src="/static/images/frenzy-logo-transparent.png" alt="Frenzy"></a>
+            <nav>
+                <a href="/tools" class="nav-link">Tools</a>
+                <a href="/showcase" class="nav-link">Showcase</a>
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+    
+    <main>
+        <section class="hero">
+            <div class="container">
+                <span class="badge">{{ page.category }}</span>
+                <h1>{{ page.h1 }}</h1>
+                <p class="lead">{{ page.meta_description }}</p>
+                <a href="/dashboard" class="cta-btn">Try Free Now</a>
+            </div>
+        </section>
+        
+        <section class="features">
+            <div class="container">
+                <div class="feature-grid">
+                    <div class="feature">
+                        <h3>AI-Powered Detection</h3>
+                        <p>Our AI analyzes your video to find the most engaging, viral-worthy moments automatically.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>One-Click Export</h3>
+                        <p>Export clips optimized for TikTok, YouTube Shorts, Instagram Reels, and more platforms.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Auto Captions</h3>
+                        <p>Add beautiful, word-by-word animated captions in 12 different styles.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Smart Reframing</h3>
+                        <p>Auto-reframe horizontal videos to vertical with AI face tracking.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="faq">
+            <div class="container">
+                <h2>Frequently Asked Questions</h2>
+                {% for item in faq %}
+                <div class="faq-item">
+                    <h3>{{ item.question }}</h3>
+                    <p>{{ item.answer }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        
+        <section class="final-cta">
+            <div class="container">
+                <h2>Ready to Go Viral?</h2>
+                <p>Join thousands of creators using Frenzy to create viral content faster.</p>
+                <a href="/dashboard" class="cta-btn">Start Creating Free</a>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Frenzy. <a href="/">Home</a> | <a href="/tools">Tools</a> | <a href="/showcase">Showcase</a></p>
+        </div>
+    </footer>
+</body>
+</html>

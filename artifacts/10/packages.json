@@ -1,0 +1,48 @@
+{
+  "packages": [
+    {
+      "candidate_id": "window_0221",
+      "rank": 1,
+      "start": 405.0,
+      "end": 435.0,
+      "duration": 30.0,
+      "final_score": 0.59,
+      "platform": "tiktok",
+      "title": "Unlocking AI Agents: The Future is Here! \ud83d\ude80",
+      "description": "Dive into the world of AI agents! \ud83e\udd16 Discover how automation is changing the game and solving real problems. Don\u2019t miss out on this exciting tech revolution! \ud83c\udf1f",
+      "hook_text": "Is AI the solution we need?",
+      "hashtags": [
+        "AIAgents",
+        "TechTrends",
+        "Automation",
+        "FutureOfWork",
+        "Innovation"
+      ],
+      "lower_third": "Exploring AI Agent Platforms",
+      "broll_prompts": [],
+      "cta": "Follow us for more tech insights!"
+    },
+    {
+      "candidate_id": "window_0352",
+      "rank": 2,
+      "start": 652.5,
+      "end": 697.5,
+      "duration": 45.0,
+      "final_score": 0.59,
+      "platform": "tiktok",
+      "title": "Unlock Your Voice with AI! \ud83c\udfa4\u2728",
+      "description": "Ever wondered how to give your agent a voice? \ud83e\udd14 In this clip, we dive into setting up spaces and using 11's Labs for an awesome experience. Don't miss out on this tech magic! \ud83d\ude80",
+      "hook_text": "Can your agent talk? Let's find out!",
+      "hashtags": [
+        "AI",
+        "VoiceTech",
+        "Innovation",
+        "Spaces",
+        "TechTalk"
+      ],
+      "lower_third": "Creating Spaces with Voice",
+      "broll_prompts": [],
+      "cta": "Follow for more tech tips!"
+    }
+  ]
+}

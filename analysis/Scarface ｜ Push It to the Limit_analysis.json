@@ -1,0 +1,202 @@
+{
+  "video_name": "Scarface ｜ Push It to the Limit",
+  "analysis_date": "2025-10-19 18:23:07",
+  "metadata": {
+    "filename": "Scarface ｜ Push It to the Limit.mp4",
+    "resolution": "640x360",
+    "width": 640,
+    "height": 360,
+    "fps": 24.0,
+    "total_frames": 5368,
+    "duration_seconds": 223.67,
+    "duration_formatted": "03:43",
+    "file_size_mb": 7.91,
+    "file_size_bytes": 8298119
+  },
+  "brightness_analysis": {
+    "average": 47.9,
+    "min": 0.0,
+    "max": 93.59,
+    "samples": 179
+  },
+  "motion_analysis": {
+    "average_motion": 15.89,
+    "max_motion": 58.49,
+    "min_motion": 0.18
+  },
+  "scene_detection": {
+    "total_scenes": 18,
+    "scenes": [
+      {
+        "frame": 181,
+        "timestamp": 7.54,
+        "timestamp_formatted": "00:07",
+        "difference_score": 50.43
+      },
+      {
+        "frame": 275,
+        "timestamp": 11.46,
+        "timestamp_formatted": "00:11",
+        "difference_score": 40.87
+      },
+      {
+        "frame": 362,
+        "timestamp": 15.08,
+        "timestamp_formatted": "00:15",
+        "difference_score": 52.49
+      },
+      {
+        "frame": 463,
+        "timestamp": 19.29,
+        "timestamp_formatted": "00:19",
+        "difference_score": 47.37
+      },
+      {
+        "frame": 573,
+        "timestamp": 23.88,
+        "timestamp_formatted": "00:23",
+        "difference_score": 34.53
+      },
+      {
+        "frame": 1122,
+        "timestamp": 46.75,
+        "timestamp_formatted": "00:46",
+        "difference_score": 46.17
+      },
+      {
+        "frame": 1550,
+        "timestamp": 64.58,
+        "timestamp_formatted": "01:04",
+        "difference_score": 49.7
+      },
+      {
+        "frame": 2009,
+        "timestamp": 83.71,
+        "timestamp_formatted": "01:23",
+        "difference_score": 46.38
+      },
+      {
+        "frame": 2113,
+        "timestamp": 88.04,
+        "timestamp_formatted": "01:28",
+        "difference_score": 43.92
+      },
+      {
+        "frame": 2446,
+        "timestamp": 101.92,
+        "timestamp_formatted": "01:41",
+        "difference_score": 50.89
+      },
+      {
+        "frame": 2708,
+        "timestamp": 112.83,
+        "timestamp_formatted": "01:52",
+        "difference_score": 46.94
+      },
+      {
+        "frame": 3241,
+        "timestamp": 135.04,
+        "timestamp_formatted": "02:15",
+        "difference_score": 43.8
+      },
+      {
+        "frame": 3369,
+        "timestamp": 140.38,
+        "timestamp_formatted": "02:20",
+        "difference_score": 32.65
+      },
+      {
+        "frame": 3431,
+        "timestamp": 142.96,
+        "timestamp_formatted": "02:22",
+        "difference_score": 46.97
+      },
+      {
+        "frame": 3757,
+        "timestamp": 156.54,
+        "timestamp_formatted": "02:36",
+        "difference_score": 39.12
+      },
+      {
+        "frame": 4166,
+        "timestamp": 173.58,
+        "timestamp_formatted": "02:53",
+        "difference_score": 39.05
+      },
+      {
+        "frame": 4274,
+        "timestamp": 178.08,
+        "timestamp_formatted": "02:58",
+        "difference_score": 35.94
+      },
+      {
+        "frame": 4498,
+        "timestamp": 187.42,
+        "timestamp_formatted": "03:07",
+        "difference_score": 34.9
+      }
+    ]
+  },
+  "extracted_frames": [
+    {
+      "filename": "frame_001_t0s.jpg",
+      "frame_number": 0,
+      "timestamp": 0.0,
+      "path": "frames/Scarface ｜ Push It to the Limit/frame_001_t0s.jpg"
+    },
+    {
+      "filename": "frame_002_t22s.jpg",
+      "frame_number": 536,
+      "timestamp": 22.33,
+      "path": "frames/Scarface ｜ Push It to the Limit/frame_002_t22s.jpg"
+    },
+    {
+      "filename": "frame_003_t44s.jpg",
+      "frame_number": 1072,
+      "timestamp": 44.67,
+      "path": "frames/Scarface ｜ Push It to the Limit/frame_003_t44s.jpg"
+    },
+    {
+      "filename": "frame_004_t67s.jpg",
+      "frame_number": 1608,
+      "timestamp": 67.0,
+      "path": "frames/Scarface ｜ Push It to the Limit/frame_004_t67s.jpg"
+    },
+    {
+      "filename": "frame_005_t89s.jpg",
+      "frame_number": 2144,
+      "timestamp": 89.33,
+      "path": "frames/Scarface ｜ Push It to the Limit/frame_005_t89s.jpg"
+    },
+    {
+      "filename": "frame_006_t111s.jpg",
+      "frame_number": 2680,
+      "timestamp": 111.67,
+      "path": "frames/Scarface ｜ Push It to the Limit/frame_006_t111s.jpg"
+    },
+    {
+      "filename": "frame_007_t134s.jpg",
+      "frame_number": 3216,
+      "timestamp": 134.0,
+      "path": "frames/Scarface ｜ Push It to the Limit/frame_007_t134s.jpg"
+    },
+    {
+      "filename": "frame_008_t156s.jpg",
+      "frame_number": 3752,
+      "timestamp": 156.33,
+      "path": "frames/Scarface ｜ Push It to the Limit/frame_008_t156s.jpg"
+    },
+    {
+      "filename": "frame_009_t178s.jpg",
+      "frame_number": 4288,
+      "timestamp": 178.67,
+      "path": "frames/Scarface ｜ Push It to the Limit/frame_009_t178s.jpg"
+    },
+    {
+      "filename": "frame_010_t201s.jpg",
+      "frame_number": 4824,
+      "timestamp": 201.0,
+      "path": "frames/Scarface ｜ Push It to the Limit/frame_010_t201s.jpg"
+    }
+  ]
+}

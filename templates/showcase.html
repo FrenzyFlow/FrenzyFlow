@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Showcase - Frenzy</title>
+    
+    <meta name="theme-color" content="#00D4FF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Frenzy">
+    
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="apple-touch-icon" href="/static/images/icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/static/images/icons/icon-192.png">
+    
+    <link rel="stylesheet" href="/static/css/mobile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-neutral-950: #050508;
+            --color-neutral-900: #0a0a10;
+            --color-neutral-850: #0f0f18;
+            --color-neutral-800: #14141f;
+            --color-neutral-700: #1a1a2e;
+            --color-neutral-600: #2a2a40;
+            --color-neutral-500: #3a3a55;
+            --color-neutral-400: #6a6a85;
+            --color-neutral-300: #9a9ab5;
+            --color-neutral-200: #cacade;
+            --color-neutral-100: #e4e4f0;
+            --color-neutral-50: #fafaff;
+            --color-cyan: #00D4FF;
+            --color-cyan-light: #33DFFF;
+            --color-cyan-glow: rgba(0, 212, 255, 0.6);
+            --color-pink: #FF0080;
+            --color-pink-light: #FF3399;
+            --color-pink-glow: rgba(255, 0, 128, 0.6);
+            --color-bg-primary: var(--color-neutral-950);
+            --color-bg-secondary: var(--color-neutral-900);
+            --color-bg-elevated: var(--color-neutral-850);
+            --color-bg-surface: rgba(0, 212, 255, 0.03);
+            --color-bg-surface-hover: rgba(0, 212, 255, 0.08);
+            --color-border-subtle: rgba(0, 212, 255, 0.1);
+            --color-border-default: rgba(0, 212, 255, 0.2);
+            --color-text-primary: var(--color-neutral-50);
+            --color-text-secondary: var(--color-neutral-300);
+            --color-text-muted: var(--color-neutral-400);
+            --gradient-brand: linear-gradient(135deg, var(--color-cyan) 0%, var(--color-pink) 100%);
+            --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            --font-family-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 1.875rem;
+            --font-size-4xl: 2.25rem;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-5: 1.25rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 20px;
+            --radius-full: 9999px;
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.5);
+            --duration-normal: 200ms;
+            --duration-slow: 300ms;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font-family-base);
+            background: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        .page-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-6);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-4) 0;
+            margin-bottom: var(--space-8);
+            border-bottom: 1px solid var(--color-border-subtle);
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            text-decoration: none;
+        }
+
+        .logo-link img {
+            height: 80px;
+            width: auto;
+            filter: drop-shadow(0 0 20px var(--color-cyan-glow));
+            transition: all var(--duration-slow);
+        }
+
+        .logo-link:hover img {
+            filter: drop-shadow(0 0 20px var(--color-cyan-glow)) drop-shadow(0 0 30px var(--color-pink-glow));
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-6);
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            transition: color var(--duration-normal);
+        }
+
+        .nav-link:hover {
+            color: var(--color-cyan);
+        }
+
+        .nav-link.active {
+            color: var(--color-pink);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            padding: 10px 20px;
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            transition: all var(--duration-normal);
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-brand {
+            background: var(--gradient-brand);
+            color: white;
+        }
+
+        .btn-brand:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--color-bg-surface);
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border-default);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-bg-surface-hover);
+            border-color: var(--color-cyan);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: var(--space-12);
+        }
+
+        .page-eyebrow {
+            display: inline-block;
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-semibold);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-cyan);
+            background: rgba(0, 212, 255, 0.1);
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            margin-bottom: var(--space-4);
+        }
+
+        .page-title {
+            font-family: var(--font-family-display);
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-4);
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .showcase-tabs {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-2);
+            margin-bottom: var(--space-8);
+            flex-wrap: wrap;
+        }
+
+        .showcase-tab {
+            padding: 10px 24px;
+            background: var(--color-bg-surface);
+            border: 1px solid var(--color-border-subtle);
+            border-radius: var(--radius-full);
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: all var(--duration-normal);
+        }
+
+        .showcase-tab:hover {
+            background: var(--color-bg-surface-hover);
+            border-color: var(--color-border-default);
+            color: var(--color-text-primary);
+        }
+
+        .showcase-tab.active {
+            background: var(--gradient-brand);
+            border-color: transparent;
+            color: white;
+        }
+
+        .showcase-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: var(--space-6);
+            margin-bottom: var(--space-8);
+        }
+
+        .showcase-item {
+            background: var(--color-bg-elevated);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            border: 1px solid var(--color-border-subtle);
+            cursor: pointer;
+            transition: all var(--duration-slow);
+        }
+
+        .showcase-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--color-cyan);
+            box-shadow: 0 12px 40px rgba(0, 212, 255, 0.15);
+        }
+
+        .showcase-item.featured {
+            border-color: var(--color-pink);
+        }
+
+        .showcase-item.featured:hover {
+            box-shadow: 0 12px 40px rgba(255, 0, 128, 0.2);
+        }
+
+        .showcase-video-wrapper {
+            position: relative;
+            aspect-ratio: 9/16;
+            background: var(--color-bg-secondary);
+            overflow: hidden;
+        }
+
+        .showcase-video-wrapper img,
+        .showcase-video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .showcase-play-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--duration-normal);
+        }
+
+        .showcase-item:hover .showcase-play-overlay {
+            opacity: 1;
+        }
+
+        .showcase-play-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-brand);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .showcase-play-btn::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 18px solid white;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            margin-left: 4px;
+        }
+
+        .showcase-info {
+            padding: var(--space-4);
+        }
+
+        .showcase-title {
+            font-family: var(--font-family-display);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-2);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .showcase-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-3);
+        }
+
+        .showcase-creator {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .showcase-creator-avatar {
+            width: 24px;
+            height: 24px;
+            background: var(--gradient-brand);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: var(--font-weight-bold);
+        }
+
+        .showcase-creator span {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .showcase-stats {
+            display: flex;
+            gap: var(--space-3);
+        }
+
+        .showcase-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: var(--font-size-xs);
+            color: var(--color-text-muted);
+        }
+
+        .showcase-tags {
+            display: flex;
+            gap: var(--space-2);
+            flex-wrap: wrap;
+        }
+
+        .showcase-tag {
+            font-size: 11px;
+            padding: 4px 10px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: var(--radius-full);
+            color: var(--color-cyan);
+        }
+
+        .showcase-loading,
+        .showcase-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: var(--space-16);
+        }
+
+        .showcase-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--color-border-subtle);
+            border-top-color: var(--color-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto var(--space-4);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .showcase-empty-icon {
+            font-size: 64px;
+            margin-bottom: var(--space-4);
+        }
+
+        .showcase-empty h3 {
+            font-family: var(--font-family-display);
+            font-size: var(--font-size-xl);
+            margin-bottom: var(--space-2);
+        }
+
+        .showcase-empty p {
+            color: var(--color-text-secondary);
+        }
+
+        .showcase-actions {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+        }
+
+        .showcase-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .showcase-modal.active {
+            display: flex;
+        }
+
+        .showcase-modal-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+        }
+
+        .showcase-modal-content {
+            position: relative;
+            max-width: 400px;
+            max-height: 90vh;
+            background: var(--color-bg-elevated);
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            border: 1px solid var(--color-border-default);
+        }
+
+        .showcase-modal-close {
+            position: absolute;
+            top: var(--space-3);
+            right: var(--space-3);
+            width: 36px;
+            height: 36px;
+            background: rgba(0, 0, 0, 0.6);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .showcase-modal-video {
+            width: 100%;
+            aspect-ratio: 9/16;
+            background: black;
+        }
+
+        .showcase-modal-info {
+            padding: var(--space-4);
+        }
+
+        @media (max-width: 768px) {
+            .page-container {
+                padding: var(--space-4);
+            }
+
+            .header {
+                flex-direction: column;
+                gap: var(--space-4);
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .logo-link img {
+                height: 60px;
+            }
+
+            .page-title {
+                font-size: var(--font-size-3xl);
+            }
+
+            .showcase-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: var(--space-4);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <header class="header">
+            <a href="/" class="logo-link">
+                <img src="/static/images/frenzy-logo-transparent.png" alt="Frenzy">
+            </a>
+            <nav class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/#features" class="nav-link">Features</a>
+                <a href="/showcase" class="nav-link active">Showcase</a>
+                <a href="/#pricing" class="nav-link">Pricing</a>
+                {% if user %}
+                <a href="/dashboard" class="btn btn-brand">Dashboard</a>
+                {% else %}
+                <a href="/auth/signup" class="btn btn-brand">Get Started</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        <div class="page-header">
+            <span class="page-eyebrow">Community</span>
+            <h1 class="page-title">See What Creators Are Making</h1>
+            <p class="page-subtitle">Explore viral clips, Hollywood VFX, and AI magic from the Frenzy community</p>
+        </div>
+
+        <div class="showcase-tabs">
+            <button class="showcase-tab active" data-filter="all">All</button>
+            <button class="showcase-tab" data-filter="featured">Featured</button>
+            <button class="showcase-tab" data-filter="vfx">VFX</button>
+            <button class="showcase-tab" data-filter="viral">Viral Clips</button>
+            <button class="showcase-tab" data-filter="music">Music</button>
+        </div>
+
+        <div class="showcase-gallery" id="showcaseGallery">
+            <div class="showcase-loading">
+                <div class="showcase-spinner"></div>
+                <p>Loading community creations...</p>
+            </div>
+        </div>
+
+        <div class="showcase-actions">
+            <button class="btn btn-secondary" id="loadMoreShowcase" style="display: none;">Load More</button>
+            {% if user %}
+            <a href="/dashboard" class="btn btn-brand">Create Your Own</a>
+            {% else %}
+            <a href="/auth/signup" class="btn btn-brand">Start Creating</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        let showcaseCurrentPage = 1;
+        let showcaseCurrentFilter = 'all';
+        let showcaseHasMore = false;
+
+        async function loadShowcase(filter = 'all', page = 1, append = false) {
+            const gallery = document.getElementById('showcaseGallery');
+            const loadMoreBtn = document.getElementById('loadMoreShowcase');
+
+            if (!append) {
+                gallery.innerHTML = `
+                    <div class="showcase-loading">
+                        <div class="showcase-spinner"></div>
+                        <p>Loading community creations...</p>
+                    </div>
+                `;
+            }
+
+            try {
+                const response = await fetch(`/api/showcase?category=${filter}&page=${page}&limit=12`);
+                const data = await response.json();
+
+                if (!append) {
+                    gallery.innerHTML = '';
+                }
+
+                if (data.items.length === 0 && page === 1) {
+                    gallery.innerHTML = `
+                        <div class="showcase-empty">
+                            <div class="showcase-empty-icon">🎬</div>
+                            <h3>No creations yet</h3>
+                            <p>Be the first to share your viral clips and VFX magic!</p>
+                        </div>
+                    `;
+                    loadMoreBtn.style.display = 'none';
+                    return;
+                }
+
+                data.items.forEach(item => {
+                    const itemEl = createShowcaseItem(item);
+                    gallery.appendChild(itemEl);
+                });
+
+                showcaseHasMore = data.has_more;
+                showcaseCurrentPage = page;
+                showcaseCurrentFilter = filter;
+                loadMoreBtn.style.display = data.has_more ? 'inline-flex' : 'none';
+
+            } catch (error) {
+                console.error('Failed to load showcase:', error);
+                if (!append) {
+                    gallery.innerHTML = `
+                        <div class="showcase-empty">
+                            <div class="showcase-empty-icon">⚠️</div>
+                            <h3>Failed to load</h3>
+                            <p>Please try again later</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function createShowcaseItem(item) {
+            const div = document.createElement('div');
+            div.className = `showcase-item${item.is_featured ? ' featured' : ''}`;
+            div.onclick = () => openShowcaseModal(item);
+
+            const creatorInitial = item.creator?.first_name?.[0] || 'U';
+            const creatorName = item.creator?.first_name || 'Creator';
+            const tags = (item.tags || []).slice(0, 3);
+
+            div.innerHTML = `
+                <div class="showcase-video-wrapper">
+                    ${item.thumbnail_url
+                        ? `<img src="${item.thumbnail_url}" alt="${item.title}" loading="lazy">`
+                        : `<video src="${item.video_url}" muted preload="metadata"></video>`
+                    }
+                    <div class="showcase-play-overlay">
+                        <div class="showcase-play-btn"></div>
+                    </div>
+                </div>
+                <div class="showcase-info">
+                    <div class="showcase-title">${item.title}</div>
+                    <div class="showcase-meta">
+                        <div class="showcase-creator">
+                            <div class="showcase-creator-avatar">${creatorInitial}</div>
+                            <span>${creatorName}</span>
+                        </div>
+                        <div class="showcase-stats">
+                            <div class="showcase-stat">
+                                <span>👁</span>
+                                <span>${formatCount(item.view_count || 0)}</span>
+                            </div>
+                            <div class="showcase-stat">
+                                <span>❤️</span>
+                                <span>${formatCount(item.like_count || 0)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    ${tags.length > 0 ? `
+                        <div class="showcase-tags">
+                            ${tags.map(tag => `<span class="showcase-tag">${tag}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            return div;
+        }
+
+        function formatCount(num) {
+            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+            if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+            return num.toString();
+        }
+
+        function openShowcaseModal(item) {
+            const existingModal = document.getElementById('showcaseModal');
+            if (existingModal) existingModal.remove();
+
+            const modal = document.createElement('div');
+            modal.id = 'showcaseModal';
+            modal.className = 'showcase-modal active';
+
+            modal.innerHTML = `
+                <div class="showcase-modal-overlay" onclick="closeShowcaseModal()"></div>
+                <div class="showcase-modal-content">
+                    <button class="showcase-modal-close" onclick="closeShowcaseModal()">&times;</button>
+                    <video class="showcase-modal-video" src="${item.video_url}" controls autoplay playsinline></video>
+                    <div class="showcase-modal-info">
+                        <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">${item.title}</h3>
+                        ${item.description ? `<p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 12px;">${item.description}</p>` : ''}
+                        ${item.prompt_used ? `
+                            <div style="background: var(--color-bg-surface); padding: 12px; border-radius: 8px; margin-bottom: 12px;">
+                                <div style="font-size: 11px; color: var(--color-text-muted); margin-bottom: 4px;">PROMPT USED</div>
+                                <div style="font-size: 13px;">${item.prompt_used}</div>
+                            </div>
+                        ` : ''}
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="display: flex; gap: 16px; font-size: 14px; color: var(--color-text-secondary);">
+                                <span>👁 ${formatCount(item.view_count || 0)}</span>
+                                <span>❤️ ${formatCount(item.like_count || 0)}</span>
+                            </div>
+                            <button onclick="likeShowcaseItem('${item.id}')" class="btn btn-secondary" style="padding: 8px 16px; font-size: 13px;">
+                                ❤️ Like
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+            fetch(`/api/showcase/${item.id}`);
+        }
+
+        function closeShowcaseModal() {
+            const modal = document.getElementById('showcaseModal');
+            if (modal) {
+                const video = modal.querySelector('video');
+                if (video) video.pause();
+                modal.remove();
+            }
+        }
+
+        function getCSRFToken() {
+            // Try meta tag first (most reliable)
+            const metaTag = document.querySelector('meta[name="csrf-token"]');
+            if (metaTag) {
+                return metaTag.getAttribute('content');
+            }
+            // Fallback to cookie
+            const name = '_csrf_token=';
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name)) {
+                    return cookie.substring(name.length);
+                }
+            }
+            return '';
+        }
+        
+        async function likeShowcaseItem(showcaseId) {
+            try {
+                const csrfToken = getCSRFToken();
+                const response = await fetch(`/api/showcase/${showcaseId}/like`, {
+                    method: 'POST',
+                    credentials: 'include',
+                    headers: { 'X-CSRFToken': csrfToken }
+                });
+                const data = await response.json();
+                if (data.liked !== undefined) {
+                    alert(data.liked ? 'Added to favorites!' : 'Removed from favorites');
+                }
+            } catch (error) {
+                console.error('Like error:', error);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadShowcase('all', 1);
+
+            document.querySelectorAll('.showcase-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.showcase-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    loadShowcase(this.dataset.filter, 1);
+                });
+            });
+
+            const loadMoreBtn = document.getElementById('loadMoreShowcase');
+            if (loadMoreBtn) {
+                loadMoreBtn.addEventListener('click', function() {
+                    loadShowcase(showcaseCurrentFilter, showcaseCurrentPage + 1, true);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

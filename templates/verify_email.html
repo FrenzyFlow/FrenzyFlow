@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email - Frenzy</title>
+    <link rel="icon" type="image/png" href="/static/images/frenzy-logo-transparent.png">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00D4FF;
+            --secondary: #FF0080;
+            --bg-dark: #0a0a14;
+            --bg-card: rgba(255,255,255,0.03);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255,255,255,0.7);
+            --border: rgba(255,255,255,0.1);
+            --error: #ff4444;
+            --success: #00c853;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bg-orbs {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .orb-1 { width: 600px; height: 600px; background: var(--primary); top: -200px; right: -200px; }
+        .orb-2 { width: 500px; height: 500px; background: var(--secondary); bottom: -150px; left: -150px; animation-delay: -10s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+        
+        .auth-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 440px;
+            padding: var(--space-6);
+        }
+        
+        .logo-link {
+            display: flex;
+            justify-content: center;
+            margin-bottom: var(--space-8);
+            text-decoration: none;
+        }
+        
+        .logo { height: 60px; }
+        
+        .auth-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-8);
+            text-align: center;
+        }
+        
+        .auth-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: var(--space-2);
+        }
+        
+        .auth-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-6);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        .email-highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .icon-container {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--space-6);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .icon-container svg {
+            width: 40px;
+            height: 40px;
+            color: white;
+        }
+        
+        .success-icon {
+            background: linear-gradient(135deg, var(--success), #00e676);
+        }
+        
+        .error-icon {
+            background: linear-gradient(135deg, var(--error), #ff6b6b);
+        }
+        
+        .error-message {
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid var(--error);
+            color: var(--error);
+            padding: var(--space-3) var(--space-4);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-4);
+            font-size: 14px;
+        }
+        
+        .success-message {
+            background: rgba(0, 200, 83, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+            padding: var(--space-3) var(--space-4);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-4);
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            padding: var(--space-4) var(--space-6);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            margin-top: var(--space-4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+        
+        .btn-secondary {
+            display: inline-block;
+            padding: var(--space-3) var(--space-5);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            margin-top: var(--space-4);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .resend-note {
+            margin-top: var(--space-6);
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+        
+        .resend-note a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .resend-note a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 480px) {
+            .auth-container { padding: var(--space-4); }
+            .logo { height: 50px; }
+            .auth-card { padding: var(--space-5); }
+            .auth-title { font-size: 22px; }
+            .auth-subtitle { font-size: 14px; }
+            .icon-container { width: 60px; height: 60px; }
+            .icon-container svg { width: 30px; height: 30px; }
+            .orb-1 { width: 300px; height: 300px; top: -100px; right: -100px; }
+            .orb-2 { width: 250px; height: 250px; bottom: -75px; left: -75px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+    
+    <div class="auth-container">
+        <a href="/" class="logo-link">
+            <img src="/static/images/frenzy-logo-transparent.png" alt="Frenzy" class="logo">
+        </a>
+        
+        <div class="auth-card">
+            {% if pending %}
+            <div class="icon-container">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                    <polyline points="22,6 12,13 2,6"/>
+                </svg>
+            </div>
+            <h1 class="auth-title">Check Your Email</h1>
+            <p class="auth-subtitle">
+                We've sent a verification link to<br>
+                <span class="email-highlight">{{ email }}</span>
+            </p>
+            <p class="auth-subtitle">
+                Click the link in the email to activate your account. The link expires in 24 hours.
+            </p>
+            <div class="resend-note">
+                Didn't receive the email? <a href="/auth/resend-verification?email={{ email }}">Resend verification email</a>
+            </div>
+            {% elif verified %}
+            <div class="icon-container success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"/>
+                </svg>
+            </div>
+            <h1 class="auth-title">Email Verified!</h1>
+            <p class="auth-subtitle">
+                Your email has been successfully verified. You can now access all features of Frenzy.
+            </p>
+            <a href="/auth/login" class="btn-primary">Log In to Your Account</a>
+            {% elif error %}
+            <div class="icon-container error-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="15" y1="9" x2="9" y2="15"/>
+                    <line x1="9" y1="9" x2="15" y2="15"/>
+                </svg>
+            </div>
+            <h1 class="auth-title">Verification Failed</h1>
+            <p class="auth-subtitle">{{ error }}</p>
+            <a href="/auth/signup" class="btn-secondary">Try Again</a>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

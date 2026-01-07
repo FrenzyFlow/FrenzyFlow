@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""
+Frenzy Storage Cleanup Bot
+Enforces 30-day video expiration, handles grace period notifications, and manages storage
+"""
+
+import os
+import sys
+import logging
+from datetime import datetime, timedelta
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
+STORAGE_DIRS = ['downloads', 'uploads', 'clips', 'frames', 'analysis', 'voiceovers']
+VIDEO_EXPIRY_DAYS = 30
+GRACE_PERIOD_DAYS = 30  # Total grace period for cancelled subscriptions
+REMINDER_DAYS = [14, 7, 3, 1]  # Days before deletion to send reminders
+
+class StorageCleanup:
+    def __init__(self):
+        self.deleted_files = []
+        self.freed_bytes = 0
+    
+    def get_expired_videos(self):
+        """Get videos that have expired (30 days old)"""
+        from app import app, db
+        from models import Video, User
+        
+        expired = []
+        cutoff = datetime.utcnow() - timedelta(days=VIDEO_EXPIRY_DAYS)
+        
+        with app.app_context():
+            videos = Video.query.filter(Video.created_at < cutoff).all()
+            
+            for video in videos:
+                if video.user_id:
+                    user = User.query.get(video.user_id)
+                    if user and user.subscription_tier != 'free':
+                        if user.stripe_subscription_id:
+                            continue
+                
+                expired.append({
+                    'id': video.id,
+                    'filename': video.filename,
+                    'file_path': video.file_path,
+                    'created_at': video.created_at.isoformat() if video.created_at else None,
+                    'user_id': video.user_id
+                })
+        
+        return expired
+    
+    def get_orphaned_files(self):
+        """Find files on disk not tracked in database"""
+        from app import app, db
+        from models import Video, Clip
+        
+        orphaned = []
+        
+        with app.app_context():
+            tracked_paths = set()
+            
+            for video in Video.query.all():
+                if video.file_path:
+                    tracked_paths.add(os.path.basename(video.file_path))
+            
+            for clip in Clip.query.all():
+                if clip.file_path:
+                    tracked_paths.add(os.path.basename(clip.file_path))
+            
+            for dir_name in ['downloads', 'uploads', 'clips']:
+                dir_path = os.path.join(os.getcwd(), dir_name)
+                if os.path.exists(dir_path):
+                    for filename in os.listdir(dir_path):
+                        if filename.endswith(('.mp4', '.mkv', '.webm', '.avi', '.mov')):
+                            if filename not in tracked_paths:
+                                filepath = os.path.join(dir_path, filename)
+                                orphaned.append({
+                                    'path': filepath,
+                                    'size': os.path.getsize(filepath),
+                                    'modified': datetime.fromtimestamp(
+                                        os.path.getmtime(filepath)
+                                    ).isoformat()
+                                })
+        
+        return orphaned
+    
+    def delete_expired_video(self, video_info, dry_run=False):
+        """Delete an expired video and its associated files"""
+        from app import app, db
+        from models import Video, Analysis, Clip
+        
+        video_id = video_info['id']
+        file_path = video_info['file_path']
+        
+        with app.app_context():
+            video = Video.query.get(video_id)
+            if not video:
+                return False
+            
+            if dry_run:
+                logger.info(f"[DRY RUN] Would delete video {video_id}: {video.filename}")
+                return True
+            
+            Clip.query.filter_by(video_id=video_id).delete()
+            Analysis.query.filter_by(video_id=video_id).delete()
+            
+            if file_path and os.path.exists(file_path):
+                size = os.path.getsize(file_path)
+                os.remove(file_path)
+                self.freed_bytes += size
+                self.deleted_files.append(file_path)
+            
+            db.session.delete(video)
+            db.session.commit()
+            
+            logger.info(f"Deleted expired video {video_id}: {video.filename}")
+            return True
+    
+    def cleanup_temp_files(self):
+        """Remove temporary files older than 24 hours"""
+        temp_dirs = ['frames', 'analysis']
+        cutoff = datetime.utcnow() - timedelta(hours=24)
+        
+        for dir_name in temp_dirs:
+            dir_path = os.path.join(os.getcwd(), dir_name)
+            if not os.path.exists(dir_path):
+                continue
+            
+            for root, dirs, files in os.walk(dir_path):
+                for filename in files:
+                    filepath = os.path.join(root, filename)
+                    mtime = datetime.fromtimestamp(os.path.getmtime(filepath))
+                    
+                    if mtime < cutoff:
+                        size = os.path.getsize(filepath)
+                        os.remove(filepath)
+                        self.freed_bytes += size
+                        self.deleted_files.append(filepath)
+    
+    def get_storage_stats(self):
+        """Get current storage usage statistics"""
+        stats = {}
+        total = 0
+        
+        for dir_name in STORAGE_DIRS:
+            dir_path = os.path.join(os.getcwd(), dir_name)
+            if os.path.exists(dir_path):
+                size = 0
+                file_count = 0
+                for root, dirs, files in os.walk(dir_path):
+                    for f in files:
+                        fp = os.path.join(root, f)
+                        size += os.path.getsize(fp)
+                        file_count += 1
+                
+                stats[dir_name] = {
+                    'size_bytes': size,
+                    'size_mb': round(size / (1024 * 1024), 2),
+                    'file_count': file_count
+                }
+                total += size
+        
+        stats['total'] = {
+            'size_bytes': total,
+            'size_mb': round(total / (1024 * 1024), 2),
+            'size_gb': round(total / (1024 * 1024 * 1024), 2)
+        }
+        
+        return stats
+    
+    def process_expired_grace_periods(self, dry_run=False):
+        """
+        Process users with expired grace periods.
+        
+        POLICY: User content is NEVER deleted. Users own their content.
+        This function now only logs expired users for analytics.
+        """
+        from app import app, db
+        from models import User
+        
+        expired_users_list = []
+        
+        with app.app_context():
+            now = datetime.now()
+            
+            expired_users = User.query.filter(
+                User.is_restricted == True,
+                User.grace_period_ends_at <= now
+            ).all()
+            
+            logger.info(f"Found {len(expired_users)} users with expired subscriptions")
+            logger.info("Content preservation policy: User content is NEVER deleted")
+            
+            for user in expired_users:
+                expired_users_list.append({
+                    'email': user.email,
+                    'grace_period_ended': user.grace_period_ends_at.isoformat() if user.grace_period_ends_at else None
+                })
+                logger.info(f"User {user.email} has expired subscription - content preserved")
+        
+        return expired_users_list
+    
+    def send_subscription_reminders(self, dry_run=False):
+        """Send friendly reminder emails to users with expired subscriptions"""
+        from app import app, db
+        from models import User
+        from email_service import email_service
+        
+        sent_reminders = []
+        
+        with app.app_context():
+            now = datetime.now()
+            
+            for days in REMINDER_DAYS:
+                target_date = now - timedelta(days=days)
+                window_start = target_date - timedelta(hours=12)
+                window_end = target_date + timedelta(hours=12)
+                
+                notification_key = f"winback_{days}d"
+                
+                users = User.query.filter(
+                    User.is_restricted == True,
+                    User.grace_period_ends_at >= window_start,
+                    User.grace_period_ends_at <= window_end,
+                    User.last_notification_sent != notification_key
+                ).all()
+                
+                for user in users:
+                    if dry_run:
+                        logger.info(f"[DRY RUN] Would send {days}d winback reminder to {user.email}")
+                        continue
+                    
+                    try:
+                        email_service.send_subscription_reminder(
+                            user.email,
+                            user.first_name
+                        )
+                        
+                        user.last_notification_sent = notification_key
+                        db.session.commit()
+                        
+                        sent_reminders.append({
+                            'email': user.email,
+                            'days_remaining': days_remaining
+                        })
+                        logger.info(f"Sent {days}d reminder to {user.email}")
+                        
+                    except Exception as e:
+                        logger.error(f"Failed to send reminder to {user.email}: {e}")
+        
+        return sent_reminders
+    
+    def run_cleanup(self, dry_run=False):
+        """Run full storage cleanup"""
+        logger.info("="*50)
+        logger.info("FRENZY STORAGE CLEANUP")
+        logger.info("="*50)
+        
+        if dry_run:
+            logger.info("[DRY RUN MODE - No files will be deleted]")
+        
+        stats_before = self.get_storage_stats()
+        logger.info(f"Storage before cleanup: {stats_before['total']['size_gb']} GB")
+        
+        logger.info("-"*50)
+        logger.info("Processing grace period reminders...")
+        reminders = self.send_grace_period_reminders(dry_run=dry_run)
+        logger.info(f"Sent {len(reminders)} grace period reminders")
+        
+        logger.info("-"*50)
+        logger.info("Processing expired grace periods...")
+        deleted_users = self.process_expired_grace_periods(dry_run=dry_run)
+        logger.info(f"Processed {len(deleted_users)} expired grace periods")
+        
+        logger.info("-"*50)
+        logger.info("Processing expired videos...")
+        expired = self.get_expired_videos()
+        logger.info(f"Found {len(expired)} expired videos")
+        
+        for video in expired:
+            self.delete_expired_video(video, dry_run=dry_run)
+        
+        if not dry_run:
+            self.cleanup_temp_files()
+        
+        orphaned = self.get_orphaned_files()
+        logger.info(f"Found {len(orphaned)} orphaned files")
+        
+        stats_after = self.get_storage_stats()
+        freed_mb = round(self.freed_bytes / (1024 * 1024), 2)
+        
+        logger.info("-"*50)
+        logger.info(f"Cleanup complete:")
+        logger.info(f"  Files deleted: {len(self.deleted_files)}")
+        logger.info(f"  Space freed: {freed_mb} MB")
+        logger.info(f"  Storage after: {stats_after['total']['size_gb']} GB")
+        logger.info("="*50)
+        
+        return {
+            'deleted_count': len(self.deleted_files),
+            'freed_mb': freed_mb,
+            'storage_before_gb': stats_before['total']['size_gb'],
+            'storage_after_gb': stats_after['total']['size_gb']
+        }
+
+
+if __name__ == '__main__':
+    import argparse
+    
+    parser = argparse.ArgumentParser(description='Frenzy Storage Cleanup')
+    parser.add_argument('--dry-run', action='store_true', help='Show what would be deleted without deleting')
+    parser.add_argument('--stats', action='store_true', help='Show storage statistics only')
+    args = parser.parse_args()
+    
+    cleanup = StorageCleanup()
+    
+    if args.stats:
+        stats = cleanup.get_storage_stats()
+        print("\nStorage Statistics:")
+        for name, data in stats.items():
+            if name != 'total':
+                print(f"  {name}: {data['size_mb']} MB ({data['file_count']} files)")
+        print(f"\n  TOTAL: {stats['total']['size_gb']} GB")
+    else:
+        cleanup.run_cleanup(dry_run=args.dry_run)

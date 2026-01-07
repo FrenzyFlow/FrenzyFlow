@@ -1,0 +1,26 @@
+{
+  "video_id": "Joe Rogan Podcast News - Dave Chappelle\uff1a \uff02F\uff0ack Bill Maher. I\u2019m so tired of his little smug, cr...",
+  "total_segments": 2,
+  "frames_analyzed": 6,
+  "segment_scores": [
+    {
+      "start": 0.0,
+      "end": 37.84834166666667,
+      "visual_engagement": 0.8,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker shows strong presence with animated expressions and gestures. Lighting is adequate but the background is dark. Limited scene changes and static shots."
+    },
+    {
+      "start": 37.84834166666667,
+      "end": 75.69668333333334,
+      "visual_engagement": 0.8,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker shows good energy with animated gestures and expressions. The lighting is adequate but not exceptional, and the framing is standard. The visuals are dynamic with some movement and variety, but limited scene changes or effects."
+    }
+  ],
+  "overall_visual_engagement": 0.8,
+  "overall_visual_quality": 0.7,
+  "overall_visual_dynamics": 0.6
+}

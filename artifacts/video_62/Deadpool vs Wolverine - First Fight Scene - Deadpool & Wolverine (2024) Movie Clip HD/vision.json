@@ -1,0 +1,50 @@
+{
+  "video_id": "Deadpool vs Wolverine - First Fight Scene - Deadpool & Wolverine (2024) Movie Clip HD",
+  "total_segments": 5,
+  "frames_analyzed": 15,
+  "segment_scores": [
+    {
+      "start": 0.0,
+      "end": 33.79166666666667,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.9,
+      "visual_dynamics": 0.8,
+      "visual_notes": "The scene features a dynamic and engaging environment with a character in a vibrant costume. The setting is visually striking with high production value, including detailed backgrounds and good lighting. The character's presence and costume add energy, though facial expressions are not visible. The scene includes movement and variety, enhancing visual interest."
+    },
+    {
+      "start": 33.79166666666667,
+      "end": 67.58333333333334,
+      "visual_engagement": 0.9,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.9,
+      "visual_notes": "High energy and dynamic action with engaging character presence. Well-lit and visually appealing with good motion and scene variety."
+    },
+    {
+      "start": 67.58333333333334,
+      "end": 101.37500000000001,
+      "visual_engagement": 0.8,
+      "visual_quality": 0.9,
+      "visual_dynamics": 0.9,
+      "visual_notes": "High energy action scene with dynamic movements and engaging visuals. Well-lit and professionally shot with good composition."
+    },
+    {
+      "start": 101.37500000000001,
+      "end": 135.16666666666669,
+      "visual_engagement": 0.8,
+      "visual_quality": 0.9,
+      "visual_dynamics": 0.9,
+      "visual_notes": "High energy with dynamic action scenes. Professional quality with good lighting and composition. Engaging movement and variety in shots."
+    },
+    {
+      "start": 135.16666666666669,
+      "end": 168.95833333333334,
+      "visual_engagement": 0.8,
+      "visual_quality": 0.9,
+      "visual_dynamics": 0.7,
+      "visual_notes": "Strong character presence with emotive costumes. High production value with clear visuals and dynamic background. Limited motion variety but engaging composition."
+    }
+  ],
+  "overall_visual_engagement": 0.8,
+  "overall_visual_quality": 0.8800000000000001,
+  "overall_visual_dynamics": 0.8400000000000001
+}

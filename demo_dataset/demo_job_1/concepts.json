@@ -1,0 +1,79 @@
+{
+  "video_id": "demo_1",
+  "concepts": [
+    {
+      "id": "c1",
+      "type": "intro",
+      "start": 0.0,
+      "end": 15.0,
+      "confidence": 0.92,
+      "transcript_preview": "Hey everyone welcome back to the channel",
+      "signals": {
+        "has_hook": true,
+        "audio_peak": 0.52,
+        "motion_intensity": 0.35,
+        "speaker_change": false
+      }
+    },
+    {
+      "id": "c2",
+      "type": "hot_take",
+      "start": 15.0,
+      "end": 45.0,
+      "confidence": 0.88,
+      "transcript_preview": "This is going to blow your mind",
+      "signals": {
+        "has_hook": true,
+        "audio_peak": 0.68,
+        "motion_intensity": 0.42,
+        "speaker_change": false
+      }
+    },
+    {
+      "id": "c3",
+      "type": "demonstration",
+      "start": 45.0,
+      "end": 90.0,
+      "confidence": 0.85,
+      "transcript_preview": "Let me show you exactly how this works",
+      "signals": {
+        "has_hook": false,
+        "audio_peak": 0.45,
+        "motion_intensity": 0.55,
+        "speaker_change": false
+      }
+    },
+    {
+      "id": "c4",
+      "type": "payoff",
+      "start": 90.0,
+      "end": 120.0,
+      "confidence": 0.91,
+      "transcript_preview": "And that's the secret most people miss",
+      "signals": {
+        "has_hook": true,
+        "audio_peak": 0.72,
+        "motion_intensity": 0.38,
+        "speaker_change": false
+      }
+    },
+    {
+      "id": "c5",
+      "type": "outro",
+      "start": 150.0,
+      "end": 180.5,
+      "confidence": 0.89,
+      "transcript_preview": "Thanks for watching don't forget to subscribe",
+      "signals": {
+        "has_hook": false,
+        "audio_peak": 0.48,
+        "motion_intensity": 0.28,
+        "speaker_change": false
+      }
+    }
+  ],
+  "broll_slots": [
+    {"start": 25.0, "end": 28.0, "context": "product demonstration"},
+    {"start": 55.0, "end": 60.0, "context": "visual example"}
+  ]
+}

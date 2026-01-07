@@ -1,0 +1,598 @@
+/* Frenzy Mobile-First PWA Styles */
+
+/* Safe area padding for iOS notch */
+:root {
+    --sat: env(safe-area-inset-top);
+    --sab: env(safe-area-inset-bottom);
+    --sal: env(safe-area-inset-left);
+    --sar: env(safe-area-inset-right);
+    --bottom-nav-height: 70px;
+    --mobile-header-height: 60px;
+    --mobile-bottom-inset: calc(var(--bottom-nav-height) + var(--sab) + 30px);
+}
+
+/* CRITICAL: Prevent horizontal overflow and add global bottom inset on mobile */
+@media (max-width: 768px) {
+    html {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+    
+    body {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        position: relative !important;
+        padding-bottom: var(--mobile-bottom-inset) !important;
+        min-height: 100vh;
+    }
+    
+    #app, .app-layout, .dashboard-layout, .page-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+    
+    /* Global bottom inset for all scrollable sections */
+    .page-content,
+    .landing-section,
+    .settings-layout,
+    .landing-hero,
+    .pricing-section,
+    .features-section,
+    section[id^="section-"],
+    .dashboard-section {
+        padding-bottom: var(--mobile-bottom-inset) !important;
+    }
+    
+    /* Cards at the bottom of any container need extra margin */
+    .card:last-child,
+    .video-card:last-child,
+    .clip-card:last-child {
+        margin-bottom: 20px !important;
+    }
+}
+
+/* Mobile base styles */
+@media (max-width: 768px) {
+    /* Hide desktop sidebar on mobile completely using transform */
+    .sidebar {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 240px !important;
+        height: 100vh !important;
+        z-index: 1000 !important;
+        transform: translateX(-100%) !important;
+        transition: transform 0.3s ease !important;
+        display: block !important;
+        overflow: hidden !important;
+        visibility: hidden;
+    }
+    
+    /* Ensure sidebar footer and button stay within sidebar bounds */
+    .sidebar-footer {
+        width: 100% !important;
+        overflow: hidden !important;
+        padding-right: 16px !important;
+        box-sizing: border-box !important;
+    }
+    
+    .sidebar-footer .btn {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    
+    /* Show sidebar when mobile-open class is added */
+    .sidebar.mobile-open {
+        transform: translateX(0) !important;
+        visibility: visible;
+    }
+    
+    .desktop-nav {
+        display: none !important;
+    }
+    
+    /* Show mobile header on mobile */
+    .mobile-header {
+        display: flex !important;
+    }
+    
+    /* Show hamburger button on mobile */
+    .mobile-nav-toggle {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Mobile overlay for sidebar */
+    .mobile-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        z-index: 999;
+    }
+    
+    .mobile-overlay.active {
+        display: block;
+    }
+    
+    /* Main content takes full width and accounts for fixed header + safe areas */
+    .main-content, .dashboard-content, .main-area {
+        margin-left: 0 !important;
+        padding-top: 80px !important;
+        padding-bottom: calc(var(--bottom-nav-height) + var(--sab) + 40px) !important;
+        width: 100% !important;
+        min-height: 100vh;
+        box-sizing: border-box;
+    }
+    
+    /* Ensure grid content has enough bottom space */
+    .grid-cards, #clipsGrid, #videosGrid {
+        padding-bottom: 20px;
+    }
+
+    /* Touch-friendly tap targets (min 44x44px) */
+    button, .btn, a.btn, .nav-link, .clickable {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Form inputs */
+    input, select, textarea {
+        font-size: 16px !important; /* Prevents iOS zoom on focus */
+        min-height: 48px;
+        padding: 12px 16px;
+    }
+
+    /* Cards with less density */
+    .video-card, .clip-card {
+        margin-bottom: 16px;
+    }
+
+    /* Modals scrollable */
+    .modal-content {
+        max-height: 90vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Hide metadata on mobile, use progressive disclosure */
+    .metadata-secondary {
+        display: none;
+    }
+
+    /* One-handed usability: primary actions at bottom */
+    .primary-action-mobile {
+        position: fixed;
+        bottom: calc(var(--bottom-nav-height) + var(--sab) + 16px);
+        right: 16px;
+        z-index: 100;
+    }
+}
+
+/* Bottom Navigation */
+.mobile-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--bottom-nav-height) + var(--sab));
+    padding-bottom: var(--sab);
+    background: rgba(10, 10, 20, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+}
+
+@media (max-width: 768px) {
+    .mobile-bottom-nav {
+        display: flex;
+    }
+}
+
+.mobile-bottom-nav .nav-items {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: var(--bottom-nav-height);
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.mobile-bottom-nav .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    min-height: 44px;
+    padding: 8px 12px;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border-radius: 12px;
+}
+
+.mobile-bottom-nav .nav-item.active {
+    color: #00D4FF;
+}
+
+.mobile-bottom-nav .nav-item:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.mobile-bottom-nav .nav-item svg {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 4px;
+}
+
+.mobile-bottom-nav .nav-item span {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* Create button special styling */
+.mobile-bottom-nav .nav-item.create-btn {
+    background: linear-gradient(135deg, #00D4FF, #FF0080);
+    color: white;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    margin-top: -20px;
+    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.4);
+}
+
+.mobile-bottom-nav .nav-item.create-btn span {
+    display: none;
+}
+
+.mobile-bottom-nav .nav-item.create-btn svg {
+    width: 28px;
+    height: 28px;
+    margin: 0;
+}
+
+/* Skeleton loaders */
+.skeleton {
+    background: linear-gradient(90deg, 
+        rgba(255,255,255,0.05) 25%, 
+        rgba(255,255,255,0.1) 50%, 
+        rgba(255,255,255,0.05) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: 8px;
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.skeleton-card {
+    height: 200px;
+    margin-bottom: 16px;
+}
+
+.skeleton-text {
+    height: 16px;
+    margin-bottom: 8px;
+}
+
+.skeleton-text.short {
+    width: 60%;
+}
+
+/* Pull to refresh indicator */
+.ptr-indicator {
+    position: fixed;
+    top: calc(var(--sat) + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 212, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: #00D4FF;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 1001;
+}
+
+.ptr-indicator.visible {
+    opacity: 1;
+}
+
+/* Mobile header - complete styling for fixed header */
+.mobile-header {
+    display: none;
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--mobile-header-height) + var(--sat, 0px)) !important;
+    padding-top: var(--sat, 0px);
+    padding-left: 16px;
+    padding-right: 16px;
+    background: rgba(10, 10, 20, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 998;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mobile-header-logo {
+    height: 32px;
+}
+
+.mobile-header-spacer {
+    width: 40px;
+}
+
+.mobile-nav-toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: white;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Full-screen modals on mobile */
+@media (max-width: 768px) {
+    .modal-fullscreen-mobile .modal-dialog {
+        margin: 0;
+        max-width: 100%;
+        height: 100%;
+    }
+
+    .modal-fullscreen-mobile .modal-content {
+        border-radius: 0;
+        height: 100%;
+        border: none;
+    }
+}
+
+/* Bottom sheet modal */
+.modal-bottom-sheet .modal-dialog {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    transform: translateY(100%);
+    transition: transform 0.3s ease-out;
+}
+
+.modal-bottom-sheet.show .modal-dialog {
+    transform: translateY(0);
+}
+
+.modal-bottom-sheet .modal-content {
+    border-radius: 20px 20px 0 0;
+    padding-bottom: var(--sab);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-bottom-sheet .modal-handle {
+    width: 40px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    margin: 12px auto;
+}
+
+/* Touch feedback */
+.touch-feedback {
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s, background-color 0.1s;
+}
+
+.touch-feedback:active {
+    transform: scale(0.98);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Video upload on mobile */
+.upload-zone-mobile {
+    padding: 40px 20px;
+    text-align: center;
+    border: 2px dashed rgba(0, 212, 255, 0.3);
+    border-radius: 16px;
+    background: rgba(0, 212, 255, 0.05);
+}
+
+.upload-zone-mobile.active {
+    border-color: #00D4FF;
+    background: rgba(0, 212, 255, 0.1);
+}
+
+/* Progress indicator for uploads */
+.upload-progress-mobile {
+    position: fixed;
+    bottom: calc(var(--bottom-nav-height) + var(--sab) + 16px);
+    left: 16px;
+    right: 16px;
+    background: rgba(10, 10, 20, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 999;
+}
+
+.upload-progress-bar {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.upload-progress-bar .fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00D4FF, #FF0080);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+/* Clip cards for mobile */
+@media (max-width: 768px) {
+    .clips-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px;
+    }
+
+    .clip-thumbnail {
+        aspect-ratio: 16/9;
+    }
+
+    .clip-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .clip-actions button {
+        flex: 1;
+        min-height: 44px;
+    }
+}
+
+/* Haptic feedback trigger class */
+.haptic {
+    /* JavaScript will handle vibration */
+}
+
+/* Install prompt banner */
+.pwa-install-banner {
+    position: fixed;
+    bottom: calc(var(--bottom-nav-height) + var(--sab) + 16px);
+    left: 16px;
+    right: 16px;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(255, 0, 128, 0.2));
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 16px;
+    padding: 16px;
+    display: none;
+    align-items: center;
+    gap: 12px;
+    z-index: 998;
+}
+
+.pwa-install-banner.show {
+    display: flex;
+}
+
+.pwa-install-banner .icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+}
+
+.pwa-install-banner .content {
+    flex: 1;
+}
+
+.pwa-install-banner .title {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.pwa-install-banner .subtitle {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.pwa-install-banner .install-btn {
+    background: linear-gradient(135deg, #00D4FF, #FF0080);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    min-height: 44px;
+}
+
+.pwa-install-banner .close-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* Landscape orientation warning */
+@media (max-width: 768px) and (orientation: landscape) {
+    .landscape-warning {
+        display: flex !important;
+    }
+}
+
+.landscape-warning {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 20, 0.98);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+.landscape-warning svg {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+    animation: rotate-phone 2s ease-in-out infinite;
+}
+
+@keyframes rotate-phone {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-90deg); }
+}
+
+/* Disable horizontal scroll */
+html, body {
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Sticky footer doesn't cover content */
+@media (max-width: 768px) {
+    .page-content {
+        padding-bottom: calc(var(--bottom-nav-height) + var(--sab) + 40px);
+    }
+}
+
+/* Keyboard handling */
+@media (max-width: 768px) {
+    .keyboard-open .mobile-bottom-nav {
+        display: none;
+    }
+
+    .keyboard-open .modal-bottom-sheet .modal-dialog {
+        height: auto;
+        max-height: 50vh;
+    }
+}

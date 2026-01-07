@@ -1,0 +1,14 @@
+{
+  "detectedType": "multi_cam_edited",
+  "confidence": 0.95,
+  "signals": {
+    "avgShotLengthSec": 3.55,
+    "angleClusters": 8,
+    "totalShots": 25,
+    "screenShareRatio": 0.0,
+    "slideRatio": 0.0,
+    "splitRatio": 0.0,
+    "pipRatio": 0.0,
+    "screenShareDetected": false
+  }
+}

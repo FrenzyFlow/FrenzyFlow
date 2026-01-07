@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Join {{ session_name }} - Frenzy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --frenzy-cyan: #00D4FF;
+            --frenzy-pink: #FF0080;
+            --frenzy-dark: #0a0a14;
+            --frenzy-surface: #12121f;
+            --frenzy-border: rgba(255, 255, 255, 0.1);
+            --frenzy-text: #ffffff;
+            --frenzy-text-muted: rgba(255, 255, 255, 0.6);
+            --frenzy-success: #00ff88;
+            --frenzy-error: #ff4466;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--frenzy-dark);
+            color: var(--frenzy-text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .green-room {
+            max-width: 600px;
+            width: 100%;
+            background: var(--frenzy-surface);
+            border-radius: 16px;
+            border: 1px solid var(--frenzy-border);
+            overflow: hidden;
+        }
+
+        .green-room-header {
+            padding: 24px;
+            text-align: center;
+            border-bottom: 1px solid var(--frenzy-border);
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 0, 128, 0.1));
+        }
+
+        .green-room-header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .green-room-header p {
+            color: var(--frenzy-text-muted);
+            font-size: 14px;
+        }
+
+        .session-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .session-badge {
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--frenzy-cyan);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .preview-container {
+            padding: 24px;
+        }
+
+        .video-preview {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .video-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-preview.camera-off {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a2e, #0f0f1a);
+        }
+
+        .video-preview.camera-off::after {
+            content: "";
+            width: 80px;
+            height: 80px;
+            background: var(--frenzy-surface);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .preview-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            background: var(--frenzy-surface);
+            border: 1px solid var(--frenzy-border);
+            border-radius: 8px;
+            color: var(--frenzy-text);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .preview-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .preview-btn.active {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: var(--frenzy-cyan);
+            color: var(--frenzy-cyan);
+        }
+
+        .preview-btn.muted {
+            background: rgba(255, 68, 102, 0.1);
+            border-color: var(--frenzy-error);
+            color: var(--frenzy-error);
+        }
+
+        .preview-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .mic-level {
+            height: 4px;
+            background: var(--frenzy-border);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .mic-level-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--frenzy-cyan), var(--frenzy-success));
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--frenzy-border);
+            border-radius: 8px;
+            color: var(--frenzy-text);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--frenzy-cyan);
+        }
+
+        .form-group input::placeholder {
+            color: var(--frenzy-text-muted);
+        }
+
+        .device-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .audio-settings {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .toggle-setting {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--frenzy-text-muted);
+        }
+
+        .toggle-setting input {
+            display: none;
+        }
+
+        .toggle-slider {
+            width: 36px;
+            height: 20px;
+            background: var(--frenzy-border);
+            border-radius: 10px;
+            position: relative;
+            transition: background 0.2s;
+        }
+
+        .toggle-slider::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.2s;
+        }
+
+        .toggle-setting input:checked + .toggle-slider {
+            background: var(--frenzy-cyan);
+        }
+
+        .toggle-setting input:checked + .toggle-slider::after {
+            transform: translateX(16px);
+        }
+
+        .toggle-label {
+            user-select: none;
+        }
+
+        .join-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--frenzy-cyan), var(--frenzy-pink));
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .join-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .join-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .backstage-notice {
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 8px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--frenzy-text-muted);
+        }
+
+        .backstage-notice strong {
+            color: var(--frenzy-cyan);
+        }
+
+        .test-mic-btn {
+            background: transparent;
+            border: 1px solid var(--frenzy-border);
+            color: var(--frenzy-text-muted);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .test-mic-btn:hover {
+            border-color: var(--frenzy-cyan);
+            color: var(--frenzy-cyan);
+        }
+
+        .status-message {
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .status-message.success {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--frenzy-success);
+        }
+
+        .status-message.error {
+            background: rgba(255, 68, 102, 0.1);
+            color: var(--frenzy-error);
+        }
+
+        .status-message.waiting {
+            background: rgba(255, 200, 0, 0.1);
+            color: #ffc800;
+        }
+    </style>
+</head>
+<body>
+    <div class="green-room">
+        <div class="green-room-header">
+            <h1>{{ session_name }}</h1>
+            <p>You're about to join as a guest</p>
+            <div class="session-info">
+                <span class="session-badge">{{ invite.role_hint|capitalize }}</span>
+            </div>
+        </div>
+
+        <div class="preview-container">
+            <div id="statusMessage" class="status-message" style="display: none;"></div>
+
+            <div id="videoPreview" class="video-preview camera-off">
+                <video id="localVideo" autoplay muted playsinline></video>
+            </div>
+
+            <div class="mic-level">
+                <div id="micLevelBar" class="mic-level-bar"></div>
+            </div>
+
+            <div class="preview-controls">
+                <button id="toggleCamera" class="preview-btn active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 7l-7 5 7 5V7z"></path>
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                    </svg>
+                    <span>Camera</span>
+                </button>
+                <button id="toggleMic" class="preview-btn active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                    <span>Mic</span>
+                </button>
+            </div>
+
+            <button id="testMicBtn" class="test-mic-btn">Test Mic</button>
+
+            <div class="form-group">
+                <label for="displayName">Your Name</label>
+                <input type="text" id="displayName" placeholder="Enter your name" required>
+            </div>
+
+            <div class="device-selector">
+                <div class="form-group">
+                    <label for="cameraSelect">Camera</label>
+                    <select id="cameraSelect"></select>
+                </div>
+                <div class="form-group">
+                    <label for="micSelect">Microphone</label>
+                    <select id="micSelect"></select>
+                </div>
+            </div>
+
+            <div class="audio-settings">
+                <label class="toggle-setting">
+                    <input type="checkbox" id="echoCancellation" checked>
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">Echo Cancellation</span>
+                </label>
+                <label class="toggle-setting">
+                    <input type="checkbox" id="noiseSuppression" checked>
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">Noise Suppression</span>
+                </label>
+            </div>
+
+            <button id="joinBtn" class="join-btn" disabled>Join Session</button>
+
+            <div class="backstage-notice">
+                <strong>You're backstage.</strong> The host will bring you on when ready.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sessionId = "{{ session.id }}";
+        const token = "{{ token }}";
+        
+        let localStream = null;
+        let cameraEnabled = true;
+        let micEnabled = true;
+        let audioContext = null;
+        let analyser = null;
+
+        const videoEl = document.getElementById('localVideo');
+        const videoPreview = document.getElementById('videoPreview');
+        const toggleCameraBtn = document.getElementById('toggleCamera');
+        const toggleMicBtn = document.getElementById('toggleMic');
+        const testMicBtn = document.getElementById('testMicBtn');
+        const displayNameInput = document.getElementById('displayName');
+        const joinBtn = document.getElementById('joinBtn');
+        const cameraSelect = document.getElementById('cameraSelect');
+        const micSelect = document.getElementById('micSelect');
+        const micLevelBar = document.getElementById('micLevelBar');
+        const statusMessage = document.getElementById('statusMessage');
+
+        async function getDevices() {
+            try {
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                
+                cameraSelect.innerHTML = '';
+                micSelect.innerHTML = '';
+                
+                devices.filter(d => d.kind === 'videoinput').forEach(device => {
+                    const option = document.createElement('option');
+                    option.value = device.deviceId;
+                    option.textContent = device.label || `Camera ${cameraSelect.options.length + 1}`;
+                    cameraSelect.appendChild(option);
+                });
+                
+                devices.filter(d => d.kind === 'audioinput').forEach(device => {
+                    const option = document.createElement('option');
+                    option.value = device.deviceId;
+                    option.textContent = device.label || `Mic ${micSelect.options.length + 1}`;
+                    micSelect.appendChild(option);
+                });
+            } catch (err) {
+                console.error('Error getting devices:', err);
+            }
+        }
+
+        const echoCancellationCheckbox = document.getElementById('echoCancellation');
+        const noiseSuppressionCheckbox = document.getElementById('noiseSuppression');
+
+        async function startPreview() {
+            try {
+                const echoCancellation = echoCancellationCheckbox.checked;
+                const noiseSuppression = noiseSuppressionCheckbox.checked;
+                
+                const audioConstraints = micEnabled ? {
+                    deviceId: micSelect.value ? { exact: micSelect.value } : undefined,
+                    echoCancellation: echoCancellation,
+                    noiseSuppression: noiseSuppression,
+                    autoGainControl: true
+                } : false;
+                
+                const constraints = {
+                    video: cameraEnabled ? { deviceId: cameraSelect.value ? { exact: cameraSelect.value } : undefined } : false,
+                    audio: audioConstraints
+                };
+
+                if (localStream) {
+                    localStream.getTracks().forEach(track => track.stop());
+                }
+
+                localStream = await navigator.mediaDevices.getUserMedia(constraints);
+                videoEl.srcObject = localStream;
+                
+                if (cameraEnabled) {
+                    videoPreview.classList.remove('camera-off');
+                }
+
+                if (micEnabled) {
+                    setupAudioMeter(localStream);
+                }
+
+                await getDevices();
+                joinBtn.disabled = !displayNameInput.value.trim();
+            } catch (err) {
+                console.error('Error accessing media devices:', err);
+                showStatus('Could not access camera/microphone. Please check permissions.', 'error');
+            }
+        }
+
+        let currentAudioSource = null;
+        let meterAnimationId = null;
+        
+        function setupAudioMeter(stream) {
+            if (meterAnimationId) {
+                cancelAnimationFrame(meterAnimationId);
+                meterAnimationId = null;
+            }
+            
+            if (currentAudioSource) {
+                try {
+                    currentAudioSource.disconnect();
+                } catch (e) {}
+            }
+            
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            
+            currentAudioSource = audioContext.createMediaStreamSource(stream);
+            analyser = audioContext.createAnalyser();
+            analyser.fftSize = 256;
+            currentAudioSource.connect(analyser);
+            
+            const dataArray = new Uint8Array(analyser.frequencyBinCount);
+            
+            function updateMeter() {
+                if (!analyser) return;
+                
+                analyser.getByteFrequencyData(dataArray);
+                const average = dataArray.reduce((a, b) => a + b) / dataArray.length;
+                const level = Math.min(100, (average / 128) * 100);
+                micLevelBar.style.width = level + '%';
+                
+                meterAnimationId = requestAnimationFrame(updateMeter);
+            }
+            
+            updateMeter();
+        }
+
+        function showStatus(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = 'status-message ' + type;
+            statusMessage.style.display = 'block';
+        }
+
+        toggleCameraBtn.addEventListener('click', () => {
+            cameraEnabled = !cameraEnabled;
+            toggleCameraBtn.classList.toggle('active', cameraEnabled);
+            toggleCameraBtn.classList.toggle('muted', !cameraEnabled);
+            
+            if (localStream) {
+                const videoTrack = localStream.getVideoTracks()[0];
+                if (videoTrack) {
+                    videoTrack.enabled = cameraEnabled;
+                }
+            }
+            
+            videoPreview.classList.toggle('camera-off', !cameraEnabled);
+        });
+
+        toggleMicBtn.addEventListener('click', () => {
+            micEnabled = !micEnabled;
+            toggleMicBtn.classList.toggle('active', micEnabled);
+            toggleMicBtn.classList.toggle('muted', !micEnabled);
+            
+            if (localStream) {
+                const audioTrack = localStream.getAudioTracks()[0];
+                if (audioTrack) {
+                    audioTrack.enabled = micEnabled;
+                }
+            }
+            
+            if (!micEnabled) {
+                micLevelBar.style.width = '0%';
+            }
+        });
+
+        testMicBtn.addEventListener('click', () => {
+            if (audioContext) {
+                const oscillator = audioContext.createOscillator();
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(440, audioContext.currentTime);
+                oscillator.connect(audioContext.destination);
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.2);
+            }
+        });
+
+        displayNameInput.addEventListener('input', () => {
+            joinBtn.disabled = !displayNameInput.value.trim();
+        });
+
+        cameraSelect.addEventListener('change', startPreview);
+        micSelect.addEventListener('change', startPreview);
+        echoCancellationCheckbox.addEventListener('change', startPreview);
+        noiseSuppressionCheckbox.addEventListener('change', startPreview);
+
+        function getCSRFToken() {
+            // Try meta tag first (most reliable)
+            const metaTag = document.querySelector('meta[name="csrf-token"]');
+            if (metaTag) {
+                return metaTag.getAttribute('content');
+            }
+            // Fallback to cookie
+            const name = '_csrf_token=';
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name)) {
+                    return cookie.substring(name.length);
+                }
+            }
+            return '';
+        }
+        
+        joinBtn.addEventListener('click', async () => {
+            const displayName = displayNameInput.value.trim();
+            if (!displayName) return;
+
+            joinBtn.disabled = true;
+            joinBtn.textContent = 'Joining...';
+
+            try {
+                const csrfToken = getCSRFToken();
+                const response = await fetch(`/api/sessions/${sessionId}/join`, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrfToken
+                    },
+                    body: JSON.stringify({ token, displayName })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    if (data.inWaitingRoom) {
+                        showStatus('Waiting for the host to admit you...', 'waiting');
+                        joinBtn.textContent = 'Waiting...';
+                        pollForApproval(data.participant.id);
+                    } else {
+                        showStatus('Joined! You are now backstage.', 'success');
+                        joinBtn.textContent = 'Backstage';
+                    }
+                } else {
+                    showStatus(data.error || 'Failed to join', 'error');
+                    joinBtn.disabled = false;
+                    joinBtn.textContent = 'Join Session';
+                }
+            } catch (err) {
+                showStatus('Network error. Please try again.', 'error');
+                joinBtn.disabled = false;
+                joinBtn.textContent = 'Join Session';
+            }
+        });
+
+        async function pollForApproval(participantId) {
+            const checkStatus = async () => {
+                try {
+                    const response = await fetch(`/api/participants/${participantId}/status`);
+                    const data = await response.json();
+                    
+                    if (data.state === 'backstage') {
+                        showStatus('Approved! You are now backstage.', 'success');
+                        joinBtn.textContent = 'Backstage';
+                    } else if (data.state === 'removed') {
+                        showStatus('Your request was denied.', 'error');
+                        joinBtn.disabled = false;
+                        joinBtn.textContent = 'Join Session';
+                    } else {
+                        setTimeout(checkStatus, 2000);
+                    }
+                } catch (err) {
+                    setTimeout(checkStatus, 2000);
+                }
+            };
+            
+            setTimeout(checkStatus, 2000);
+        }
+
+        startPreview();
+    </script>
+</body>
+</html>

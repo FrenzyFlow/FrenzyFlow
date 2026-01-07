@@ -1,0 +1,48 @@
+{
+  "total_candidates": 1,
+  "candidates": [
+    {
+      "candidate_id": "scene_0000",
+      "start": 0.0,
+      "end": 15.02,
+      "duration": 15.02,
+      "source_type": "scene_boundary",
+      "source_concept_id": null,
+      "transcript": "L unico limite \u00e8 quanto riusciranno a sopravvivere Quindi teoricamente potrebbero vincere soldi illimitati Se restiamo qui diventeremo multimilionari Dobbiamo campeggiare accendere un fuoco e superare la notte Credo che dovremmo accamparci qui Hanno passato il resto del giorno a raccogliere la legna",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 35,
+        "audio_energy": 0.3985349416594304,
+        "motion": 0.5715280030030031,
+        "word_count": 43,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 7,
+        "screen_share_present": true,
+        "visual_continuity_score": 0.5,
+        "dominant_angle_id": "E",
+        "dominant_shot_type": "closeup"
+      },
+      "labels": {
+        "is_hook": null,
+        "has_payoff": null,
+        "clarity_grade": null,
+        "needs_broll": null,
+        "platform_fit": null,
+        "emotion": null,
+        "content_type": null
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.0
+    }
+  ]
+}

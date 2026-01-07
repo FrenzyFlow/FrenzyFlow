@@ -1,0 +1,38 @@
+{
+  "video_id": 0,
+  "total_angles": 4,
+  "angles": [
+    {
+      "angle_id": "A",
+      "shot_type": "unknown",
+      "representative_frame": null,
+      "shot_count": 1,
+      "total_duration": 4.17,
+      "labels": []
+    },
+    {
+      "angle_id": "B",
+      "shot_type": "unknown",
+      "representative_frame": null,
+      "shot_count": 1,
+      "total_duration": 3.0,
+      "labels": []
+    },
+    {
+      "angle_id": "C",
+      "shot_type": "unknown",
+      "representative_frame": null,
+      "shot_count": 2,
+      "total_duration": 98.93,
+      "labels": []
+    },
+    {
+      "angle_id": "D",
+      "shot_type": "unknown",
+      "representative_frame": null,
+      "shot_count": 2,
+      "total_duration": 17.06,
+      "labels": []
+    }
+  ]
+}

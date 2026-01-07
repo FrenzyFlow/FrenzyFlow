@@ -1,0 +1,1789 @@
+{
+  "video_id": 0,
+  "duration": 37.03,
+  "words": [
+    {
+      "start": 0.0,
+      "end": 0.9200000166893005,
+      "word": "For",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 0.9200000166893005,
+      "end": 1.3200000524520874,
+      "word": "too",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 1.3200000524520874,
+      "end": 1.659999966621399,
+      "word": "long",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 1.659999966621399,
+      "end": 2.359999895095825,
+      "word": "noise",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 2.359999895095825,
+      "end": 2.759999990463257,
+      "word": "has",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 2.759999990463257,
+      "end": 3.0199999809265137,
+      "word": "drowned",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 3.0199999809265137,
+      "end": 3.5,
+      "word": "out",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 3.5,
+      "end": 3.880000114440918,
+      "word": "real",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 3.880000114440918,
+      "end": 4.360000133514404,
+      "word": "creators",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 5.179999828338623,
+      "end": 5.179999828338623,
+      "word": "The",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 5.179999828338623,
+      "end": 5.559999942779541,
+      "word": "loudest",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 5.559999942779541,
+      "end": 5.940000057220459,
+      "word": "accounts",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 5.940000057220459,
+      "end": 6.460000038146973,
+      "word": "ruled",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 6.960000038146973,
+      "end": 7.159999847412109,
+      "word": "the",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 7.159999847412109,
+      "end": 7.420000076293945,
+      "word": "genuine",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 7.420000076293945,
+      "end": 7.900000095367432,
+      "word": "ones",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 7.900000095367432,
+      "end": 8.720000267028809,
+      "word": "ignored",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 9.420000076293945,
+      "end": 9.539999961853027,
+      "word": "But",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 9.539999961853027,
+      "end": 9.920000076293945,
+      "word": "that",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 9.920000076293945,
+      "end": 10.260000228881836,
+      "word": "ends",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 10.260000228881836,
+      "end": 10.760000228881836,
+      "word": "now",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 11.600000381469727,
+      "end": 11.760000228881836,
+      "word": "BlaBla",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 11.760000228881836,
+      "end": 12.279999732971191,
+      "word": "protocol",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 12.279999732971191,
+      "end": 12.720000267028809,
+      "word": "changes",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 12.720000267028809,
+      "end": 13.020000457763672,
+      "word": "the",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 13.020000457763672,
+      "end": 13.260000228881836,
+      "word": "game",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 13.800000190734863,
+      "end": 13.9399995803833,
+      "word": "Our",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 13.9399995803833,
+      "end": 14.319999694824219,
+      "word": "six",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 14.319999694824219,
+      "end": 14.5600004196167,
+      "word": "layer",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 14.5600004196167,
+      "end": 14.960000038146973,
+      "word": "AI",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 14.960000038146973,
+      "end": 15.399999618530273,
+      "word": "system",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 15.399999618530273,
+      "end": 15.84000015258789,
+      "word": "filters",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 15.84000015258789,
+      "end": 16.360000610351562,
+      "word": "noise",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 17.020000457763672,
+      "end": 17.020000457763672,
+      "word": "spots",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 17.020000457763672,
+      "end": 17.5,
+      "word": "truths",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 17.8799991607666,
+      "end": 18.15999984741211,
+      "word": "and",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 18.15999984741211,
+      "end": 18.399999618530273,
+      "word": "rewards",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 18.399999618530273,
+      "end": 18.959999084472656,
+      "word": "impact",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 18.959999084472656,
+      "end": 19.31999969482422,
+      "word": "that",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 19.31999969482422,
+      "end": 19.940000534057617,
+      "word": "actually",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 19.940000534057617,
+      "end": 20.420000076293945,
+      "word": "matters",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 21.200000762939453,
+      "end": 21.420000076293945,
+      "word": "Real",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 21.420000076293945,
+      "end": 21.860000610351562,
+      "word": "influence",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 21.860000610351562,
+      "end": 22.360000610351562,
+      "word": "earns",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 22.920000076293945,
+      "end": 23.020000457763672,
+      "word": "fake",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 23.020000457763672,
+      "end": 23.440000534057617,
+      "word": "engagement",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 23.440000534057617,
+      "end": 24.18000030517578,
+      "word": "gets",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 24.18000030517578,
+      "end": 24.639999389648438,
+      "word": "nothing",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 24.959999084472656,
+      "end": 25.639999389648438,
+      "word": "This",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 25.639999389648438,
+      "end": 25.84000015258789,
+      "word": "is",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 25.84000015258789,
+      "end": 28.799999237060547,
+      "word": "the",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 28.799999237060547,
+      "end": 28.799999237060547,
+      "word": "new",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 28.799999237060547,
+      "end": 29.239999771118164,
+      "word": "BlaBla",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 29.239999771118164,
+      "end": 29.239999771118164,
+      "word": "protocol",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 29.239999771118164,
+      "end": 29.239999771118164,
+      "word": "Awareness",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 30.059999465942383,
+      "end": 30.059999465942383,
+      "word": "transparency",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 30.459999084472656,
+      "end": 30.799999237060547,
+      "word": "and",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 30.799999237060547,
+      "end": 31.360000610351562,
+      "word": "real",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 31.360000610351562,
+      "end": 31.959999084472656,
+      "word": "influence",
+      "confidence": 1.0,
+      "speaker_id": null
+    }
+  ],
+  "speakers": [
+    {
+      "start": 0.0,
+      "end": 31.959999084472656,
+      "speaker_id": "SPEAKER_0",
+      "confidence": 0.7
+    }
+  ],
+  "scenes": [
+    {
+      "time": 0.2,
+      "confidence": 1.0,
+      "scene_type": "cut"
+    },
+    {
+      "time": 0.4,
+      "confidence": 1.0,
+      "scene_type": "cut"
+    },
+    {
+      "time": 6.8,
+      "confidence": 0.44295208333333336,
+      "scene_type": "cut"
+    },
+    {
+      "time": 7.0,
+      "confidence": 0.3043652777777778,
+      "scene_type": "cut"
+    },
+    {
+      "time": 9.6,
+      "confidence": 0.3051756944444444,
+      "scene_type": "cut"
+    },
+    {
+      "time": 10.6,
+      "confidence": 0.6330756944444444,
+      "scene_type": "cut"
+    },
+    {
+      "time": 14.8,
+      "confidence": 0.4659159722222222,
+      "scene_type": "cut"
+    },
+    {
+      "time": 15.0,
+      "confidence": 0.8416472222222222,
+      "scene_type": "cut"
+    },
+    {
+      "time": 15.2,
+      "confidence": 0.5761340277777778,
+      "scene_type": "cut"
+    },
+    {
+      "time": 15.4,
+      "confidence": 0.31058888888888886,
+      "scene_type": "cut"
+    },
+    {
+      "time": 33.8,
+      "confidence": 0.3007951388888889,
+      "scene_type": "cut"
+    },
+    {
+      "time": 34.0,
+      "confidence": 0.3254916666666666,
+      "scene_type": "cut"
+    }
+  ],
+  "ocr_events": [],
+  "audio_energy": [
+    {
+      "time": 0.0,
+      "energy": 0.21737697729980515,
+      "is_spike": false
+    },
+    {
+      "time": 0.5,
+      "energy": 0.325760442992623,
+      "is_spike": false
+    },
+    {
+      "time": 1.0,
+      "energy": 0.756590337830685,
+      "is_spike": true
+    },
+    {
+      "time": 1.5,
+      "energy": 0.4244282529650918,
+      "is_spike": false
+    },
+    {
+      "time": 2.0,
+      "energy": 0.5193468542698608,
+      "is_spike": true
+    },
+    {
+      "time": 2.5,
+      "energy": 0.4920885442008887,
+      "is_spike": false
+    },
+    {
+      "time": 3.0,
+      "energy": 0.4592265635555069,
+      "is_spike": false
+    },
+    {
+      "time": 3.5,
+      "energy": 0.5688328993924754,
+      "is_spike": true
+    },
+    {
+      "time": 4.0,
+      "energy": 0.351264652724623,
+      "is_spike": false
+    },
+    {
+      "time": 4.5,
+      "energy": 0.15638937979447326,
+      "is_spike": false
+    },
+    {
+      "time": 5.0,
+      "energy": 0.6589401401085306,
+      "is_spike": true
+    },
+    {
+      "time": 5.5,
+      "energy": 0.32777255125505855,
+      "is_spike": false
+    },
+    {
+      "time": 6.0,
+      "energy": 0.4864226930779957,
+      "is_spike": false
+    },
+    {
+      "time": 6.5,
+      "energy": 0.13745165824754535,
+      "is_spike": false
+    },
+    {
+      "time": 7.0,
+      "energy": 0.6585396793692465,
+      "is_spike": true
+    },
+    {
+      "time": 7.5,
+      "energy": 0.4089004053877301,
+      "is_spike": false
+    },
+    {
+      "time": 8.0,
+      "energy": 0.3666771965946342,
+      "is_spike": false
+    },
+    {
+      "time": 8.5,
+      "energy": 0.2872707041146034,
+      "is_spike": false
+    },
+    {
+      "time": 9.0,
+      "energy": 0.2585223842532789,
+      "is_spike": false
+    },
+    {
+      "time": 9.5,
+      "energy": 0.5551731283111152,
+      "is_spike": true
+    },
+    {
+      "time": 10.0,
+      "energy": 0.4540896631228243,
+      "is_spike": false
+    },
+    {
+      "time": 10.5,
+      "energy": 0.13416077833610687,
+      "is_spike": false
+    },
+    {
+      "time": 11.0,
+      "energy": 0.4075569002636319,
+      "is_spike": false
+    },
+    {
+      "time": 11.5,
+      "energy": 0.6113062082663647,
+      "is_spike": true
+    },
+    {
+      "time": 12.0,
+      "energy": 0.40839857286571163,
+      "is_spike": false
+    },
+    {
+      "time": 12.5,
+      "energy": 0.43709272156059753,
+      "is_spike": false
+    },
+    {
+      "time": 13.0,
+      "energy": 0.26128809185934976,
+      "is_spike": false
+    },
+    {
+      "time": 13.5,
+      "energy": 0.24949210585707915,
+      "is_spike": false
+    },
+    {
+      "time": 14.0,
+      "energy": 0.5345757023577203,
+      "is_spike": true
+    },
+    {
+      "time": 14.5,
+      "energy": 0.4799442110066023,
+      "is_spike": false
+    },
+    {
+      "time": 15.0,
+      "energy": 0.2530974203740528,
+      "is_spike": false
+    },
+    {
+      "time": 15.5,
+      "energy": 0.4874006897256097,
+      "is_spike": false
+    },
+    {
+      "time": 16.0,
+      "energy": 0.3334382168895761,
+      "is_spike": false
+    },
+    {
+      "time": 16.5,
+      "energy": 0.40820443130556533,
+      "is_spike": false
+    },
+    {
+      "time": 17.0,
+      "energy": 0.40136700867784336,
+      "is_spike": false
+    },
+    {
+      "time": 17.5,
+      "energy": 0.30249857886856263,
+      "is_spike": false
+    },
+    {
+      "time": 18.0,
+      "energy": 0.5482341933973108,
+      "is_spike": true
+    },
+    {
+      "time": 18.5,
+      "energy": 0.42483792023841277,
+      "is_spike": false
+    },
+    {
+      "time": 19.0,
+      "energy": 0.33481356005619006,
+      "is_spike": false
+    },
+    {
+      "time": 19.5,
+      "energy": 0.50499914370967,
+      "is_spike": true
+    },
+    {
+      "time": 20.0,
+      "energy": 0.34244719688770997,
+      "is_spike": false
+    },
+    {
+      "time": 20.5,
+      "energy": 0.12768524295606756,
+      "is_spike": false
+    },
+    {
+      "time": 21.0,
+      "energy": 0.6823408984811038,
+      "is_spike": true
+    },
+    {
+      "time": 21.5,
+      "energy": 0.43897793774004173,
+      "is_spike": false
+    },
+    {
+      "time": 22.0,
+      "energy": 0.3184149412716055,
+      "is_spike": false
+    },
+    {
+      "time": 22.5,
+      "energy": 0.3833986918926563,
+      "is_spike": false
+    },
+    {
+      "time": 23.0,
+      "energy": 0.65453192092804,
+      "is_spike": true
+    },
+    {
+      "time": 23.5,
+      "energy": 0.37931134267577604,
+      "is_spike": false
+    },
+    {
+      "time": 24.0,
+      "energy": 0.31942679060897505,
+      "is_spike": false
+    },
+    {
+      "time": 24.5,
+      "energy": 0.17708326681959535,
+      "is_spike": false
+    },
+    {
+      "time": 25.0,
+      "energy": 0.3182698270669873,
+      "is_spike": false
+    },
+    {
+      "time": 25.5,
+      "energy": 0.5686027729212636,
+      "is_spike": true
+    },
+    {
+      "time": 26.0,
+      "energy": 0.6784721077115109,
+      "is_spike": true
+    },
+    {
+      "time": 26.5,
+      "energy": 0.3961512003720928,
+      "is_spike": false
+    },
+    {
+      "time": 27.0,
+      "energy": 0.41259670194543485,
+      "is_spike": false
+    },
+    {
+      "time": 27.5,
+      "energy": 0.17492770830760346,
+      "is_spike": false
+    },
+    {
+      "time": 28.0,
+      "energy": 0.5407264779084245,
+      "is_spike": true
+    },
+    {
+      "time": 28.5,
+      "energy": 0.4880190666574924,
+      "is_spike": false
+    },
+    {
+      "time": 29.0,
+      "energy": 0.33711033786617994,
+      "is_spike": false
+    },
+    {
+      "time": 29.5,
+      "energy": 0.4760104746352752,
+      "is_spike": false
+    },
+    {
+      "time": 30.0,
+      "energy": 0.39442804102110945,
+      "is_spike": false
+    },
+    {
+      "time": 30.5,
+      "energy": 0.5643235963035748,
+      "is_spike": true
+    },
+    {
+      "time": 31.0,
+      "energy": 0.38795814614143626,
+      "is_spike": false
+    },
+    {
+      "time": 31.5,
+      "energy": 0.3083943108019342,
+      "is_spike": false
+    },
+    {
+      "time": 32.0,
+      "energy": 0.1380194310504865,
+      "is_spike": false
+    },
+    {
+      "time": 32.5,
+      "energy": 0.12496431796216871,
+      "is_spike": false
+    },
+    {
+      "time": 33.0,
+      "energy": 0.13470780183883188,
+      "is_spike": false
+    },
+    {
+      "time": 33.5,
+      "energy": 0.11718547537984389,
+      "is_spike": false
+    },
+    {
+      "time": 34.0,
+      "energy": 0.020738231934039123,
+      "is_spike": false
+    },
+    {
+      "time": 34.5,
+      "energy": 0.04886927013727543,
+      "is_spike": false
+    },
+    {
+      "time": 35.0,
+      "energy": 0.09108964075980319,
+      "is_spike": false
+    },
+    {
+      "time": 35.5,
+      "energy": 0.14832012551825188,
+      "is_spike": false
+    },
+    {
+      "time": 36.0,
+      "energy": 0.04043474075593907,
+      "is_spike": false
+    },
+    {
+      "time": 36.5,
+      "energy": 0.0,
+      "is_spike": false
+    },
+    {
+      "time": 37.0,
+      "energy": 0.0,
+      "is_spike": false
+    }
+  ],
+  "motion_stats": [
+    {
+      "time": 0.2,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 0.4,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 0.6,
+      "magnitude": 0.19945416666666665,
+      "is_spike": false
+    },
+    {
+      "time": 0.8,
+      "magnitude": 0.16740694444444443,
+      "is_spike": false
+    },
+    {
+      "time": 1.0,
+      "magnitude": 0.20929166666666668,
+      "is_spike": false
+    },
+    {
+      "time": 1.2,
+      "magnitude": 0.23103472222222224,
+      "is_spike": false
+    },
+    {
+      "time": 1.4,
+      "magnitude": 0.22228194444444443,
+      "is_spike": false
+    },
+    {
+      "time": 1.6,
+      "magnitude": 0.22770277777777778,
+      "is_spike": false
+    },
+    {
+      "time": 1.8,
+      "magnitude": 0.21794305555555557,
+      "is_spike": false
+    },
+    {
+      "time": 2.0,
+      "magnitude": 0.25625694444444447,
+      "is_spike": false
+    },
+    {
+      "time": 2.2,
+      "magnitude": 0.2584680555555556,
+      "is_spike": false
+    },
+    {
+      "time": 2.4,
+      "magnitude": 0.22345416666666665,
+      "is_spike": false
+    },
+    {
+      "time": 2.6,
+      "magnitude": 0.2108611111111111,
+      "is_spike": false
+    },
+    {
+      "time": 2.8,
+      "magnitude": 0.2079,
+      "is_spike": false
+    },
+    {
+      "time": 3.0,
+      "magnitude": 0.25659861111111115,
+      "is_spike": false
+    },
+    {
+      "time": 3.2,
+      "magnitude": 0.2666486111111111,
+      "is_spike": false
+    },
+    {
+      "time": 3.4,
+      "magnitude": 0.23591805555555556,
+      "is_spike": false
+    },
+    {
+      "time": 3.6,
+      "magnitude": 0.23717916666666666,
+      "is_spike": false
+    },
+    {
+      "time": 3.8,
+      "magnitude": 0.24158055555555558,
+      "is_spike": false
+    },
+    {
+      "time": 4.0,
+      "magnitude": 0.29289027777777776,
+      "is_spike": false
+    },
+    {
+      "time": 4.2,
+      "magnitude": 0.3369736111111111,
+      "is_spike": false
+    },
+    {
+      "time": 4.4,
+      "magnitude": 0.35878194444444444,
+      "is_spike": false
+    },
+    {
+      "time": 4.6,
+      "magnitude": 0.34594583333333334,
+      "is_spike": false
+    },
+    {
+      "time": 4.8,
+      "magnitude": 0.43493333333333334,
+      "is_spike": false
+    },
+    {
+      "time": 5.0,
+      "magnitude": 0.5091472222222222,
+      "is_spike": true
+    },
+    {
+      "time": 5.2,
+      "magnitude": 0.5776527777777778,
+      "is_spike": true
+    },
+    {
+      "time": 5.4,
+      "magnitude": 0.48273194444444445,
+      "is_spike": false
+    },
+    {
+      "time": 5.6,
+      "magnitude": 0.30309305555555555,
+      "is_spike": false
+    },
+    {
+      "time": 5.8,
+      "magnitude": 0.1343736111111111,
+      "is_spike": false
+    },
+    {
+      "time": 6.0,
+      "magnitude": 0.13525694444444444,
+      "is_spike": false
+    },
+    {
+      "time": 6.2,
+      "magnitude": 0.11856944444444445,
+      "is_spike": false
+    },
+    {
+      "time": 6.4,
+      "magnitude": 0.12101944444444446,
+      "is_spike": false
+    },
+    {
+      "time": 6.6,
+      "magnitude": 0.10798472222222222,
+      "is_spike": false
+    },
+    {
+      "time": 6.8,
+      "magnitude": 0.8859041666666667,
+      "is_spike": true
+    },
+    {
+      "time": 7.0,
+      "magnitude": 0.6087305555555556,
+      "is_spike": true
+    },
+    {
+      "time": 7.2,
+      "magnitude": 0.3389652777777778,
+      "is_spike": false
+    },
+    {
+      "time": 7.4,
+      "magnitude": 0.2470277777777778,
+      "is_spike": false
+    },
+    {
+      "time": 7.6,
+      "magnitude": 0.16520416666666665,
+      "is_spike": false
+    },
+    {
+      "time": 7.8,
+      "magnitude": 0.11848750000000001,
+      "is_spike": false
+    },
+    {
+      "time": 8.0,
+      "magnitude": 0.09001527777777778,
+      "is_spike": false
+    },
+    {
+      "time": 8.2,
+      "magnitude": 0.07583888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 8.4,
+      "magnitude": 0.08132222222222221,
+      "is_spike": false
+    },
+    {
+      "time": 8.6,
+      "magnitude": 0.07316527777777777,
+      "is_spike": false
+    },
+    {
+      "time": 8.8,
+      "magnitude": 0.07408888888888888,
+      "is_spike": false
+    },
+    {
+      "time": 9.0,
+      "magnitude": 0.1926222222222222,
+      "is_spike": false
+    },
+    {
+      "time": 9.2,
+      "magnitude": 0.2722597222222222,
+      "is_spike": false
+    },
+    {
+      "time": 9.4,
+      "magnitude": 0.5894472222222222,
+      "is_spike": true
+    },
+    {
+      "time": 9.6,
+      "magnitude": 0.6103513888888888,
+      "is_spike": true
+    },
+    {
+      "time": 9.8,
+      "magnitude": 0.21380833333333332,
+      "is_spike": false
+    },
+    {
+      "time": 10.0,
+      "magnitude": 0.20650555555555555,
+      "is_spike": false
+    },
+    {
+      "time": 10.2,
+      "magnitude": 0.12941666666666665,
+      "is_spike": false
+    },
+    {
+      "time": 10.4,
+      "magnitude": 0.08819444444444445,
+      "is_spike": false
+    },
+    {
+      "time": 10.6,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 10.8,
+      "magnitude": 0.2891486111111111,
+      "is_spike": false
+    },
+    {
+      "time": 11.0,
+      "magnitude": 0.24467638888888887,
+      "is_spike": false
+    },
+    {
+      "time": 11.2,
+      "magnitude": 0.27960138888888886,
+      "is_spike": false
+    },
+    {
+      "time": 11.4,
+      "magnitude": 0.2934263888888889,
+      "is_spike": false
+    },
+    {
+      "time": 11.6,
+      "magnitude": 0.2547486111111111,
+      "is_spike": false
+    },
+    {
+      "time": 11.8,
+      "magnitude": 0.18932222222222223,
+      "is_spike": false
+    },
+    {
+      "time": 12.0,
+      "magnitude": 0.15253194444444446,
+      "is_spike": false
+    },
+    {
+      "time": 12.2,
+      "magnitude": 0.1374402777777778,
+      "is_spike": false
+    },
+    {
+      "time": 12.4,
+      "magnitude": 0.049425,
+      "is_spike": false
+    },
+    {
+      "time": 12.6,
+      "magnitude": 0.17914722222222224,
+      "is_spike": false
+    },
+    {
+      "time": 12.8,
+      "magnitude": 0.4211888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 13.0,
+      "magnitude": 0.4927583333333333,
+      "is_spike": false
+    },
+    {
+      "time": 13.2,
+      "magnitude": 0.47736944444444446,
+      "is_spike": false
+    },
+    {
+      "time": 13.4,
+      "magnitude": 0.23832777777777778,
+      "is_spike": false
+    },
+    {
+      "time": 13.6,
+      "magnitude": 0.10605416666666667,
+      "is_spike": false
+    },
+    {
+      "time": 13.8,
+      "magnitude": 0.16291944444444442,
+      "is_spike": false
+    },
+    {
+      "time": 14.0,
+      "magnitude": 0.21687638888888888,
+      "is_spike": false
+    },
+    {
+      "time": 14.2,
+      "magnitude": 0.21105694444444445,
+      "is_spike": false
+    },
+    {
+      "time": 14.4,
+      "magnitude": 0.22463194444444443,
+      "is_spike": false
+    },
+    {
+      "time": 14.6,
+      "magnitude": 0.2744611111111111,
+      "is_spike": false
+    },
+    {
+      "time": 14.8,
+      "magnitude": 0.9318319444444444,
+      "is_spike": true
+    },
+    {
+      "time": 15.0,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 15.2,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 15.4,
+      "magnitude": 0.6211777777777777,
+      "is_spike": true
+    },
+    {
+      "time": 15.6,
+      "magnitude": 0.22748194444444444,
+      "is_spike": false
+    },
+    {
+      "time": 15.8,
+      "magnitude": 0.17932638888888888,
+      "is_spike": false
+    },
+    {
+      "time": 16.0,
+      "magnitude": 0.1719361111111111,
+      "is_spike": false
+    },
+    {
+      "time": 16.2,
+      "magnitude": 0.16679583333333334,
+      "is_spike": false
+    },
+    {
+      "time": 16.4,
+      "magnitude": 0.15765,
+      "is_spike": false
+    },
+    {
+      "time": 16.6,
+      "magnitude": 0.1855388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 16.8,
+      "magnitude": 0.15126805555555556,
+      "is_spike": false
+    },
+    {
+      "time": 17.0,
+      "magnitude": 0.13625833333333331,
+      "is_spike": false
+    },
+    {
+      "time": 17.2,
+      "magnitude": 0.13723611111111111,
+      "is_spike": false
+    },
+    {
+      "time": 17.4,
+      "magnitude": 0.09782638888888888,
+      "is_spike": false
+    },
+    {
+      "time": 17.6,
+      "magnitude": 0.10723472222222222,
+      "is_spike": false
+    },
+    {
+      "time": 17.8,
+      "magnitude": 0.11864861111111111,
+      "is_spike": false
+    },
+    {
+      "time": 18.0,
+      "magnitude": 0.15660416666666666,
+      "is_spike": false
+    },
+    {
+      "time": 18.2,
+      "magnitude": 0.15431666666666666,
+      "is_spike": false
+    },
+    {
+      "time": 18.4,
+      "magnitude": 0.10690833333333334,
+      "is_spike": false
+    },
+    {
+      "time": 18.6,
+      "magnitude": 0.1065625,
+      "is_spike": false
+    },
+    {
+      "time": 18.8,
+      "magnitude": 0.11319861111111111,
+      "is_spike": false
+    },
+    {
+      "time": 19.0,
+      "magnitude": 0.41744861111111115,
+      "is_spike": false
+    },
+    {
+      "time": 19.2,
+      "magnitude": 0.2071875,
+      "is_spike": false
+    },
+    {
+      "time": 19.4,
+      "magnitude": 0.39209722222222226,
+      "is_spike": false
+    },
+    {
+      "time": 19.6,
+      "magnitude": 0.4442236111111111,
+      "is_spike": false
+    },
+    {
+      "time": 19.8,
+      "magnitude": 0.34676111111111113,
+      "is_spike": false
+    },
+    {
+      "time": 20.0,
+      "magnitude": 0.31379999999999997,
+      "is_spike": false
+    },
+    {
+      "time": 20.2,
+      "magnitude": 0.2423736111111111,
+      "is_spike": false
+    },
+    {
+      "time": 20.4,
+      "magnitude": 0.10591944444444444,
+      "is_spike": false
+    },
+    {
+      "time": 20.6,
+      "magnitude": 0.17120277777777776,
+      "is_spike": false
+    },
+    {
+      "time": 20.8,
+      "magnitude": 0.20551111111111112,
+      "is_spike": false
+    },
+    {
+      "time": 21.0,
+      "magnitude": 0.22464027777777776,
+      "is_spike": false
+    },
+    {
+      "time": 21.2,
+      "magnitude": 0.21221944444444443,
+      "is_spike": false
+    },
+    {
+      "time": 21.4,
+      "magnitude": 0.2233361111111111,
+      "is_spike": false
+    },
+    {
+      "time": 21.6,
+      "magnitude": 0.1912611111111111,
+      "is_spike": false
+    },
+    {
+      "time": 21.8,
+      "magnitude": 0.18513472222222224,
+      "is_spike": false
+    },
+    {
+      "time": 22.0,
+      "magnitude": 0.1784111111111111,
+      "is_spike": false
+    },
+    {
+      "time": 22.2,
+      "magnitude": 0.19222638888888888,
+      "is_spike": false
+    },
+    {
+      "time": 22.4,
+      "magnitude": 0.20520833333333333,
+      "is_spike": false
+    },
+    {
+      "time": 22.6,
+      "magnitude": 0.4173013888888889,
+      "is_spike": false
+    },
+    {
+      "time": 22.8,
+      "magnitude": 0.058324999999999995,
+      "is_spike": false
+    },
+    {
+      "time": 23.0,
+      "magnitude": 0.15141388888888888,
+      "is_spike": false
+    },
+    {
+      "time": 23.2,
+      "magnitude": 0.2175875,
+      "is_spike": false
+    },
+    {
+      "time": 23.4,
+      "magnitude": 0.23725416666666668,
+      "is_spike": false
+    },
+    {
+      "time": 23.6,
+      "magnitude": 0.25826805555555554,
+      "is_spike": false
+    },
+    {
+      "time": 23.8,
+      "magnitude": 0.24591805555555557,
+      "is_spike": false
+    },
+    {
+      "time": 24.0,
+      "magnitude": 0.2190111111111111,
+      "is_spike": false
+    },
+    {
+      "time": 24.2,
+      "magnitude": 0.23978055555555555,
+      "is_spike": false
+    },
+    {
+      "time": 24.4,
+      "magnitude": 0.22071944444444444,
+      "is_spike": false
+    },
+    {
+      "time": 24.6,
+      "magnitude": 0.1793611111111111,
+      "is_spike": false
+    },
+    {
+      "time": 24.8,
+      "magnitude": 0.34988055555555553,
+      "is_spike": false
+    },
+    {
+      "time": 25.0,
+      "magnitude": 0.4776222222222222,
+      "is_spike": false
+    },
+    {
+      "time": 25.2,
+      "magnitude": 0.33672083333333336,
+      "is_spike": false
+    },
+    {
+      "time": 25.4,
+      "magnitude": 0.22024166666666667,
+      "is_spike": false
+    },
+    {
+      "time": 25.6,
+      "magnitude": 0.014477777777777779,
+      "is_spike": false
+    },
+    {
+      "time": 25.8,
+      "magnitude": 0.018497222222222224,
+      "is_spike": false
+    },
+    {
+      "time": 26.0,
+      "magnitude": 0.13374166666666668,
+      "is_spike": false
+    },
+    {
+      "time": 26.2,
+      "magnitude": 0.02285138888888889,
+      "is_spike": false
+    },
+    {
+      "time": 26.4,
+      "magnitude": 0.019352777777777778,
+      "is_spike": false
+    },
+    {
+      "time": 26.6,
+      "magnitude": 0.029793055555555555,
+      "is_spike": false
+    },
+    {
+      "time": 26.8,
+      "magnitude": 0.023661111111111112,
+      "is_spike": false
+    },
+    {
+      "time": 27.0,
+      "magnitude": 0.08385416666666666,
+      "is_spike": false
+    },
+    {
+      "time": 27.2,
+      "magnitude": 0.03028888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 27.4,
+      "magnitude": 0.03379722222222222,
+      "is_spike": false
+    },
+    {
+      "time": 27.6,
+      "magnitude": 0.031134722222222223,
+      "is_spike": false
+    },
+    {
+      "time": 27.8,
+      "magnitude": 0.02448888888888889,
+      "is_spike": false
+    },
+    {
+      "time": 28.0,
+      "magnitude": 0.035084722222222225,
+      "is_spike": false
+    },
+    {
+      "time": 28.2,
+      "magnitude": 0.13014583333333332,
+      "is_spike": false
+    },
+    {
+      "time": 28.4,
+      "magnitude": 0.10181111111111112,
+      "is_spike": false
+    },
+    {
+      "time": 28.6,
+      "magnitude": 0.04965138888888889,
+      "is_spike": false
+    },
+    {
+      "time": 28.8,
+      "magnitude": 0.02794027777777778,
+      "is_spike": false
+    },
+    {
+      "time": 29.0,
+      "magnitude": 0.04939305555555555,
+      "is_spike": false
+    },
+    {
+      "time": 29.2,
+      "magnitude": 0.029068055555555555,
+      "is_spike": false
+    },
+    {
+      "time": 29.4,
+      "magnitude": 0.022631944444444444,
+      "is_spike": false
+    },
+    {
+      "time": 29.6,
+      "magnitude": 0.026752777777777778,
+      "is_spike": false
+    },
+    {
+      "time": 29.8,
+      "magnitude": 0.03645972222222223,
+      "is_spike": false
+    },
+    {
+      "time": 30.0,
+      "magnitude": 0.04734027777777777,
+      "is_spike": false
+    },
+    {
+      "time": 30.2,
+      "magnitude": 0.028186111111111113,
+      "is_spike": false
+    },
+    {
+      "time": 30.4,
+      "magnitude": 0.014762500000000001,
+      "is_spike": false
+    },
+    {
+      "time": 30.6,
+      "magnitude": 0.08533194444444443,
+      "is_spike": false
+    },
+    {
+      "time": 30.8,
+      "magnitude": 0.015458333333333334,
+      "is_spike": false
+    },
+    {
+      "time": 31.0,
+      "magnitude": 0.020381944444444446,
+      "is_spike": false
+    },
+    {
+      "time": 31.2,
+      "magnitude": 0.0212125,
+      "is_spike": false
+    },
+    {
+      "time": 31.4,
+      "magnitude": 0.020505555555555555,
+      "is_spike": false
+    },
+    {
+      "time": 31.6,
+      "magnitude": 0.02276388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 31.8,
+      "magnitude": 0.15619305555555557,
+      "is_spike": false
+    },
+    {
+      "time": 32.0,
+      "magnitude": 0.29420277777777776,
+      "is_spike": false
+    },
+    {
+      "time": 32.2,
+      "magnitude": 0.24543333333333334,
+      "is_spike": false
+    },
+    {
+      "time": 32.4,
+      "magnitude": 0.16789166666666666,
+      "is_spike": false
+    },
+    {
+      "time": 32.6,
+      "magnitude": 0.12170972222222222,
+      "is_spike": false
+    },
+    {
+      "time": 32.8,
+      "magnitude": 0.09450138888888888,
+      "is_spike": false
+    },
+    {
+      "time": 33.0,
+      "magnitude": 0.09422083333333334,
+      "is_spike": false
+    },
+    {
+      "time": 33.2,
+      "magnitude": 0.21878333333333333,
+      "is_spike": false
+    },
+    {
+      "time": 33.4,
+      "magnitude": 0.5320236111111111,
+      "is_spike": true
+    },
+    {
+      "time": 33.6,
+      "magnitude": 0.5678486111111112,
+      "is_spike": true
+    },
+    {
+      "time": 33.8,
+      "magnitude": 0.6015902777777778,
+      "is_spike": true
+    },
+    {
+      "time": 34.0,
+      "magnitude": 0.6509833333333332,
+      "is_spike": true
+    },
+    {
+      "time": 34.2,
+      "magnitude": 0.5501208333333334,
+      "is_spike": true
+    },
+    {
+      "time": 34.4,
+      "magnitude": 0.32264027777777776,
+      "is_spike": false
+    },
+    {
+      "time": 34.6,
+      "magnitude": 0.16089305555555555,
+      "is_spike": false
+    },
+    {
+      "time": 34.8,
+      "magnitude": 0.16199305555555554,
+      "is_spike": false
+    },
+    {
+      "time": 35.0,
+      "magnitude": 0.2114736111111111,
+      "is_spike": false
+    },
+    {
+      "time": 35.2,
+      "magnitude": 0.06493472222222223,
+      "is_spike": false
+    },
+    {
+      "time": 35.4,
+      "magnitude": 0.030525000000000004,
+      "is_spike": false
+    },
+    {
+      "time": 35.6,
+      "magnitude": 0.03057638888888889,
+      "is_spike": false
+    },
+    {
+      "time": 35.8,
+      "magnitude": 0.48956666666666665,
+      "is_spike": false
+    },
+    {
+      "time": 36.0,
+      "magnitude": 0.5257666666666667,
+      "is_spike": true
+    },
+    {
+      "time": 36.2,
+      "magnitude": 0.03234583333333333,
+      "is_spike": false
+    },
+    {
+      "time": 36.4,
+      "magnitude": 0.07225972222222223,
+      "is_spike": false
+    },
+    {
+      "time": 36.6,
+      "magnitude": 0.11776666666666667,
+      "is_spike": false
+    },
+    {
+      "time": 36.8,
+      "magnitude": 0.12567916666666668,
+      "is_spike": false
+    }
+  ]
+}

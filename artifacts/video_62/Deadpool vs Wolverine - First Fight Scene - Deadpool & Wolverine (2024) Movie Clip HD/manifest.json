@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "video_id": "Deadpool vs Wolverine - First Fight Scene - Deadpool & Wolverine (2024) Movie Clip HD",
+  "artifacts_dir": "artifacts/video_62/Deadpool vs Wolverine - First Fight Scene - Deadpool & Wolverine (2024) Movie Clip HD",
+  "timeline_path": "artifacts/video_62/Deadpool vs Wolverine - First Fight Scene - Deadpool & Wolverine (2024) Movie Clip HD/timeline.json",
+  "concepts_path": "artifacts/video_62/Deadpool vs Wolverine - First Fight Scene - Deadpool & Wolverine (2024) Movie Clip HD/concepts.json",
+  "candidates_path": "artifacts/video_62/Deadpool vs Wolverine - First Fight Scene - Deadpool & Wolverine (2024) Movie Clip HD/candidates_scored.json",
+  "packages_path": "artifacts/video_62/Deadpool vs Wolverine - First Fight Scene - Deadpool & Wolverine (2024) Movie Clip HD/packages.json",
+  "render_dir": "renders/video_62/Deadpool vs Wolverine - First Fight Scene - Deadpool & Wolverine (2024) Movie Clip HD",
+  "clips_rendered": 3,
+  "packages_generated": 3,
+  "duration_seconds": 57.38,
+  "started_at": "2025-12-29T11:26:13.374670",
+  "completed_at": "2025-12-29T11:27:10.751195"
+}

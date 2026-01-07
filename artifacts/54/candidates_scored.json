@@ -1,0 +1,156 @@
+{
+  "video_id": 0,
+  "total_candidates": 3,
+  "scoring_formula": {
+    "hook": 0.28,
+    "payoff": 0.18,
+    "clarity": 0.14,
+    "visual_change": 0.14,
+    "emotion": 0.1,
+    "subtitle_readability": 0.08,
+    "visual_continuity": 0.08
+  },
+  "candidates": [
+    {
+      "candidate_id": "window_0019",
+      "start": 22.5,
+      "end": 67.5,
+      "duration": 45.0,
+      "source_type": "sliding_window",
+      "source_concept_id": null,
+      "transcript": "McIntosh knifing to the end zone Touchdown Georgia Just like that the Bulldogs bounce back Linebacker until a shift midseason Stroud harassed He escapes again and it's in Go to the end zone Caught Touchdown Harrison again Gotta carry that Milton makes a cut and bangs down near the goal line Touchdown He got in How about that answer by Georgia McIntosh is the deep setback and he's got the football and he's got a crease in the clear McIntosh one man to beat Touchdown Oh he stumbled",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 61,
+        "audio_energy": 0.2661424157951756,
+        "motion": 0.5233749999999999,
+        "word_count": 88,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "B",
+        "needs_broll": true,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "story"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.2,
+        "clarity": 0.8,
+        "visual_change": 0.7,
+        "emotion": 0.9,
+        "subtitle_readability": 1.0,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.496,
+      "rank": 1,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false
+    },
+    {
+      "candidate_id": "scene_7292",
+      "start": 89.4,
+      "end": 119.0,
+      "duration": 29.599999999999994,
+      "source_type": "scene_boundary",
+      "source_concept_id": null,
+      "transcript": "to the end zone Touchdown Ohio State as they reclaim the lead On third and two Play action flips wide open Ibuka Touchdown Ohio State What a start for the third quarter for the Buckeyes Ohio State getting a lead Got them out of their style of play fake Launch wide open Arian Smith left alone and Georgia strikes quickly",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 30,
+        "audio_energy": 0.26860393943245636,
+        "motion": 0.4847220544369873,
+        "word_count": 60,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "B",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "story"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.2,
+        "clarity": 0.8,
+        "visual_change": 0.7,
+        "emotion": 0.9,
+        "subtitle_readability": 1.0,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.496,
+      "rank": 2,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false
+    },
+    {
+      "candidate_id": "scene_0000",
+      "start": 0.0,
+      "end": 15.0,
+      "duration": 15.0,
+      "source_type": "scene_boundary",
+      "source_concept_id": null,
+      "transcript": "plenty of time for Stroud directing receivers flips it to the end zone Touchdown Marvin Harrison Jr making",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 31,
+        "audio_energy": 0.25009225308997757,
+        "motion": 0.5287477592592592,
+        "word_count": 18,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "B",
+        "needs_broll": true,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "story"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0,
+        "clarity": 0.8,
+        "visual_change": 0.7,
+        "emotion": 0.9,
+        "subtitle_readability": 0.5,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.42,
+      "rank": 3,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false
+    }
+  ]
+}

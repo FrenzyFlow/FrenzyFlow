@@ -1,0 +1,34 @@
+{
+  "video_id": 0,
+  "total_concepts": 2,
+  "concepts": [
+    {
+      "concept_id": "concept_001",
+      "start": 0.0,
+      "end": 34.34000015258789,
+      "concept_label": "intro",
+      "concept_summary": "I don't always hang out on Christmas Eve or New Year's with my la boo boo but wh...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_002",
+      "start": 34.34000015258789,
+      "end": 34.86000061035156,
+      "concept_label": "outro",
+      "concept_summary": "6 7 6 7...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.6,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    }
+  ]
+}

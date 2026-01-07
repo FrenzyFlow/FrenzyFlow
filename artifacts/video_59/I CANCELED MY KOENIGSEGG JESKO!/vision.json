@@ -1,0 +1,210 @@
+{
+  "video_id": "I CANCELED MY KOENIGSEGG JESKO!",
+  "total_segments": 25,
+  "frames_analyzed": 75,
+  "segment_scores": [
+    {
+      "start": 0.0,
+      "end": 30.869505333333333,
+      "visual_engagement": 0.8,
+      "visual_quality": 0.9,
+      "visual_dynamics": 0.7,
+      "visual_notes": "The speaker is animated with good energy and uses hand gestures. The setting is well-lit and professional, featuring luxury cars. There is some visual variety with scene changes to car images."
+    },
+    {
+      "start": 30.869505333333333,
+      "end": 61.739010666666665,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.9,
+      "visual_notes": "The frames show high-quality visuals of cars with dynamic motion. The energy is primarily from the car action rather than a speaker. The lighting and composition are professional, with engaging motion and on-screen graphics enhancing the dynamic appeal."
+    },
+    {
+      "start": 61.739010666666665,
+      "end": 92.608516,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.9,
+      "visual_notes": "The video features high-energy car visuals, a well-lit and professional setting, and dynamic scene changes with engaging graphics."
+    },
+    {
+      "start": 92.608516,
+      "end": 123.47802133333333,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker shows moderate energy with some hand gestures and eye contact. The video is well-lit and professionally composed, featuring a visually appealing background with luxury cars. There are some scene changes and on-screen graphics, but overall motion is limited."
+    },
+    {
+      "start": 123.47802133333333,
+      "end": 154.34752666666665,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.9,
+      "visual_notes": "The video frames show a vibrant and visually appealing car configurator interface with dynamic scene changes and interactive elements. The speaker's presence is partially visible, suggesting moderate engagement. The production quality is high with good lighting and composition, and the dynamic visuals enhance viewer interest."
+    },
+    {
+      "start": 154.34752666666665,
+      "end": 185.217032,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.7,
+      "visual_notes": "The speaker shows moderate energy with some hand gestures. The setting is well-lit and professional, featuring luxury cars. There are some scene changes and on-screen graphics, adding visual variety."
+    },
+    {
+      "start": 185.217032,
+      "end": 216.08653733333333,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker's presence is moderate with some hand gestures and interaction with the screen. Lighting and composition are decent but could be more dynamic. The visuals are somewhat static with limited scene changes."
+    },
+    {
+      "start": 216.08653733333333,
+      "end": 246.95604266666666,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker's presence is low-energy with minimal facial expressions and gestures. The video is well-lit with good composition, but lacks dynamic movement and variety."
+    },
+    {
+      "start": 246.95604266666666,
+      "end": 277.82554799999997,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows moderate energy with some hand gestures. Lighting is decent, but the background is static. Limited motion and scene variety."
+    },
+    {
+      "start": 277.82554799999997,
+      "end": 308.6950533333333,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.6,
+      "visual_notes": "Speaker is seated and not very animated. Lighting and composition are decent, but not highly professional. Some movement and scene changes with car visuals, but overall static."
+    },
+    {
+      "start": 308.6950533333333,
+      "end": 339.56455866666664,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.5,
+      "visual_notes": "Speaker shows moderate energy with some hand gestures. Lighting and framing are good, with a clean background featuring cars. Limited scene changes and static shots."
+    },
+    {
+      "start": 339.56455866666664,
+      "end": 370.434064,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker is animated with good hand gestures and energy. The setting is well-lit with high production value. However, the visual dynamics are limited with few scene changes."
+    },
+    {
+      "start": 370.434064,
+      "end": 401.3035693333333,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker shows moderate energy with some hand gestures. The setting is well-lit with a professional appearance, featuring luxury cars. There is some movement and a screen share, but limited scene changes."
+    },
+    {
+      "start": 401.3035693333333,
+      "end": 432.17307466666665,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker is present with moderate energy and some hand gestures. Lighting is adequate, and the framing includes both the speaker and the car design interface. There is some movement and scene changes, but the visuals are mostly static with minimal on-screen graphics."
+    },
+    {
+      "start": 432.17307466666665,
+      "end": 463.04258,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "Speaker shows moderate energy with some gestures. Lighting is good, but the setting is static with minimal scene changes."
+    },
+    {
+      "start": 463.04258,
+      "end": 493.9120853333333,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows moderate energy with some hand gestures. The video has decent lighting and composition, but the background is static. There are some on-screen graphics, but limited scene changes."
+    },
+    {
+      "start": 493.9120853333333,
+      "end": 524.7815906666666,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.6,
+      "visual_notes": "Speaker is seated with minimal movement, low energy. Lighting and framing are decent, but background is static. Some screen changes and visual elements present."
+    },
+    {
+      "start": 524.7815906666666,
+      "end": 555.6510959999999,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker shows moderate energy with some hand gestures. The setting is well-lit and professional, featuring luxury cars. There are some scene changes between the speaker and car visuals, but limited on-screen graphics."
+    },
+    {
+      "start": 555.6510959999999,
+      "end": 586.5206013333333,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows moderate energy with some hand gestures. Lighting and composition are decent, but the scene is mostly static with limited movement and variety."
+    },
+    {
+      "start": 586.5206013333333,
+      "end": 617.3901066666666,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows moderate energy with some hand gestures. The lighting is decent, and the setting is visually appealing with luxury cars. However, the video lacks dynamic scene changes or visual effects."
+    },
+    {
+      "start": 617.3901066666666,
+      "end": 648.259612,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.9,
+      "visual_notes": "The video features a dynamic car configurator with engaging visuals and enthusiastic commentary. The speaker's energy is moderate, with some gestures and interaction with the camera. The lighting and composition are professional, and the video includes various scene changes and graphics, enhancing visual interest."
+    },
+    {
+      "start": 648.259612,
+      "end": 679.1291173333333,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker shows moderate energy with some hand gestures. The setting is well-lit and professionally composed, featuring luxury cars. There is limited motion and variety, with static shots and minimal scene changes."
+    },
+    {
+      "start": 679.1291173333333,
+      "end": 709.9986226666666,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.6,
+      "visual_notes": "Engaging speaker with good energy and gestures. Well-lit and professional setting with high-quality visuals. Limited scene changes but effective use of car visuals."
+    },
+    {
+      "start": 709.9986226666666,
+      "end": 740.868128,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows moderate energy with some hand gestures. The lighting and composition are professional, but the scene lacks dynamic changes or graphics."
+    },
+    {
+      "start": 740.868128,
+      "end": 771.7376333333333,
+      "visual_engagement": 0.5,
+      "visual_quality": 0.5,
+      "visual_dynamics": 0.5,
+      "visual_notes": "Analysis failed: Expecting value: line 1 column 1 (char 0)"
+    }
+  ],
+  "overall_visual_engagement": 0.6239999999999998,
+  "overall_visual_quality": 0.752,
+  "overall_visual_dynamics": 0.612
+}

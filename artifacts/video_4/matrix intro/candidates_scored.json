@@ -1,0 +1,194 @@
+{
+  "video_id": 0,
+  "total_candidates": 3,
+  "scoring_formula": {
+    "hook": 0.28,
+    "payoff": 0.18,
+    "clarity": 0.14,
+    "visual_change": 0.14,
+    "emotion": 0.1,
+    "subtitle_readability": 0.08,
+    "visual_continuity": 0.08
+  },
+  "candidates": [
+    {
+      "candidate_id": "signal_0194",
+      "start": 82.0,
+      "end": 127.0,
+      "duration": 45.0,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "P ol ice Police Hands in your head Do it Do it now",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 22,
+        "audio_energy": 0.1313815984725552,
+        "motion": 0.2233370123456789,
+        "word_count": 13,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 1.0,
+        "clarity": 1.0,
+        "visual_change": 0.503,
+        "emotion": 0.5,
+        "subtitle_readability": 0.5,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.5604,
+      "rank": 1,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 0.0,
+        "energy_score": 13.1,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 9.6,
+        "caption_sync_passed": true,
+        "quality_grade": "B"
+      },
+      "rank_explanation": "Top factors: Payoff (100%), Clarity (100%)"
+    },
+    {
+      "candidate_id": "signal_0000",
+      "start": 4.004,
+      "end": 29.979999542236328,
+      "duration": 25.97599954223633,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "\u4e5f \u8acb \u5225 \u5fd8 \u4e86 \u5206\u4eab \u51fa\u53bb \u4e26 \u6309 \u4e00\u500b \u8b9a \u54e6 \u4e26 \u4e14 \u8a18\u5f97 \u8a02\u95b1 \u6211\u5011\u7684 \u983b\u9053 \u624d \u80fd \u6536 \u5230 \u6700 \u65b0 \u6d88 \u606f \u5594",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 18,
+        "audio_energy": 0.12097074681662877,
+        "motion": 0.27241611111111097,
+        "word_count": 27,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "tiktok",
+        "emotion": "calm",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 1.0,
+        "clarity": 1.0,
+        "visual_change": 0.464,
+        "emotion": 0.5,
+        "subtitle_readability": 0.5,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.555,
+      "rank": 2,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 0.0,
+        "energy_score": 12.1,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 34.6,
+        "caption_sync_passed": true,
+        "quality_grade": "B"
+      },
+      "rank_explanation": "Top factors: Payoff (100%), Clarity (100%)"
+    },
+    {
+      "candidate_id": "concept_var_0000",
+      "start": 55.2400016784668,
+      "end": 75.2400016784668,
+      "duration": 20.0,
+      "source_type": "concept_boundary",
+      "source_concept_id": "concept_002",
+      "transcript": "\u5b57 \u5e55 \u7531 Am ara org \u793e \u7fa4 \u63d0 \u4f9b You like him don t you You like watching him Don t be ridiculous We re gonna kill him You understand that M orp heus believes he is the one Do you It doesn t matter what I believe You don t do you Did you hear that He ar",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.027036695644754104,
+        "motion": 0.2599494583333333,
+        "word_count": 60,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "tiktok",
+        "emotion": "angry",
+        "content_type": "reaction"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 1.0,
+        "visual_change": 0.219,
+        "emotion": 0.7,
+        "subtitle_readability": 0.7,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.3767,
+      "rank": 3,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Crystal clear audio"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 0.0,
+        "energy_score": 2.7,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 100.0,
+        "caption_sync_passed": true,
+        "quality_grade": "C"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Emotion (70%)"
+    }
+  ]
+}

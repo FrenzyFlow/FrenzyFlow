@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "video_id": "10",
+  "artifacts_dir": "artifacts/10",
+  "timeline_path": "artifacts/10/timeline.json",
+  "concepts_path": "artifacts/10/concepts.json",
+  "candidates_path": "artifacts/10/candidates_scored.json",
+  "packages_path": "artifacts/10/packages.json",
+  "render_dir": "clips/10",
+  "clips_rendered": 0,
+  "packages_generated": 2,
+  "duration_seconds": 9.77,
+  "started_at": "2025-12-16T22:58:01.286782",
+  "completed_at": "2025-12-16T22:58:11.061125"
+}

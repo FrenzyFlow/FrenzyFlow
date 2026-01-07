@@ -1,0 +1,1022 @@
+{
+  "video_id": 0,
+  "duration": 15.02,
+  "words": [
+    {
+      "start": 0.0,
+      "end": 0.5400000214576721,
+      "word": "L",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 0.5400000214576721,
+      "end": 0.800000011920929,
+      "word": "unico",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 0.800000011920929,
+      "end": 1.0800000429153442,
+      "word": "limite",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 1.0800000429153442,
+      "end": 1.399999976158142,
+      "word": "\u00e8",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 1.399999976158142,
+      "end": 1.399999976158142,
+      "word": "quanto",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 1.399999976158142,
+      "end": 1.7200000286102295,
+      "word": "riusciranno",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 1.7200000286102295,
+      "end": 1.940000057220459,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 1.940000057220459,
+      "end": 2.4000000953674316,
+      "word": "sopravvivere",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 2.819999933242798,
+      "end": 2.9200000762939453,
+      "word": "Quindi",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 3.059999942779541,
+      "end": 3.619999885559082,
+      "word": "teoricamente",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 3.8399999141693115,
+      "end": 4.139999866485596,
+      "word": "potrebbero",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 4.139999866485596,
+      "end": 4.420000076293945,
+      "word": "vincere",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 4.420000076293945,
+      "end": 4.760000228881836,
+      "word": "soldi",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 4.760000228881836,
+      "end": 5.460000038146973,
+      "word": "illimitati",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 6.340000152587891,
+      "end": 6.360000133514404,
+      "word": "Se",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 6.360000133514404,
+      "end": 6.619999885559082,
+      "word": "restiamo",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 6.619999885559082,
+      "end": 6.820000171661377,
+      "word": "qui",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 6.900000095367432,
+      "end": 7.28000020980835,
+      "word": "diventeremo",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 7.28000020980835,
+      "end": 8.199999809265137,
+      "word": "multimilionari",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 8.800000190734863,
+      "end": 8.880000114440918,
+      "word": "Dobbiamo",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 8.880000114440918,
+      "end": 9.5,
+      "word": "campeggiare",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 9.720000267028809,
+      "end": 9.880000114440918,
+      "word": "accendere",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 9.880000114440918,
+      "end": 10.119999885559082,
+      "word": "un",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 10.119999885559082,
+      "end": 10.239999771118164,
+      "word": "fuoco",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 10.239999771118164,
+      "end": 10.4399995803833,
+      "word": "e",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 10.4399995803833,
+      "end": 10.699999809265137,
+      "word": "superare",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 10.699999809265137,
+      "end": 11.0,
+      "word": "la",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 11.0,
+      "end": 11.079999923706055,
+      "word": "notte",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 11.319999694824219,
+      "end": 11.420000076293945,
+      "word": "Credo",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 11.420000076293945,
+      "end": 11.5600004196167,
+      "word": "che",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 11.5600004196167,
+      "end": 11.800000190734863,
+      "word": "dovremmo",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 11.800000190734863,
+      "end": 12.220000267028809,
+      "word": "accamparci",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 12.220000267028809,
+      "end": 12.399999618530273,
+      "word": "qui",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 12.779999732971191,
+      "end": 12.819999694824219,
+      "word": "Hanno",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 12.819999694824219,
+      "end": 13.180000305175781,
+      "word": "passato",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 13.180000305175781,
+      "end": 13.460000038146973,
+      "word": "il",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 13.460000038146973,
+      "end": 13.520000457763672,
+      "word": "resto",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 13.520000457763672,
+      "end": 13.779999732971191,
+      "word": "del",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 13.779999732971191,
+      "end": 13.9399995803833,
+      "word": "giorno",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 13.9399995803833,
+      "end": 14.180000305175781,
+      "word": "a",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 14.180000305175781,
+      "end": 14.5,
+      "word": "raccogliere",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 14.5,
+      "end": 14.819999694824219,
+      "word": "la",
+      "confidence": 1.0,
+      "speaker_id": null
+    },
+    {
+      "start": 14.819999694824219,
+      "end": 14.899999618530273,
+      "word": "legna",
+      "confidence": 1.0,
+      "speaker_id": null
+    }
+  ],
+  "speakers": [
+    {
+      "start": 0.0,
+      "end": 14.899999618530273,
+      "speaker_id": "SPEAKER_0",
+      "confidence": 0.7
+    }
+  ],
+  "scenes": [
+    {
+      "time": 1.502,
+      "confidence": 0.44808611111111113,
+      "scene_type": "cut"
+    },
+    {
+      "time": 1.668,
+      "confidence": 0.6639104166666666,
+      "scene_type": "cut"
+    },
+    {
+      "time": 1.835,
+      "confidence": 0.31446805555555557,
+      "scene_type": "cut"
+    },
+    {
+      "time": 2.002,
+      "confidence": 0.5141145833333334,
+      "scene_type": "cut"
+    },
+    {
+      "time": 2.669,
+      "confidence": 0.8477951388888889,
+      "scene_type": "cut"
+    },
+    {
+      "time": 2.836,
+      "confidence": 1.0,
+      "scene_type": "cut"
+    },
+    {
+      "time": 3.337,
+      "confidence": 1.0,
+      "scene_type": "cut"
+    },
+    {
+      "time": 3.504,
+      "confidence": 0.4606375,
+      "scene_type": "cut"
+    },
+    {
+      "time": 3.67,
+      "confidence": 0.38642916666666666,
+      "scene_type": "cut"
+    },
+    {
+      "time": 3.837,
+      "confidence": 0.33918611111111113,
+      "scene_type": "cut"
+    },
+    {
+      "time": 5.506,
+      "confidence": 0.5138319444444445,
+      "scene_type": "cut"
+    },
+    {
+      "time": 5.672,
+      "confidence": 0.391025,
+      "scene_type": "cut"
+    },
+    {
+      "time": 5.839,
+      "confidence": 0.4100451388888889,
+      "scene_type": "cut"
+    },
+    {
+      "time": 6.006,
+      "confidence": 0.3772076388888889,
+      "scene_type": "cut"
+    },
+    {
+      "time": 6.173,
+      "confidence": 0.37657222222222225,
+      "scene_type": "cut"
+    },
+    {
+      "time": 6.34,
+      "confidence": 0.37981180555555555,
+      "scene_type": "cut"
+    },
+    {
+      "time": 6.506,
+      "confidence": 0.38576458333333336,
+      "scene_type": "cut"
+    },
+    {
+      "time": 6.673,
+      "confidence": 0.37584375000000003,
+      "scene_type": "cut"
+    },
+    {
+      "time": 6.84,
+      "confidence": 0.38761111111111113,
+      "scene_type": "cut"
+    },
+    {
+      "time": 7.007,
+      "confidence": 0.3959506944444445,
+      "scene_type": "cut"
+    },
+    {
+      "time": 7.174,
+      "confidence": 0.38803194444444444,
+      "scene_type": "cut"
+    },
+    {
+      "time": 7.341,
+      "confidence": 0.39393124999999996,
+      "scene_type": "cut"
+    },
+    {
+      "time": 7.508,
+      "confidence": 0.39273402777777777,
+      "scene_type": "cut"
+    },
+    {
+      "time": 7.674,
+      "confidence": 0.3908847222222222,
+      "scene_type": "cut"
+    },
+    {
+      "time": 7.841,
+      "confidence": 0.37243402777777773,
+      "scene_type": "cut"
+    },
+    {
+      "time": 8.008,
+      "confidence": 0.3687729166666667,
+      "scene_type": "cut"
+    },
+    {
+      "time": 8.175,
+      "confidence": 0.3724680555555555,
+      "scene_type": "cut"
+    },
+    {
+      "time": 8.342,
+      "confidence": 0.3714472222222222,
+      "scene_type": "cut"
+    },
+    {
+      "time": 8.508,
+      "confidence": 0.3589881944444444,
+      "scene_type": "cut"
+    },
+    {
+      "time": 8.675,
+      "confidence": 0.656751388888889,
+      "scene_type": "cut"
+    },
+    {
+      "time": 11.178,
+      "confidence": 0.5736097222222223,
+      "scene_type": "cut"
+    },
+    {
+      "time": 11.345,
+      "confidence": 0.3122993055555556,
+      "scene_type": "cut"
+    },
+    {
+      "time": 11.511,
+      "confidence": 0.3000097222222222,
+      "scene_type": "cut"
+    },
+    {
+      "time": 13.18,
+      "confidence": 0.46334444444444445,
+      "scene_type": "cut"
+    },
+    {
+      "time": 13.68,
+      "confidence": 0.32848819444444444,
+      "scene_type": "cut"
+    }
+  ],
+  "ocr_events": [],
+  "audio_energy": [
+    {
+      "time": 0.0,
+      "energy": 0.10054558758966005,
+      "is_spike": false
+    },
+    {
+      "time": 0.5,
+      "energy": 0.5540582105045462,
+      "is_spike": true
+    },
+    {
+      "time": 1.0,
+      "energy": 0.46543829713104834,
+      "is_spike": false
+    },
+    {
+      "time": 1.5,
+      "energy": 0.42855649499657567,
+      "is_spike": false
+    },
+    {
+      "time": 2.0,
+      "energy": 0.28548411376335814,
+      "is_spike": false
+    },
+    {
+      "time": 2.5,
+      "energy": 0.4575536823860125,
+      "is_spike": false
+    },
+    {
+      "time": 3.0,
+      "energy": 0.5421542844926618,
+      "is_spike": true
+    },
+    {
+      "time": 3.5,
+      "energy": 0.456752476033245,
+      "is_spike": false
+    },
+    {
+      "time": 4.0,
+      "energy": 0.4626116811592635,
+      "is_spike": false
+    },
+    {
+      "time": 4.5,
+      "energy": 0.44251927519459533,
+      "is_spike": false
+    },
+    {
+      "time": 5.0,
+      "energy": 0.44370847683332576,
+      "is_spike": false
+    },
+    {
+      "time": 5.5,
+      "energy": 0.22977160567615834,
+      "is_spike": false
+    },
+    {
+      "time": 6.0,
+      "energy": 0.3243593877495301,
+      "is_spike": false
+    },
+    {
+      "time": 6.5,
+      "energy": 0.4675610012487676,
+      "is_spike": false
+    },
+    {
+      "time": 7.0,
+      "energy": 0.4876271486122876,
+      "is_spike": false
+    },
+    {
+      "time": 7.5,
+      "energy": 0.37004174695566444,
+      "is_spike": false
+    },
+    {
+      "time": 8.0,
+      "energy": 0.12471064932474692,
+      "is_spike": false
+    },
+    {
+      "time": 8.5,
+      "energy": 0.3561818097755695,
+      "is_spike": false
+    },
+    {
+      "time": 9.0,
+      "energy": 0.3622382764200244,
+      "is_spike": false
+    },
+    {
+      "time": 9.5,
+      "energy": 0.3955412049063283,
+      "is_spike": false
+    },
+    {
+      "time": 10.0,
+      "energy": 0.301571039626238,
+      "is_spike": false
+    },
+    {
+      "time": 10.5,
+      "energy": 0.3423018673955782,
+      "is_spike": false
+    },
+    {
+      "time": 11.0,
+      "energy": 0.3304471034257979,
+      "is_spike": false
+    },
+    {
+      "time": 11.5,
+      "energy": 0.47928276417997756,
+      "is_spike": false
+    },
+    {
+      "time": 12.0,
+      "energy": 0.3894336420784676,
+      "is_spike": false
+    },
+    {
+      "time": 12.5,
+      "energy": 0.47464655323461474,
+      "is_spike": false
+    },
+    {
+      "time": 13.0,
+      "energy": 0.586188771845299,
+      "is_spike": true
+    },
+    {
+      "time": 13.5,
+      "energy": 0.5578114500617569,
+      "is_spike": true
+    },
+    {
+      "time": 14.0,
+      "energy": 0.5335471152836457,
+      "is_spike": true
+    },
+    {
+      "time": 14.5,
+      "energy": 0.5342512489620403,
+      "is_spike": true
+    },
+    {
+      "time": 15.0,
+      "energy": 0.06768622459555564,
+      "is_spike": false
+    }
+  ],
+  "motion_stats": [
+    {
+      "time": 0.2,
+      "magnitude": 0.46482500000000004,
+      "is_spike": false
+    },
+    {
+      "time": 0.4,
+      "magnitude": 0.49341250000000003,
+      "is_spike": false
+    },
+    {
+      "time": 0.601,
+      "magnitude": 0.5559208333333333,
+      "is_spike": true
+    },
+    {
+      "time": 0.801,
+      "magnitude": 0.49993055555555554,
+      "is_spike": false
+    },
+    {
+      "time": 1.001,
+      "magnitude": 0.5132013888888889,
+      "is_spike": true
+    },
+    {
+      "time": 1.201,
+      "magnitude": 0.5434347222222222,
+      "is_spike": true
+    },
+    {
+      "time": 1.401,
+      "magnitude": 0.6467930555555556,
+      "is_spike": true
+    },
+    {
+      "time": 1.602,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 1.802,
+      "magnitude": 0.7318833333333333,
+      "is_spike": true
+    },
+    {
+      "time": 2.002,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 2.202,
+      "magnitude": 0.48559444444444444,
+      "is_spike": false
+    },
+    {
+      "time": 2.402,
+      "magnitude": 0.4810652777777778,
+      "is_spike": false
+    },
+    {
+      "time": 2.603,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 2.803,
+      "magnitude": 0.7673666666666666,
+      "is_spike": true
+    },
+    {
+      "time": 3.003,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 3.203,
+      "magnitude": 0.38905833333333334,
+      "is_spike": false
+    },
+    {
+      "time": 3.403,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 3.604,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 3.804,
+      "magnitude": 0.719348611111111,
+      "is_spike": true
+    },
+    {
+      "time": 4.004,
+      "magnitude": 0.646926388888889,
+      "is_spike": true
+    },
+    {
+      "time": 4.204,
+      "magnitude": 0.48962777777777783,
+      "is_spike": false
+    },
+    {
+      "time": 4.404,
+      "magnitude": 0.46785,
+      "is_spike": false
+    },
+    {
+      "time": 4.605,
+      "magnitude": 0.3881819444444444,
+      "is_spike": false
+    },
+    {
+      "time": 4.805,
+      "magnitude": 0.35949444444444445,
+      "is_spike": false
+    },
+    {
+      "time": 5.005,
+      "magnitude": 0.3216444444444444,
+      "is_spike": false
+    },
+    {
+      "time": 5.205,
+      "magnitude": 0.2879763888888889,
+      "is_spike": false
+    },
+    {
+      "time": 5.405,
+      "magnitude": 0.22276944444444446,
+      "is_spike": false
+    },
+    {
+      "time": 5.606,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 5.806,
+      "magnitude": 0.8308083333333333,
+      "is_spike": true
+    },
+    {
+      "time": 6.006,
+      "magnitude": 0.8096111111111111,
+      "is_spike": true
+    },
+    {
+      "time": 6.206,
+      "magnitude": 0.7699194444444444,
+      "is_spike": true
+    },
+    {
+      "time": 6.406,
+      "magnitude": 0.7808652777777777,
+      "is_spike": true
+    },
+    {
+      "time": 6.607,
+      "magnitude": 0.8042402777777778,
+      "is_spike": true
+    },
+    {
+      "time": 6.807,
+      "magnitude": 0.7797763888888889,
+      "is_spike": true
+    },
+    {
+      "time": 7.007,
+      "magnitude": 0.8106708333333333,
+      "is_spike": true
+    },
+    {
+      "time": 7.207,
+      "magnitude": 0.8032555555555555,
+      "is_spike": true
+    },
+    {
+      "time": 7.407,
+      "magnitude": 0.8191527777777777,
+      "is_spike": true
+    },
+    {
+      "time": 7.608,
+      "magnitude": 0.8064374999999999,
+      "is_spike": true
+    },
+    {
+      "time": 7.808,
+      "magnitude": 0.7825569444444445,
+      "is_spike": true
+    },
+    {
+      "time": 8.008,
+      "magnitude": 0.7676388888888889,
+      "is_spike": true
+    },
+    {
+      "time": 8.208,
+      "magnitude": 0.7580069444444445,
+      "is_spike": true
+    },
+    {
+      "time": 8.408,
+      "magnitude": 0.7577805555555556,
+      "is_spike": true
+    },
+    {
+      "time": 8.609,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 8.809,
+      "magnitude": 0.6224722222222222,
+      "is_spike": true
+    },
+    {
+      "time": 9.009,
+      "magnitude": 0.5515611111111111,
+      "is_spike": true
+    },
+    {
+      "time": 9.209,
+      "magnitude": 0.4861638888888889,
+      "is_spike": false
+    },
+    {
+      "time": 9.409,
+      "magnitude": 0.3823305555555555,
+      "is_spike": false
+    },
+    {
+      "time": 9.61,
+      "magnitude": 0.20476527777777778,
+      "is_spike": false
+    },
+    {
+      "time": 9.81,
+      "magnitude": 0.23071527777777778,
+      "is_spike": false
+    },
+    {
+      "time": 10.01,
+      "magnitude": 0.1393361111111111,
+      "is_spike": false
+    },
+    {
+      "time": 10.21,
+      "magnitude": 0.44814444444444446,
+      "is_spike": false
+    },
+    {
+      "time": 10.41,
+      "magnitude": 0.4431736111111111,
+      "is_spike": false
+    },
+    {
+      "time": 10.611,
+      "magnitude": 0.3787305555555555,
+      "is_spike": false
+    },
+    {
+      "time": 10.811,
+      "magnitude": 0.39924444444444446,
+      "is_spike": false
+    },
+    {
+      "time": 11.011,
+      "magnitude": 0.1303777777777778,
+      "is_spike": false
+    },
+    {
+      "time": 11.211,
+      "magnitude": 1.0,
+      "is_spike": true
+    },
+    {
+      "time": 11.411,
+      "magnitude": 0.6612569444444445,
+      "is_spike": true
+    },
+    {
+      "time": 11.612,
+      "magnitude": 0.5903791666666667,
+      "is_spike": true
+    },
+    {
+      "time": 11.812,
+      "magnitude": 0.519625,
+      "is_spike": true
+    },
+    {
+      "time": 12.012,
+      "magnitude": 0.40799166666666664,
+      "is_spike": false
+    },
+    {
+      "time": 12.212,
+      "magnitude": 0.2763333333333333,
+      "is_spike": false
+    },
+    {
+      "time": 12.412,
+      "magnitude": 0.22753611111111113,
+      "is_spike": false
+    },
+    {
+      "time": 12.613,
+      "magnitude": 0.18802083333333333,
+      "is_spike": false
+    },
+    {
+      "time": 12.813,
+      "magnitude": 0.16189583333333335,
+      "is_spike": false
+    },
+    {
+      "time": 13.013,
+      "magnitude": 0.12433194444444444,
+      "is_spike": false
+    },
+    {
+      "time": 13.213,
+      "magnitude": 0.9272430555555556,
+      "is_spike": true
+    },
+    {
+      "time": 13.413,
+      "magnitude": 0.410625,
+      "is_spike": false
+    },
+    {
+      "time": 13.614,
+      "magnitude": 0.6533277777777777,
+      "is_spike": true
+    },
+    {
+      "time": 13.814,
+      "magnitude": 0.2972916666666667,
+      "is_spike": false
+    },
+    {
+      "time": 14.014,
+      "magnitude": 0.3277388888888889,
+      "is_spike": false
+    },
+    {
+      "time": 14.214,
+      "magnitude": 0.38692777777777776,
+      "is_spike": false
+    },
+    {
+      "time": 14.414,
+      "magnitude": 0.37711111111111106,
+      "is_spike": false
+    },
+    {
+      "time": 14.615,
+      "magnitude": 0.3900236111111111,
+      "is_spike": false
+    },
+    {
+      "time": 14.815,
+      "magnitude": 0.3913708333333334,
+      "is_spike": false
+    }
+  ]
+}

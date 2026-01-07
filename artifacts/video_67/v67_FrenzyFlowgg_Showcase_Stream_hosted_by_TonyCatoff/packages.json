@@ -1,0 +1,444 @@
+{
+  "packages": [
+    {
+      "candidate_id": "window_0327",
+      "rank": 1,
+      "start": 1260.0,
+      "end": 1305.0,
+      "duration": 45.0,
+      "final_score": 0.8681,
+      "platform": "shorts",
+      "title": "Discover the Exciting World of Frenzy Tokenomics!",
+      "description": "Dive into the unique utility of the Frenzy token in this exciting tutorial. Learn why it's capturing the crypto community's attention with its innovative approach.",
+      "hook_text": "Unlock Frenzy Token Secrets!",
+      "hashtags": [
+        "crypto",
+        "tokenomics",
+        "FrenzyToken"
+      ],
+      "lower_third": "Frenzy Token Insights",
+      "broll_prompts": [],
+      "cta": "Like and share for more crypto tips!"
+    },
+    {
+      "candidate_id": "signal_1270",
+      "rank": 2,
+      "start": 903.5,
+      "end": 963.5,
+      "duration": 60.0,
+      "final_score": 0.793,
+      "platform": "youtube",
+      "title": "Unlock New Possibilities: AI Voice Features & Tools Tutorial",
+      "description": "Discover the power of AI with our detailed tutorial on AI voice features. Learn how to select and test pre-determined voices for your projects, making your content stand out effortlessly.",
+      "hook_text": "Explore AI Voice Magic Now!",
+      "hashtags": [
+        "AI",
+        "VoiceTech",
+        "Tutorial",
+        "Innovation",
+        "CreativeTools"
+      ],
+      "lower_third": "AI Voice Features",
+      "broll_prompts": [],
+      "cta": "Subscribe for More Tutorials!"
+    },
+    {
+      "candidate_id": "window_0300",
+      "rank": 3,
+      "start": 652.5,
+      "end": 697.5,
+      "duration": 45.0,
+      "final_score": 0.7906,
+      "platform": "shorts",
+      "title": "Easily Download & Spin Up Your YouTube Videos!",
+      "description": "Discover how to effortlessly download and repurpose your YouTube videos without losing quality. Learn tips for content creation and management.",
+      "hook_text": "Download without losing quality!",
+      "hashtags": [
+        "YouTubeTips",
+        "ContentCreation",
+        "VideoDownload"
+      ],
+      "lower_third": "Video Download Tips",
+      "broll_prompts": [],
+      "cta": "Follow for more content tips!"
+    },
+    {
+      "candidate_id": "signal_0137",
+      "rank": 4,
+      "start": 90.0,
+      "end": 146.89999389648438,
+      "duration": 56.899993896484375,
+      "final_score": 0.7788,
+      "platform": "shorts",
+      "title": "Building Solana Products Fast with Venture Studios",
+      "description": "Discover how to build a Solana-based product quickly and effectively with Venture Studios. Learn from the founder and lead developer about creating community-driven solutions.",
+      "hook_text": "Build Fast, Build Good!",
+      "hashtags": [
+        "Solana",
+        "VentureStudios",
+        "TechTutorial"
+      ],
+      "lower_third": "Frenzy Flow - Lead Developer",
+      "broll_prompts": [],
+      "cta": "Follow for more tech insights!"
+    },
+    {
+      "candidate_id": "signal_2088",
+      "rank": 5,
+      "start": 1430.5,
+      "end": 1475.5,
+      "duration": 45.0,
+      "final_score": 0.7577,
+      "platform": "shorts",
+      "title": "Boost Engagement with Effective Sponsorship Campaigns",
+      "description": "Discover how to enhance your content strategy with sponsorships and UGC. Learn how to leverage KPIs and drive traffic with content partnerships.",
+      "hook_text": "Level Up Your Content Strategy!",
+      "hashtags": [
+        "ContentMarketing",
+        "SponsorshipTips",
+        "UGC"
+      ],
+      "lower_third": "Content Strategy Insights",
+      "broll_prompts": [],
+      "cta": "Follow for more marketing tips!"
+    },
+    {
+      "candidate_id": "signal_0334",
+      "rank": 6,
+      "start": 258.7200012207031,
+      "end": 318.7200012207031,
+      "duration": 60.0,
+      "final_score": 0.6836,
+      "platform": "youtube",
+      "title": "Unlocking Free Content Storage & Web3 Benefits in 60 Seconds",
+      "description": "Discover how to securely store your content for free and utilize Web3 advantages without a paid service. This tutorial reveals how to re-up credits monthly and create content effortlessly.",
+      "hook_text": "Keep Your Content Forever!",
+      "hashtags": [
+        "ContentCreation",
+        "Web3",
+        "FreeStorage",
+        "DigitalFreedom",
+        "Tutorial"
+      ],
+      "lower_third": "Content Storage Tips",
+      "broll_prompts": [],
+      "cta": "Like & Subscribe for More Tips!"
+    },
+    {
+      "candidate_id": "signal_2366",
+      "rank": 7,
+      "start": 1597.0,
+      "end": 1642.0,
+      "duration": 45.0,
+      "final_score": 0.6833,
+      "platform": "shorts",
+      "title": "Join Our Frenzy Flow Community on Discord & SirenAI!",
+      "description": "Discover the exciting world of Frenzy Flow! Join us on Discord for amazing community interactions or visit SirenAI to explore more. Don't miss out on this unique experience!",
+      "hook_text": "Join Frenzy Flow Now!",
+      "hashtags": [
+        "FrenzyFlow",
+        "DiscordCommunity",
+        "SirenAI"
+      ],
+      "lower_third": "Jermaine | Frenzy Flow Expert",
+      "broll_prompts": [],
+      "cta": "Join, Like & Share!"
+    },
+    {
+      "candidate_id": "signal_0931",
+      "rank": 8,
+      "start": 715.0,
+      "end": 775.0,
+      "duration": 60.0,
+      "final_score": 0.6628,
+      "platform": "youtube",
+      "title": "Unlock Viral Potential: Discover Your Clip's Virality Score!",
+      "description": "Ever wondered how likely your video is to go viral? Discover the power of our AI-driven virality score that evaluates your content's potential for online fame. Perfect for podcasters and creators looking to maximize their reach.",
+      "hook_text": "Boost Your Video's Viral Potential!",
+      "hashtags": [
+        "viralvideo",
+        "AItools",
+        "contentcreation",
+        "youtubetips",
+        "videomarketing"
+      ],
+      "lower_third": "AI Virality Score Explained",
+      "broll_prompts": [],
+      "cta": "Like, Share & Subscribe for more insights!"
+    },
+    {
+      "candidate_id": "signal_0060",
+      "rank": 9,
+      "start": 14.0,
+      "end": 33.599998474121094,
+      "duration": 19.599998474121094,
+      "final_score": 0.6592,
+      "platform": "tiktok",
+      "title": "Meet the Web3 Trailblazer! \ud83d\ude80\u2728",
+      "description": "Discover how Jermaine Anaguon is reshaping Web3! \ud83c\udf10 Dive into the world of Venturemind ai and their groundbreaking projects. Ready to be amazed? \ud83d\ude0e",
+      "hook_text": "Ready for a Web3 revolution? \ud83d\udc40",
+      "hashtags": [
+        "Web3Innovation",
+        "TechPioneers",
+        "VentureStudios",
+        "FutureTech",
+        "AIRevolution"
+      ],
+      "lower_third": "Jermaine Anaguon, Founder",
+      "broll_prompts": [],
+      "cta": "Follow for more tech insights! \ud83d\udd25"
+    },
+    {
+      "candidate_id": "signal_1107",
+      "rank": 10,
+      "start": 783.5,
+      "end": 842.908,
+      "duration": 59.408000000000015,
+      "final_score": 0.6407,
+      "platform": "shorts",
+      "title": "Unlock Viral Video Potential with AI Editing Tools",
+      "description": "Discover how AI-powered tools can transform your videos by changing backgrounds, dubbing in multiple languages, and more. Perfect for creators looking to go viral with easy-to-use editing features!",
+      "hook_text": "Transform Videos with AI!",
+      "hashtags": [
+        "AIEditing",
+        "ViralContent",
+        "VideoCreation"
+      ],
+      "lower_third": "AI Video Editing Tips",
+      "broll_prompts": [],
+      "cta": "Follow for more editing tips!"
+    },
+    {
+      "candidate_id": "signal_0787",
+      "rank": 11,
+      "start": 593.0,
+      "end": 638.0,
+      "duration": 45.0,
+      "final_score": 0.6204,
+      "platform": "shorts",
+      "title": "Unlock Unlimited Video Uploads with Our Simple Pricing!",
+      "description": "Discover our straightforward pricing model with free monthly credits. Learn how to upload videos from platforms like TikTok, Twitter, and Instagram effortlessly. Stay tuned for exciting updates on our frenzy token!",
+      "hook_text": "Unlock Free Video Uploads!",
+      "hashtags": [
+        "VideoUpload",
+        "SimplePricing",
+        "ContentCreation"
+      ],
+      "lower_third": "Simple Pricing Explained",
+      "broll_prompts": [],
+      "cta": "Like & Follow for More Tips!"
+    },
+    {
+      "candidate_id": "signal_0735",
+      "rank": 12,
+      "start": 533.5,
+      "end": 568.0800170898438,
+      "duration": 34.58001708984375,
+      "final_score": 0.598,
+      "platform": "shorts",
+      "title": "Unlock Viral Success: Master AI Tools & Twitter Targeting",
+      "description": "Discover the secrets to going viral with face tracking, AI voiceovers, and more. Learn Twitter targeting techniques to skyrocket your content's reach effortlessly.",
+      "hook_text": "Master Viral Content Now!",
+      "hashtags": [
+        "ViralMarketing",
+        "AItools",
+        "SocialMediaGrowth"
+      ],
+      "lower_third": "AI Tools & Twitter Targeting",
+      "broll_prompts": [],
+      "cta": "Follow for more viral tips!"
+    },
+    {
+      "candidate_id": "signal_0239",
+      "rank": 13,
+      "start": 178.5,
+      "end": 238.5,
+      "duration": 60.0,
+      "final_score": 0.5948,
+      "platform": "youtube",
+      "title": "Master Short-Form Content: Boost Engagement with Frenzy Flow",
+      "description": "Discover how Frenzy Flow tackles the growing demand for short-form content in the streaming world. Learn why long-form streams need clipping to capture wider audiences and feed algorithms effectively.",
+      "hook_text": "Unlock Viral Potential Now!",
+      "hashtags": [
+        "ShortFormContent",
+        "ContentCreation",
+        "SocialMediaTips",
+        "StreamingSuccess",
+        "ViralGrowth"
+      ],
+      "lower_third": "Frenzy Flow Insights",
+      "broll_prompts": [],
+      "cta": "Subscribe for More Tips!"
+    },
+    {
+      "candidate_id": "signal_1538",
+      "rank": 14,
+      "start": 1039.5,
+      "end": 1099.5,
+      "duration": 60.0,
+      "final_score": 0.594,
+      "platform": "youtube",
+      "title": "Transform Any Song to Your Voice with This Amazing Tool!",
+      "description": "Discover how to transform any audio into your own voice with this incredible tool! Learn how to customize your clips with unique voiceovers and explore endless creative possibilities.",
+      "hook_text": "Transform Your Voice Instantly!",
+      "hashtags": [
+        "VoiceTransformation",
+        "AudioEditing",
+        "CreativeTools",
+        "VocalMagic",
+        "TechTutorial"
+      ],
+      "lower_third": "Voice Transformation Tips",
+      "broll_prompts": [],
+      "cta": "Like, Subscribe & Share!"
+    },
+    {
+      "candidate_id": "signal_0092",
+      "rank": 15,
+      "start": 41.2400016784668,
+      "end": 71.2400016784668,
+      "duration": 30.0,
+      "final_score": 0.5888,
+      "platform": "shorts",
+      "title": "From ZSNARKs to Venturemind: My Blockchain Journey",
+      "description": "Join me as I recount my journey from working with ZSNARKs in Bitcoin to launching Venturemind in 2023. Discover insights from my experience in the blockchain space.",
+      "hook_text": "Explore Blockchain Evolution Now!",
+      "hashtags": [
+        "BlockchainJourney",
+        "CryptoInnovation",
+        "TechTutorial"
+      ],
+      "lower_third": "Blockchain Developer Insights",
+      "broll_prompts": [],
+      "cta": "Follow for more tech insights!"
+    },
+    {
+      "candidate_id": "window_0331",
+      "rank": 16,
+      "start": 1350.0,
+      "end": 1395.0,
+      "duration": 45.0,
+      "final_score": 0.5872,
+      "platform": "shorts",
+      "title": "Unlock 15% Savings with Frenzy Tokens on Your Subscription!",
+      "description": "Discover how using Frenzy Tokens can save you 15% on your monthly subscription. Join the Frenzy platform and maximize your content's viral potential with accessible pricing.",
+      "hook_text": "Save 15% Monthly with Tokens!",
+      "hashtags": [
+        "FrenzyPlatform",
+        "MarketingTips",
+        "ViralContent"
+      ],
+      "lower_third": "Frenzy Token Savings",
+      "broll_prompts": [],
+      "cta": "Like & Share to Spread the Savings!"
+    },
+    {
+      "candidate_id": "window_0358",
+      "rank": 17,
+      "start": 450.0,
+      "end": 510.0,
+      "duration": 60.0,
+      "final_score": 0.5828,
+      "platform": "youtube",
+      "title": "Transform into Anyone Live: AI Avatar & Voice Integration Demo",
+      "description": "Discover how to seamlessly transform into any of 26 preset avatars during live streams using cutting-edge AI technology. Learn to integrate voice changes with Eleven's Labs and surprise your audience by becoming a celebrity or even Batman! Perfect for adding a fun twist to your live broadcasts.",
+      "hook_text": "Become Anyone Instantly!",
+      "hashtags": [
+        "AIavatars",
+        "LiveStreaming",
+        "VoiceChange",
+        "TechDemo",
+        "AIintegration"
+      ],
+      "lower_third": "AI Avatar Tutorial",
+      "broll_prompts": [],
+      "cta": "Subscribe for more tech tips!"
+    },
+    {
+      "candidate_id": "signal_2204",
+      "rank": 18,
+      "start": 1526.0,
+      "end": 1586.0,
+      "duration": 60.0,
+      "final_score": 0.5816,
+      "platform": "youtube",
+      "title": "Discover Frenzy Flow: Unlock Web3's Cutting-Edge Platform Experience",
+      "description": "Explore Frenzy Flow, a groundbreaking product from Venture Mind AI's Venture Studios. Dive into this revolutionary Web3 platform that is open and free to use, offering AI voice capabilities and seamless video clipping. Follow us on X at @FrenzyFlowGG.",
+      "hook_text": "Unlock the Power of Web3 Now!",
+      "hashtags": [
+        "Web3",
+        "AI",
+        "TechInnovation",
+        "FrenzyFlow",
+        "VentureMindAI"
+      ],
+      "lower_third": "Frenzy Flow by Venture Mind AI",
+      "broll_prompts": [],
+      "cta": "Follow us on X for updates!"
+    },
+    {
+      "candidate_id": "signal_1622",
+      "rank": 19,
+      "start": 1121.0,
+      "end": 1181.0,
+      "duration": 60.0,
+      "final_score": 0.5796,
+      "platform": "youtube",
+      "title": "Unlock Creativity with AI: Explore the Future of Video Editing!",
+      "description": "Dive into the exciting world of AI-powered video editing! Discover how the latest advancements in AI avatar and live studio technology can revolutionize your content creation process. Perfect for enthusiasts eager to enhance their storytelling with cutting-edge tools.",
+      "hook_text": "Transform Your Videos with AI!",
+      "hashtags": [
+        "AIEditing",
+        "VideoCreation",
+        "ContentInnovation",
+        "TechTutorial",
+        "FutureOfVideo"
+      ],
+      "lower_third": "Aynan - AI Expert",
+      "broll_prompts": [],
+      "cta": "Subscribe for more AI tips!"
+    },
+    {
+      "candidate_id": "signal_0507",
+      "rank": 20,
+      "start": 325.5,
+      "end": 384.760009765625,
+      "duration": 59.260009765625,
+      "final_score": 0.5719,
+      "platform": "shorts",
+      "title": "Turn Long Videos into Viral Clips in Minutes!",
+      "description": "Learn how to transform any long-form video into viral clips effortlessly. Discover the power of Trinity Flow and make your content stand out. Perfect for content creators looking to expand their reach.",
+      "hook_text": "Create Viral Clips Fast!",
+      "hashtags": [
+        "videoediting",
+        "contentcreation",
+        "viralclips"
+      ],
+      "lower_third": "Trinity Flow Demo",
+      "broll_prompts": [],
+      "cta": "Follow for more video tips!"
+    },
+    {
+      "candidate_id": "signal_1782",
+      "rank": 21,
+      "start": 1193.5,
+      "end": 1253.5,
+      "duration": 60.0,
+      "final_score": 0.5718,
+      "platform": "youtube",
+      "title": "Unlock Easy Video Editing: Custom Clips & Fun Memes Made Simple!",
+      "description": "Discover how to create unique video clips with custom B-roll and memes effortlessly. Say goodbye to complicated and expensive software! Learn how our tool can transform your ideas into reality, like becoming Batman and tossing hamburgers in a video!",
+      "hook_text": "Transform Videos with Ease!",
+      "hashtags": [
+        "VideoEditing",
+        "CustomClips",
+        "Memes",
+        "EasyEditing",
+        "CreativeTools"
+      ],
+      "lower_third": "Clip Creation Made Easy",
+      "broll_prompts": [],
+      "cta": "Like, Subscribe & Share for More!"
+    }
+  ]
+}

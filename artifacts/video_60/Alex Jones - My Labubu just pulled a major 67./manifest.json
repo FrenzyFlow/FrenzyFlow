@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "video_id": "Alex Jones - My Labubu just pulled a major 67.",
+  "artifacts_dir": "artifacts/video_60/Alex Jones - My Labubu just pulled a major 67.",
+  "timeline_path": "artifacts/video_60/Alex Jones - My Labubu just pulled a major 67./timeline.json",
+  "concepts_path": "artifacts/video_60/Alex Jones - My Labubu just pulled a major 67./concepts.json",
+  "candidates_path": "artifacts/video_60/Alex Jones - My Labubu just pulled a major 67./candidates_scored.json",
+  "packages_path": "artifacts/video_60/Alex Jones - My Labubu just pulled a major 67./packages.json",
+  "render_dir": "renders/video_60/Alex Jones - My Labubu just pulled a major 67.",
+  "clips_rendered": 1,
+  "packages_generated": 1,
+  "duration_seconds": 48.78,
+  "started_at": "2025-12-29T15:22:14.348299",
+  "completed_at": "2025-12-29T15:23:03.129866"
+}

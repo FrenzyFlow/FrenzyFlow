@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Frenzy</title>
+    <link rel="icon" type="image/png" href="/static/images/frenzy-logo-transparent.png">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00D4FF;
+            --secondary: #FF0080;
+            --bg-dark: #0a0a14;
+            --bg-card: rgba(255,255,255,0.03);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255,255,255,0.7);
+            --border: rgba(255,255,255,0.1);
+            --error: #ff4444;
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        .bg-orbs {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .orb-1 { width: 600px; height: 600px; background: var(--primary); top: -200px; right: -200px; }
+        .orb-2 { width: 500px; height: 500px; background: var(--secondary); bottom: -150px; left: -150px; animation-delay: -10s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+        
+        .auth-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 440px;
+            padding: var(--space-6);
+        }
+        
+        .logo-link {
+            display: flex;
+            justify-content: center;
+            margin-bottom: var(--space-8);
+            text-decoration: none;
+        }
+        
+        .logo { height: 60px; }
+        
+        .auth-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-8);
+        }
+        
+        .auth-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: var(--space-2);
+        }
+        
+        .auth-subtitle {
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: var(--space-6);
+            font-size: 15px;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .error-message {
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid var(--error);
+            color: var(--error);
+            padding: var(--space-3) var(--space-4);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-4);
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .benefits {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+            margin-bottom: var(--space-5);
+            padding: var(--space-4);
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+        }
+        
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .benefit-icon { color: var(--primary); font-size: 14px; }
+        
+        .social-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+        
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-3);
+            padding: var(--space-4) var(--space-5);
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+        }
+        
+        .social-btn svg { width: 20px; height: 20px; }
+        
+        
+        .social-btn-magic { background: linear-gradient(135deg, #6851FF, #8B5CF6); color: white; }
+        .social-btn-magic:hover { background: linear-gradient(135deg, #5840E8, #7C4DE8); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(104, 81, 255, 0.4); }
+        
+        .social-btn-disabled {
+            background: rgba(255,255,255,0.1);
+            color: var(--text-secondary);
+            cursor: not-allowed;
+        }
+        .social-btn-disabled:hover { transform: none; }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            margin: var(--space-5) 0;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+        
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: var(--space-3);
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-4);
+            flex: 1;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: var(--space-2);
+            color: var(--text-secondary);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: var(--space-4);
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 15px;
+            transition: all 0.2s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.08);
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+        
+        .password-hint {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: var(--space-1);
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: var(--space-4);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: var(--space-4);
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: var(--space-6);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .auth-footer a:hover { text-decoration: underline; }
+        
+        .terms-note {
+            text-align: center;
+            margin-top: var(--space-6);
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        
+        .terms-note a {
+            color: var(--text-secondary);
+            text-decoration: underline;
+        }
+        
+        .terms-note a:hover { color: var(--primary); }
+        
+        .checkbox-group {
+            margin-top: var(--space-2);
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+        
+        .checkbox-input {
+            display: none;
+        }
+        
+        .checkbox-custom {
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            margin-top: 1px;
+        }
+        
+        .checkbox-input:checked + .checkbox-custom {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+        }
+        
+        .checkbox-input:checked + .checkbox-custom::after {
+            content: '✓';
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .checkbox-text {
+            flex: 1;
+        }
+        
+        /* ============================================
+           MOBILE RESPONSIVE STYLES
+           ============================================ */
+        @media (max-width: 480px) {
+            .auth-container {
+                padding: var(--space-4);
+            }
+            
+            .logo {
+                height: 50px;
+            }
+            
+            .auth-card {
+                padding: var(--space-5);
+            }
+            
+            .auth-title {
+                font-size: 22px;
+            }
+            
+            .auth-subtitle {
+                font-size: 14px;
+            }
+            
+            .benefits {
+                padding: var(--space-3);
+            }
+            
+            .benefit {
+                font-size: 13px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .social-btn {
+                padding: var(--space-3) var(--space-4);
+                font-size: 14px;
+                min-height: 48px;
+            }
+            
+            .form-input {
+                padding: var(--space-3);
+                font-size: 16px;
+                min-height: 48px;
+            }
+            
+            .btn-submit {
+                padding: var(--space-4);
+                font-size: 15px;
+                min-height: 48px;
+            }
+            
+            .auth-footer {
+                font-size: 13px;
+            }
+            
+            .terms-note {
+                font-size: 11px;
+            }
+            
+            /* Reduce orb sizes on mobile */
+            .orb-1 { width: 300px; height: 300px; top: -100px; right: -100px; }
+            .orb-2 { width: 250px; height: 250px; bottom: -75px; left: -75px; }
+        }
+        
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .social-btn,
+            .form-input,
+            .btn-submit {
+                min-height: 48px;
+            }
+        }
+        
+        /* Prevent horizontal overflow */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+    
+    <div class="auth-container">
+        <a href="/" class="logo-link">
+            <img src="/static/images/frenzy-logo-transparent.png" alt="Frenzy" class="logo">
+        </a>
+        
+        <div class="auth-card">
+            <h1 class="auth-title">Create your account</h1>
+            <p class="auth-subtitle">Start creating <span class="highlight">viral clips</span> in seconds</p>
+            
+            {% if error %}
+            <div class="error-message">{{ error }}</div>
+            {% endif %}
+            
+            <div class="benefits">
+                <div class="benefit">
+                    <span class="benefit-icon">✓</span>
+                    <span>60 free minutes every month</span>
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">✓</span>
+                    <span>AI-powered viral moment detection</span>
+                </div>
+                <div class="benefit">
+                    <span class="benefit-icon">✓</span>
+                    <span>Auto captions in 20+ languages</span>
+                </div>
+            </div>
+            
+            <div class="social-buttons">
+                {% if magic_enabled %}
+                <button type="button" id="magic-signup-btn" class="social-btn social-btn-magic" onclick="signupWithMagicEmail()">
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    Sign up with Email (Magic Link)
+                </button>
+                {% endif %}
+                
+                {% if not magic_enabled %}
+                <div class="social-btn social-btn-disabled">
+                    Social login not configured
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="divider">or sign up with email & password</div>
+            
+            <form action="/auth/signup/email" method="POST">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="first_name">First Name</label>
+                        <input type="text" id="first_name" name="first_name" class="form-input" placeholder="John" autocomplete="given-name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="last_name">Last Name</label>
+                        <input type="text" id="last_name" name="last_name" class="form-input" placeholder="Doe" autocomplete="family-name">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="email">Email</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="you@example.com" required autocomplete="email">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="Create a password" required minlength="8" autocomplete="new-password">
+                    <div class="password-hint">Must be at least 8 characters</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" class="form-input" placeholder="Confirm your password" required minlength="8" autocomplete="new-password">
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="marketing_emails" id="marketing_emails" class="checkbox-input">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-text">Send me tips, product updates, and special offers</span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-submit">Create Account</button>
+            </form>
+            
+            <div class="auth-footer">
+                Already have an account? <a href="/auth/login">Log in</a>
+            </div>
+            
+            <div class="terms-note">
+                By signing up, you agree to our <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+    
+    {% if magic_enabled %}
+    <script src="https://auth.magic.link/sdk"></script>
+    <script>
+        function getCSRFToken() {
+            const name = '_csrf_token=';
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name)) {
+                    return cookie.substring(name.length);
+                }
+            }
+            return '';
+        }
+        
+        const magic = new Magic('{{ magic_publishable_key }}');
+        
+        async function signupWithMagicEmail() {
+            const btn = document.getElementById('magic-signup-btn');
+            const email = prompt('Enter your email address:');
+            
+            if (!email) return;
+            
+            btn.disabled = true;
+            btn.innerHTML = '<span style="display:flex;align-items:center;justify-content:center;gap:8px;"><svg style="animation:spin 1s linear infinite" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="40 20"/></svg> Sending magic link...</span>';
+            
+            try {
+                const didToken = await magic.auth.loginWithMagicLink({ email });
+                
+                btn.innerHTML = '<span style="display:flex;align-items:center;justify-content:center;gap:8px;"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="40 20" style="animation:spin 1s linear infinite"/></svg> Creating account...</span>';
+                
+                const csrfToken = getCSRFToken();
+                const response = await fetch('/auth/magic/callback', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrfToken
+                    },
+                    body: JSON.stringify({ didToken })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    window.location.href = result.redirect;
+                } else {
+                    throw new Error(result.error || 'Signup failed');
+                }
+            } catch (error) {
+                console.error('Magic signup error:', error);
+                alert('Signup failed: ' + error.message);
+                btn.disabled = false;
+                btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Sign up with Email (Magic Link)';
+            }
+        }
+    </script>
+    <style>
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+    </style>
+    {% endif %}
+</body>
+</html>

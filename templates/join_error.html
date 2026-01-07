@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Error - Frenzy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --frenzy-cyan: #00D4FF;
+            --frenzy-pink: #FF0080;
+            --frenzy-dark: #0a0a14;
+            --frenzy-surface: #12121f;
+            --frenzy-border: rgba(255, 255, 255, 0.1);
+            --frenzy-text: #ffffff;
+            --frenzy-text-muted: rgba(255, 255, 255, 0.6);
+            --frenzy-error: #ff4466;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--frenzy-dark);
+            color: var(--frenzy-text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .error-container {
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .error-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: rgba(255, 68, 102, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .error-icon svg {
+            width: 40px;
+            height: 40px;
+            color: var(--frenzy-error);
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: var(--frenzy-text-muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .error-message {
+            background: rgba(255, 68, 102, 0.1);
+            border: 1px solid rgba(255, 68, 102, 0.2);
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            color: var(--frenzy-error);
+            font-size: 14px;
+        }
+
+        .back-link {
+            color: var(--frenzy-cyan);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+            </svg>
+        </div>
+        <h1>Unable to Join</h1>
+        <p>There was a problem with your invite link.</p>
+        <div class="error-message">{{ error }}</div>
+        <a href="/" class="back-link">Go to Frenzy Home</a>
+    </div>
+</body>
+</html>

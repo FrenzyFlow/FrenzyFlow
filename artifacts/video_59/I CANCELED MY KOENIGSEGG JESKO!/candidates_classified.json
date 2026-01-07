@@ -1,0 +1,2040 @@
+{
+  "total_candidates": 55,
+  "candidates": [
+    {
+      "candidate_id": "concept_concept_001",
+      "start": 0.0,
+      "end": 17.299999237060547,
+      "duration": 17.299999237060547,
+      "source_type": "concept_boundary",
+      "source_concept_id": "concept_001",
+      "transcript": "Well the title is true I did cancel my dress code order but only to replace it w...",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 3,
+        "audio_energy": 0.45577805904440716,
+        "motion": 0.04419147286821705,
+        "word_count": 52,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "B",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_0028",
+      "start": 3.5,
+      "end": 38.205,
+      "duration": 34.705,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "only to replace it with something that Koenigsegg came out which is much better And Christian Koenigsegg was kind enough and gracious enough to allow me to be one of the 30 owners of this exclusive masterpiece he's building The Seder Spear 1625 horsepower much bigger arrow and in my opinion a lot more sexier For the longest time I was going back and forth between the Absolute for like top speed and the Jesko Attack for the track And then when I saw the Seder Spears at the Goodwood I'm like there's no option I gotta have it",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 8,
+        "audio_energy": 0.4385663443100812,
+        "motion": 0.05734802504816959,
+        "word_count": 99,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_0045",
+      "start": 12.5,
+      "end": 59.393,
+      "duration": 46.893,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "one of the 30 owners of this exclusive masterpiece he's building The Seder Spear 1625 horsepower much bigger arrow and in my opinion a lot more sexier For the longest time I was going back and forth between the Absolute for like top speed and the Jesko Attack for the track And then when I saw the Seder Spears at the Goodwood I'm like there's no option I gotta have it This is the Koenigsegg Seder Spear And this is a very special Koenigsegg Now I haven't said it but it is a production car It was already set production car lap record at Laguna The versions of this although this is the latest version I think this is going to be very rapid And it's driven by Marcus but actually no it's Javier Castan this",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 59,
+        "audio_energy": 0.355611977498924,
+        "motion": 0.32078725071225084,
+        "word_count": 136,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_0085",
+      "start": 22.0,
+      "end": 69.069,
+      "duration": 47.069,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "and in my opinion a lot more sexier For the longest time I was going back and forth between the Absolute for like top speed and the Jesko Attack for the track And then when I saw the Seder Spears at the Goodwood I'm like there's no option I gotta have it This is the Koenigsegg Seder Spear And this is a very special Koenigsegg Now I haven't said it but it is a production car It was already set production car lap record at Laguna The versions of this although this is the latest version I think this is going to be very rapid And it's driven by Marcus but actually no it's Javier Castan this time But it's going to be close but he's  That's quick It goes up to the very top of the times 47 14 So that has gone fastest now",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 76,
+        "audio_energy": 0.32005826479769817,
+        "motion": 0.4144387064500944,
+        "word_count": 147,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_0125",
+      "start": 31.5,
+      "end": 88.588,
+      "duration": 57.087999999999994,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "track And then when I saw the Seder Spears at the Goodwood I'm like there's no option I gotta have it This is the Koenigsegg Seder Spear And this is a very special Koenigsegg Now I haven't said it but it is a production car It was already set production car lap record at Laguna The versions of this although this is the latest version I think this is going to be very rapid And it's driven by Marcus but actually no it's Javier Castan this time But it's going to be close but he's  That's quick It goes up to the very top of the times 47 14 So that has gone fastest now So in this configurator today we're going to do two options of two different specs And then down below you guys let me know what you guys think or what color would you pick for your Seder Spears They don't make a configurator for Seder Spears It's 30 units super exclusive limited So we're going to use the Jesko as an example And right off the",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 75,
+        "audio_energy": 0.3339173114143527,
+        "motion": 0.33871524366471745,
+        "word_count": 182,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "scene_0860",
+      "start": 44.711,
+      "end": 99.6,
+      "duration": 54.888999999999996,
+      "source_type": "scene_boundary",
+      "source_concept_id": null,
+      "transcript": "haven't said it but it is a production car It was already set production car lap record at Laguna The versions of this although this is the latest version I think this is going to be very rapid And it's driven by Marcus but actually no it's Javier Castan this time But it's going to be close but he's  That's quick It goes up to the very top of the times 47 14 So that has gone fastest now So in this configurator today we're going to do two options of two different specs And then down below you guys let me know what you guys think or what color would you pick for your Seder Spears They don't make a configurator for Seder Spears It's 30 units super exclusive limited So we're going to use the Jesko as an example And right off the bat my top color was cherry red which is called chill red in Koenigsegg color sample And this thing just looks incredible I like how",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 74,
+        "audio_energy": 0.3369566218082539,
+        "motion": 0.30792393552311437,
+        "word_count": 171,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "C",
+        "needs_broll": true,
+        "platform_fit": "reels",
+        "emotion": "serious",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "scene_2533",
+      "start": 55.722,
+      "end": 112.279,
+      "duration": 56.556999999999995,
+      "source_type": "scene_boundary",
+      "source_concept_id": null,
+      "transcript": "driven by Marcus but actually no it's Javier Castan this time But it's going to be close but he's  That's quick It goes up to the very top of the times 47 14 So that has gone fastest now So in this configurator today we're going to do two options of two different specs And then down below you guys let me know what you guys think or what color would you pick for your Seder Spears They don't make a configurator for Seder Spears It's 30 units super exclusive limited So we're going to use the Jesko as an example And right off the bat my top color was cherry red which is called chill red in Koenigsegg color sample And this thing just looks incredible I like how it pops and I'm sure it will definitely stick out out of the collection I've never done anything wild when it comes to colors I've done either white or exposed carbon exterior And I think it's time to do something different",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 60,
+        "audio_energy": 0.3741935317044943,
+        "motion": 0.2469523739164698,
+        "word_count": 172,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "scene_3734",
+      "start": 68.902,
+      "end": 128.795,
+      "duration": 59.89299999999999,
+      "source_type": "scene_boundary",
+      "source_concept_id": null,
+      "transcript": "So in this configurator today we're going to do two options of two different specs And then down below you guys let me know what you guys think or what color would you pick for your Seder Spears They don't make a configurator for Seder Spears It's 30 units super exclusive limited So we're going to use the Jesko as an example And right off the bat my top color was cherry red which is called chill red in Koenigsegg color sample And this thing just looks incredible I like how it pops and I'm sure it will definitely stick out out of the collection I've never done anything wild when it comes to colors I've done either white or exposed carbon exterior And I think it's time to do something different This is really cool I love that configurator because it takes you at total 360 on the car Image shows you the interior And as you're sitting on the track and what's really cool about it you can actually go up on the control panel here and open the doors Wow look at",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 52,
+        "audio_energy": 0.41171292867471093,
+        "motion": 0.17699159698996642,
+        "word_count": 185,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": true,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_0424",
+      "start": 86.0,
+      "end": 144.811,
+      "duration": 58.81100000000001,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "example And right off the bat my top color was cherry red which is called chill red in Koenigsegg color sample And this thing just looks incredible I like how it pops and I'm sure it will definitely stick out out of the collection I've never done anything wild when it comes to colors I've done either white or exposed carbon exterior And I think it's time to do something different This is really cool I love that configurator because it takes you at total 360 on the car Image shows you the interior And as you're sitting on the track and what's really cool about it you can actually go up on the control panel here and open the doors Wow look at that Amazing It even allows you to remove the top Look at that Honestly this is the best configurator I've seen with any automaker This is incredible Look at that And there's so many options So I opted for chill red",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 73,
+        "audio_energy": 0.38927248673296694,
+        "motion": 0.2524624716553286,
+        "word_count": 165,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_0468",
+      "start": 99.266,
+      "end": 158.33999633789062,
+      "duration": 59.07399633789062,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "pops and I'm sure it will definitely stick out out of the collection I've never done anything wild when it comes to colors I've done either white or exposed carbon exterior And I think it's time to do something different This is really cool I love that configurator because it takes you at total 360 on the car Image shows you the interior And as you're sitting on the track and what's really cool about it you can actually go up on the control panel here and open the doors Wow look at that Amazing It even allows you to remove the top Look at that Honestly this is the best configurator I've seen with any automaker This is incredible Look at that And there's so many options So I opted for chill red Well not yet in this example And then on the interior haven't done the interior yet but let's finish the exterior first As you guys can see there's so many options On the exterior you got obviously your exterior color Then you got center stripe",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 86,
+        "audio_energy": 0.3979384974635677,
+        "motion": 0.2882173728813559,
+        "word_count": 179,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": true,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "scene_5441",
+      "start": 112.446,
+      "end": 169.836,
+      "duration": 57.390000000000015,
+      "source_type": "scene_boundary",
+      "source_concept_id": null,
+      "transcript": "is really cool I love that configurator because it takes you at total 360 on the car Image shows you the interior And as you're sitting on the track and what's really cool about it you can actually go up on the control panel here and open the doors Wow look at that Amazing It even allows you to remove the top Look at that Honestly this is the best configurator I've seen with any automaker This is incredible Look at that And there's so many options So I opted for chill red Well not yet in this example And then on the interior haven't done the interior yet but let's finish the exterior first As you guys can see there's so many options On the exterior you got obviously your exterior color Then you got center stripe a stripe position a stripe color fin position and then carbon areas You can kind of paint them or leave them exposed Your options are very vast which",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 58,
+        "audio_energy": 0.37766694723925326,
+        "motion": 0.20036528261711192,
+        "word_count": 166,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "B",
+        "needs_broll": true,
+        "platform_fit": "reels",
+        "emotion": "excited",
+        "content_type": "demo"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_0703",
+      "start": 126.0,
+      "end": 182.6999969482422,
+      "duration": 56.69999694824219,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "and open the doors Wow look at that Amazing It even allows you to remove the top Look at that Honestly this is the best configurator I've seen with any automaker This is incredible Look at that And there's so many options So I opted for chill red Well not yet in this example And then on the interior haven't done the interior yet but let's finish the exterior first As you guys can see there's so many options On the exterior you got obviously your exterior color Then you got center stripe a stripe position a stripe color fin position and then carbon areas You can kind of paint them or leave them exposed Your options are very vast which is going to add to the price The more options the more cost So on this one here pen stripe I don't think we want to do let's see So this is white And if I do draco red it's not going to match",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 41,
+        "audio_energy": 0.3543298683672763,
+        "motion": 0.14552616804083252,
+        "word_count": 165,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": true,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "scene_6145",
+      "start": 137.971,
+      "end": 194.528,
+      "duration": 56.55699999999999,
+      "source_type": "scene_boundary",
+      "source_concept_id": null,
+      "transcript": "This is incredible Look at that And there's so many options So I opted for chill red Well not yet in this example And then on the interior haven't done the interior yet but let's finish the exterior first As you guys can see there's so many options On the exterior you got obviously your exterior color Then you got center stripe a stripe position a stripe color fin position and then carbon areas You can kind of paint them or leave them exposed Your options are very vast which is going to add to the price The more options the more cost So on this one here pen stripe I don't think we want to do let's see So this is white And if I do draco red it's not going to match But let's just use the white for now There we go And then a stripe position I don't know On this one here on the front apex let's see what does that look like So right now there's no",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 36,
+        "audio_energy": 0.34441993259628123,
+        "motion": 0.11742217789598108,
+        "word_count": 173,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "window_0164",
+      "start": 150.0,
+      "end": 210.0,
+      "duration": 60.0,
+      "source_type": "sliding_window",
+      "source_concept_id": null,
+      "transcript": "finish the exterior first As you guys can see there's so many options On the exterior you got obviously your exterior color Then you got center stripe a stripe position a stripe color fin position and then carbon areas You can kind of paint them or leave them exposed Your options are very vast which is going to add to the price The more options the more cost So on this one here pen stripe I don't think we want to do let's see So this is white And if I do draco red it's not going to match But let's just use the white for now There we go And then a stripe position I don't know On this one here on the front apex let's see what does that look like So right now there's no color on there We can go ahead see if it allows me to add one All right So it comes in silver I think if you're doing the center stripe you got to go all the way in and do the front fin Let's leave that in there I like it on the sides Let's close",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 7,
+        "audio_energy": 0.31345731933755433,
+        "motion": 0.027089776105536936,
+        "word_count": 194,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_0930",
+      "start": 166.0,
+      "end": 221.221,
+      "duration": 55.221000000000004,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "Your options are very vast which is going to add to the price The more options the more cost So on this one here pen stripe I don't think we want to do let's see So this is white And if I do draco red it's not going to match But let's just use the white for now There we go And then a stripe position I don't know On this one here on the front apex let's see what does that look like So right now there's no color on there We can go ahead see if it allows me to add one All right So it comes in silver I think if you're doing the center stripe you got to go all the way in and do the front fin Let's leave that in there I like it on the sides Let's close the doors So we can have a better view and I'm going to put the roof back on There we go Now you can see the full center stripe Now let's take a look at the sides",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 7,
+        "audio_energy": 0.2862046050740009,
+        "motion": 0.027662499999999975,
+        "word_count": 182,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_0959",
+      "start": 179.9600067138672,
+      "end": 238.905,
+      "duration": 58.944993286132814,
+      "source_type": "signal_silence_boundary",
+      "source_concept_id": null,
+      "transcript": "draco red it's not going to match But let's just use the white for now There we go And then a stripe position I don't know On this one here on the front apex let's see what does that look like So right now there's no color on there We can go ahead see if it allows me to add one All right So it comes in silver I think if you're doing the center stripe you got to go all the way in and do the front fin Let's leave that in there I like it on the sides Let's close the doors So we can have a better view and I'm going to put the roof back on There we go Now you can see the full center stripe Now let's take a look at the sides There we go Aha So this is a sides Definitely think it's a must Wow that looks cool Now it completes the picture and then on the wing Let's see What else do we have I think that's it So this is one option to have the center stripe all the way from rear all",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 36,
+        "audio_energy": 0.2672122079988608,
+        "motion": 0.11028828625235405,
+        "word_count": 194,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "B",
+        "needs_broll": true,
+        "platform_fit": "reels",
+        "emotion": "calm",
+        "content_type": "demo"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_0975",
+      "start": 194.5,
+      "end": 254.5,
+      "duration": 60.0,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "on there We can go ahead see if it allows me to add one All right So it comes in silver I think if you're doing the center stripe you got to go all the way in and do the front fin Let's leave that in there I like it on the sides Let's close the doors So we can have a better view and I'm going to put the roof back on There we go Now you can see the full center stripe Now let's take a look at the sides There we go Aha So this is a sides Definitely think it's a must Wow that looks cool Now it completes the picture and then on the wing Let's see What else do we have I think that's it So this is one option to have the center stripe all the way from rear all the way to the front Turn this around There we go What do you think I love this This is really cool Very racy What you're making right now That was the first thought when you saw the car Yeah my first thought was cherry red and",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 67,
+        "audio_energy": 0.2976613552811684,
+        "motion": 0.20174732870370368,
+        "word_count": 194,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "window_0166",
+      "start": 210.0,
+      "end": 270.0,
+      "duration": 60.0,
+      "source_type": "sliding_window",
+      "source_concept_id": null,
+      "transcript": "doors So we can have a better view and I'm going to put the roof back on There we go Now you can see the full center stripe Now let's take a look at the sides There we go Aha So this is a sides Definitely think it's a must Wow that looks cool Now it completes the picture and then on the wing Let's see What else do we have I think that's it So this is one option to have the center stripe all the way from rear all the way to the front Turn this around There we go What do you think I love this This is really cool Very racy What you're making right now That was the first thought when you saw the car Yeah my first thought was cherry red and or yellow Those are the two colors I'm opting for and I really like this red It's just really pops you know what the carbon and they're racing white a stripe and I want to see what is the fin position I think we got too many colors I don't",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 64,
+        "audio_energy": 0.3055557049708268,
+        "motion": 0.19725208333333336,
+        "word_count": 188,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1026",
+      "start": 233.066,
+      "end": 281.6600036621094,
+      "duration": 48.59400366210937,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "I think that's it So this is one option to have the center stripe all the way from rear all the way to the front Turn this around There we go What do you think I love this This is really cool Very racy What you're making right now That was the first thought when you saw the car Yeah my first thought was cherry red and or yellow Those are the two colors I'm opting for and I really like this red It's just really pops you know what the carbon and they're racing white a stripe and I want to see what is the fin position I think we got too many colors I don't know if what do you guys think white on the fence You can see on the rear wing here or just blend it in with red I'm kind of opting for red We got too much white going on and then on a carbon area",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 62,
+        "audio_energy": 0.34595684259987763,
+        "motion": 0.23049714187327816,
+        "word_count": 162,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1207",
+      "start": 242.909,
+      "end": 292.793,
+      "duration": 49.884000000000015,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "What do you think I love this This is really cool Very racy What you're making right now That was the first thought when you saw the car Yeah my first thought was cherry red and or yellow Those are the two colors I'm opting for and I really like this red It's just really pops you know what the carbon and they're racing white a stripe and I want to see what is the fin position I think we got too many colors I don't know if what do you guys think white on the fence You can see on the rear wing here or just blend it in with red I'm kind of opting for red We got too much white going on and then on a carbon area Hmm I'm thinking I'm going to leave the mirror as painted because it does match the tip of the wing and let's take",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 22,
+        "audio_energy": 0.34190197966500707,
+        "motion": 0.07719749553770641,
+        "word_count": 154,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1297",
+      "start": 259.0,
+      "end": 306.973,
+      "duration": 47.97300000000001,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "really like this red It's just really pops you know what the carbon and they're racing white a stripe and I want to see what is the fin position I think we got too many colors I don't know if what do you guys think white on the fence You can see on the rear wing here or just blend it in with red I'm kind of opting for red We got too much white going on and then on a carbon area Hmm I'm thinking I'm going to leave the mirror as painted because it does match the tip of the wing and let's take a look on this side What are they talking about here Uh huh Yeah I think I'm just going to leave the rear intakes as carbon or not Probably not I think it looks cleaner that way This way you only have carbon on the wing area",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 8,
+        "audio_energy": 0.32039657904602087,
+        "motion": 0.023766464120370357,
+        "word_count": 153,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "C",
+        "needs_broll": true,
+        "platform_fit": "reels",
+        "emotion": "calm",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1301",
+      "start": 269.0,
+      "end": 316.983,
+      "duration": 47.983000000000004,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "I don't know if what do you guys think white on the fence You can see on the rear wing here or just blend it in with red I'm kind of opting for red We got too much white going on and then on a carbon area Hmm I'm thinking I'm going to leave the mirror as painted because it does match the tip of the wing and let's take a look on this side What are they talking about here Uh huh Yeah I think I'm just going to leave the rear intakes as carbon or not Probably not I think it looks cleaner that way This way you only have carbon on the wing area and the rear diffuser and the front diffuser and the side skirts I like it I don't know Reminds me of like a Ford GT racing just very racing",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 40,
+        "audio_energy": 0.3059972407588341,
+        "motion": 0.14792225115740745,
+        "word_count": 146,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1337",
+      "start": 283.29998779296875,
+      "end": 328.495,
+      "duration": 45.195012207031255,
+      "source_type": "signal_silence_boundary",
+      "source_concept_id": null,
+      "transcript": "Hmm I'm thinking I'm going to leave the mirror as painted because it does match the tip of the wing and let's take a look on this side What are they talking about here Uh huh Yeah I think I'm just going to leave the rear intakes as carbon or not Probably not I think it looks cleaner that way This way you only have carbon on the wing area and the rear diffuser and the front diffuser and the side skirts I like it I don't know Reminds me of like a Ford GT racing just very racing Have you talked to the codex like team and have they told you that there's other options to the car that are different from the Jesko The normal Jesko Well you know the design specification on this obviously doesn't have",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 39,
+        "audio_energy": 0.334004102726332,
+        "motion": 0.15247769135802472,
+        "word_count": 139,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "story"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "window_0139",
+      "start": 292.5,
+      "end": 337.5,
+      "duration": 45.0,
+      "source_type": "sliding_window",
+      "source_concept_id": null,
+      "transcript": "a look on this side What are they talking about here Uh huh Yeah I think I'm just going to leave the rear intakes as carbon or not Probably not I think it looks cleaner that way This way you only have carbon on the wing area and the rear diffuser and the front diffuser and the side skirts I like it I don't know Reminds me of like a Ford GT racing just very racing Have you talked to the codex like team and have they told you that there's other options to the car that are different from the Jesko The normal Jesko Well you know the design specification on this obviously doesn't have the gear shifter This one doesn't come with it It's just a paddle and aside from that 25 more horsepower But in terms of options really every option you have on Jesko",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 40,
+        "audio_energy": 0.33516723397261194,
+        "motion": 0.16342945188492072,
+        "word_count": 148,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "story"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1366",
+      "start": 301.5,
+      "end": 347.013,
+      "duration": 45.51299999999998,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "not I think it looks cleaner that way This way you only have carbon on the wing area and the rear diffuser and the front diffuser and the side skirts I like it I don't know Reminds me of like a Ford GT racing just very racing Have you talked to the codex like team and have they told you that there's other options to the car that are different from the Jesko The normal Jesko Well you know the design specification on this obviously doesn't have the gear shifter This one doesn't come with it It's just a paddle and aside from that 25 more horsepower But in terms of options really every option you have on Jesko you can have it on say their Spears all the colors interior exterior I don't think there is anything they can't do that could do on a Jesko that they can't do and say their Spears as far as I'm told",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 37,
+        "audio_energy": 0.33815043476954937,
+        "motion": 0.15647276437621857,
+        "word_count": 160,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "story"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1413",
+      "start": 310.644,
+      "end": 367.2,
+      "duration": 56.55599999999998,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "I like it I don't know Reminds me of like a Ford GT racing just very racing Have you talked to the codex like team and have they told you that there's other options to the car that are different from the Jesko The normal Jesko Well you know the design specification on this obviously doesn't have the gear shifter This one doesn't come with it It's just a paddle and aside from that 25 more horsepower But in terms of options really every option you have on Jesko you can have it on say their Spears all the colors interior exterior I don't think there is anything they can't do that could do on a Jesko that they can't do and say their Spears as far as I'm told Let me see I think on the exterior We're done You know we need the wheels I did carbon fiber wheels versus stock which I don't know who would pick stock on this car It just looks like mismatch complete mismatch But the carbon wheels are just fits the picture perfectly and calibers you know we can go with only two colors They could do a custom bespoke",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 30,
+        "audio_energy": 0.3462727845232611,
+        "motion": 0.10761955732234,
+        "word_count": 198,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "B",
+        "needs_broll": true,
+        "platform_fit": "youtube",
+        "emotion": "calm",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1533",
+      "start": 322.0,
+      "end": 382.0,
+      "duration": 60.0,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "different from the Jesko The normal Jesko Well you know the design specification on this obviously doesn't have the gear shifter This one doesn't come with it It's just a paddle and aside from that 25 more horsepower But in terms of options really every option you have on Jesko you can have it on say their Spears all the colors interior exterior I don't think there is anything they can't do that could do on a Jesko that they can't do and say their Spears as far as I'm told Let me see I think on the exterior We're done You know we need the wheels I did carbon fiber wheels versus stock which I don't know who would pick stock on this car It just looks like mismatch complete mismatch But the carbon wheels are just fits the picture perfectly and calibers you know we can go with only two colors They could do a custom bespoke for bespoke Definitely is going to be a different type of spec You can do it on configurator You got to send in paint samples and it's going to be off the grid and talk about paint samples They send me a few originally I was thinking about doing you know something more",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 6,
+        "audio_energy": 0.35332967844837565,
+        "motion": 0.03618993055555554,
+        "word_count": 212,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "calm",
+        "content_type": "story"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1555",
+      "start": 347.0,
+      "end": 391.057,
+      "duration": 44.057000000000016,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "me see I think on the exterior We're done You know we need the wheels I did carbon fiber wheels versus stock which I don't know who would pick stock on this car It just looks like mismatch complete mismatch But the carbon wheels are just fits the picture perfectly and calibers you know we can go with only two colors They could do a custom bespoke for bespoke Definitely is going to be a different type of spec You can do it on configurator You got to send in paint samples and it's going to be off the grid and talk about paint samples They send me a few originally I was thinking about doing you know something more gold pearl white champagne and this is off white I just think we need something more wild something that pops more So that's why I thought",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 5,
+        "audio_energy": 0.3704760329695679,
+        "motion": 0.03503277146464646,
+        "word_count": 146,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "window_0142",
+      "start": 360.0,
+      "end": 405.0,
+      "duration": 45.0,
+      "source_type": "sliding_window",
+      "source_concept_id": null,
+      "transcript": "the picture perfectly and calibers you know we can go with only two colors They could do a custom bespoke for bespoke Definitely is going to be a different type of spec You can do it on configurator You got to send in paint samples and it's going to be off the grid and talk about paint samples They send me a few originally I was thinking about doing you know something more gold pearl white champagne and this is off white I just think we need something more wild something that pops more So that's why I thought about you know going with the cherry red as my first option and then we're going to dive into the interior because I think interior is just as exciting because it's got so many different parts of the seats and dash that you can kind of play around with different colors and make",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 7,
+        "audio_energy": 0.3551099718033656,
+        "motion": 0.040443024553571426,
+        "word_count": 152,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1606",
+      "start": 370.0,
+      "end": 418.6199951171875,
+      "duration": 48.6199951171875,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "different type of spec You can do it on configurator You got to send in paint samples and it's going to be off the grid and talk about paint samples They send me a few originally I was thinking about doing you know something more gold pearl white champagne and this is off white I just think we need something more wild something that pops more So that's why I thought about you know going with the cherry red as my first option and then we're going to dive into the interior because I think interior is just as exciting because it's got so many different parts of the seats and dash that you can kind of play around with different colors and make this really really pop on the inside So down the interior let's see what we got here Interior color Unfortunately they don't give you a lot of options on interior You got about 18 colors 90 leather and 90 Alcantara",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 6,
+        "audio_energy": 0.34878716180875025,
+        "motion": 0.03135208047553727,
+        "word_count": 164,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1626",
+      "start": 381.5,
+      "end": 428.595,
+      "duration": 47.09500000000003,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "gold pearl white champagne and this is off white I just think we need something more wild something that pops more So that's why I thought about you know going with the cherry red as my first option and then we're going to dive into the interior because I think interior is just as exciting because it's got so many different parts of the seats and dash that you can kind of play around with different colors and make this really really pop on the inside So down the interior let's see what we got here Interior color Unfortunately they don't give you a lot of options on interior You got about 18 colors 90 leather and 90 Alcantara But you know I was going to opt for a gray and red mixture Let me see if what this is giving me here",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 8,
+        "audio_energy": 0.3236433218015976,
+        "motion": 0.031125472813238773,
+        "word_count": 143,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "B",
+        "needs_broll": true,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "scene_7587",
+      "start": 391.057,
+      "end": 441.942,
+      "duration": 50.88499999999999,
+      "source_type": "scene_boundary",
+      "source_concept_id": null,
+      "transcript": "you know going with the cherry red as my first option and then we're going to dive into the interior because I think interior is just as exciting because it's got so many different parts of the seats and dash that you can kind of play around with different colors and make this really really pop on the inside So down the interior let's see what we got here Interior color Unfortunately they don't give you a lot of options on interior You got about 18 colors 90 leather and 90 Alcantara But you know I was going to opt for a gray and red mixture Let me see if what this is giving me here Okay so this got the red steering wheel It's a little too much red So we want to do a little more Alcantara but look at that I mean this thing the quality of this configurator is bar",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 20,
+        "audio_energy": 0.2769933986851954,
+        "motion": 0.12577769028871394,
+        "word_count": 154,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1643",
+      "start": 403.236,
+      "end": 460.46,
+      "duration": 57.22399999999999,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "and make this really really pop on the inside So down the interior let's see what we got here Interior color Unfortunately they don't give you a lot of options on interior You got about 18 colors 90 leather and 90 Alcantara But you know I was going to opt for a gray and red mixture Let me see if what this is giving me here Okay so this got the red steering wheel It's a little too much red So we want to do a little more Alcantara but look at that I mean this thing the quality of this configurator is bar none incredible to their leather interior So Alcantara Okay there we go By the way guys I'm colorblind So excuse me if I'm showing you blue but I really think it's gray a little bit Yeah Yeah that my wife tells me I don't know Let me go shopping for clothing You know I always tend to buy black and I come home is navy blue",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 26,
+        "audio_energy": 0.30021902730880196,
+        "motion": 0.13576594308469306,
+        "word_count": 170,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1675",
+      "start": 419.79998779296875,
+      "end": 479.79998779296875,
+      "duration": 60.0,
+      "source_type": "signal_silence_boundary",
+      "source_concept_id": null,
+      "transcript": "But you know I was going to opt for a gray and red mixture Let me see if what this is giving me here Okay so this got the red steering wheel It's a little too much red So we want to do a little more Alcantara but look at that I mean this thing the quality of this configurator is bar none incredible to their leather interior So Alcantara Okay there we go By the way guys I'm colorblind So excuse me if I'm showing you blue but I really think it's gray a little bit Yeah Yeah that my wife tells me I don't know Let me go shopping for clothing You know I always tend to buy black and I come home is navy blue All right So this one we opted instead of having red steering wheel and accents or I guess the all interior It's showing me Alcantara Let me see if this actually this is a steering wheel Okay we're going to go with Alcantara",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 39,
+        "audio_energy": 0.2831109476109811,
+        "motion": 0.1911150324074074,
+        "word_count": 171,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "excited",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1699",
+      "start": 432.599,
+      "end": 492.325,
+      "duration": 59.726,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "much red So we want to do a little more Alcantara but look at that I mean this thing the quality of this configurator is bar none incredible to their leather interior So Alcantara Okay there we go By the way guys I'm colorblind So excuse me if I'm showing you blue but I really think it's gray a little bit Yeah Yeah that my wife tells me I don't know Let me go shopping for clothing You know I always tend to buy black and I come home is navy blue All right So this one we opted instead of having red steering wheel and accents or I guess the all interior It's showing me Alcantara Let me see if this actually this is a steering wheel Okay we're going to go with Alcantara dash trim Definitely Alcantara dashboard Alcantara I just feel like I don't know carbon is going to have too much shine So we'll do Alcantara and then what do we got here",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 35,
+        "audio_energy": 0.2891311705704088,
+        "motion": 0.1561449925678186,
+        "word_count": 167,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1746",
+      "start": 444.778,
+      "end": 504.337,
+      "duration": 59.55899999999997,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "So Alcantara Okay there we go By the way guys I'm colorblind So excuse me if I'm showing you blue but I really think it's gray a little bit Yeah Yeah that my wife tells me I don't know Let me go shopping for clothing You know I always tend to buy black and I come home is navy blue All right So this one we opted instead of having red steering wheel and accents or I guess the all interior It's showing me Alcantara Let me see if this actually this is a steering wheel Okay we're going to go with Alcantara dash trim Definitely Alcantara dashboard Alcantara I just feel like I don't know carbon is going to have too much shine So we'll do Alcantara and then what do we got here stitching options Definitely red That's got a really pop Now This is really cool It gives you two different type of stitching French or French cross Hmm Let's see What is French cross look like",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 23,
+        "audio_energy": 0.3028584902115256,
+        "motion": 0.0948209917971664,
+        "word_count": 170,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "B",
+        "needs_broll": true,
+        "platform_fit": "reels",
+        "emotion": "calm",
+        "content_type": "demo"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1784",
+      "start": 460.46,
+      "end": 517.017,
+      "duration": 56.55700000000007,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "right So this one we opted instead of having red steering wheel and accents or I guess the all interior It's showing me Alcantara Let me see if this actually this is a steering wheel Okay we're going to go with Alcantara dash trim Definitely Alcantara dashboard Alcantara I just feel like I don't know carbon is going to have too much shine So we'll do Alcantara and then what do we got here stitching options Definitely red That's got a really pop Now This is really cool It gives you two different type of stitching French or French cross Hmm Let's see What is French cross look like All right I can't really tell the difference but I really love the red accents I think it looks really elegant Wow Look at even the headliner It's got a nice diamond cut stitching in red",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 34,
+        "audio_energy": 0.2739826224082446,
+        "motion": 0.13713485473105624,
+        "word_count": 145,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "window_0175",
+      "start": 480.0,
+      "end": 540.0,
+      "duration": 60.0,
+      "source_type": "sliding_window",
+      "source_concept_id": null,
+      "transcript": "Definitely Alcantara dashboard Alcantara I just feel like I don't know carbon is going to have too much shine So we'll do Alcantara and then what do we got here stitching options Definitely red That's got a really pop Now This is really cool It gives you two different type of stitching French or French cross Hmm Let's see What is French cross look like All right I can't really tell the difference but I really love the red accents I think it looks really elegant Wow Look at even the headliner It's got a nice diamond cut stitching in red I think is that you know because the outside is so wild the inside should be more subtle and I like this Let me know what you guys think and let me see if there is a better view There we go Just picture heavier arrow with this spec This looks sick Let me see on a specification Well definitely we're picking US market So I guess that's it There is not much to go there",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 34,
+        "audio_energy": 0.2830453390708549,
+        "motion": 0.15467844444444453,
+        "word_count": 177,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1868",
+      "start": 504.337,
+      "end": 552.719,
+      "duration": 48.38200000000006,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "right I can't really tell the difference but I really love the red accents I think it looks really elegant Wow Look at even the headliner It's got a nice diamond cut stitching in red I think is that you know because the outside is so wild the inside should be more subtle and I like this Let me know what you guys think and let me see if there is a better view There we go Just picture heavier arrow with this spec This looks sick Let me see on a specification Well definitely we're picking US market So I guess that's it There is not much to go there Well that's the first thing That's my initial thought Well let's move on to yellow and see what do you guys think of yellow I don't know I had two yellow Carrera GTs and there is something about yellow Maybe it runs in a Persian culture I don't know",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 34,
+        "audio_energy": 0.310080283647977,
+        "motion": 0.1874521899492854,
+        "word_count": 160,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1924",
+      "start": 517.017,
+      "end": 564.731,
+      "duration": 47.71399999999994,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "think is that you know because the outside is so wild the inside should be more subtle and I like this Let me know what you guys think and let me see if there is a better view There we go Just picture heavier arrow with this spec This looks sick Let me see on a specification Well definitely we're picking US market So I guess that's it There is not much to go there Well that's the first thing That's my initial thought Well let's move on to yellow and see what do you guys think of yellow I don't know I had two yellow Carrera GTs and there is something about yellow Maybe it runs in a Persian culture I don't know Oh wow Look at what this one here yellow with still leaving the accents red looks kind of like a toyish Let's get rid of that You're possibly going to do your bleeding yellow Yeah Right Yeah Yep That was one of my options",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 23,
+        "audio_energy": 0.33549874785200845,
+        "motion": 0.1435460492530344,
+        "word_count": 168,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_1941",
+      "start": 527.861,
+      "end": 576.743,
+      "duration": 48.88200000000006,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "Just picture heavier arrow with this spec This looks sick Let me see on a specification Well definitely we're picking US market So I guess that's it There is not much to go there Well that's the first thing That's my initial thought Well let's move on to yellow and see what do you guys think of yellow I don't know I had two yellow Carrera GTs and there is something about yellow Maybe it runs in a Persian culture I don't know Oh wow Look at what this one here yellow with still leaving the accents red looks kind of like a toyish Let's get rid of that You're possibly going to do your bleeding yellow Yeah Right Yeah Yep That was one of my options I don't know I feel like with the yellow you can't really do the pen stripe just that doesn't go unless you did all in black We can see both but let me take a look on the sides Yeah let me take everything off first And see how it looks",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 20,
+        "audio_energy": 0.34710103837558787,
+        "motion": 0.09031997950819665,
+        "word_count": 178,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "C",
+        "needs_broll": true,
+        "platform_fit": "reels",
+        "emotion": "calm",
+        "content_type": "reaction"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_2003",
+      "start": 539.5,
+      "end": 588.719970703125,
+      "duration": 49.219970703125,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "Well that's the first thing That's my initial thought Well let's move on to yellow and see what do you guys think of yellow I don't know I had two yellow Carrera GTs and there is something about yellow Maybe it runs in a Persian culture I don't know Oh wow Look at what this one here yellow with still leaving the accents red looks kind of like a toyish Let's get rid of that You're possibly going to do your bleeding yellow Yeah Right Yeah Yep That was one of my options I don't know I feel like with the yellow you can't really do the pen stripe just that doesn't go unless you did all in black We can see both but let me take a look on the sides Yeah let me take everything off first And see how it looks There we go I think this looks a lot more cleaner now just yellow and black Wow I'm really loving this I don't know which one I love more the yellow or the red Let me take a look at 360",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 8,
+        "audio_energy": 0.3516544643025329,
+        "motion": 0.0427923611111111,
+        "word_count": 185,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_2034",
+      "start": 552.5,
+      "end": 610.11,
+      "duration": 57.610000000000014,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "I don't know Oh wow Look at what this one here yellow with still leaving the accents red looks kind of like a toyish Let's get rid of that You're possibly going to do your bleeding yellow Yeah Right Yeah Yep That was one of my options I don't know I feel like with the yellow you can't really do the pen stripe just that doesn't go unless you did all in black We can see both but let me take a look on the sides Yeah let me take everything off first And see how it looks There we go I think this looks a lot more cleaner now just yellow and black Wow I'm really loving this I don't know which one I love more the yellow or the red Let me take a look at 360 Oh I don't know Nate This is a tough choice Look at this Let's remove the doors I want to see how it looks on convertible and remove the roof man I love this configurator Look at that Oh my God This looks amazing",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 50,
+        "audio_energy": 0.2944250785448391,
+        "motion": 0.17112054398148144,
+        "word_count": 183,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "scene_9181",
+      "start": 564.731,
+      "end": 621.621,
+      "duration": 56.889999999999986,
+      "source_type": "scene_boundary",
+      "source_concept_id": null,
+      "transcript": "I don't know I feel like with the yellow you can't really do the pen stripe just that doesn't go unless you did all in black We can see both but let me take a look on the sides Yeah let me take everything off first And see how it looks There we go I think this looks a lot more cleaner now just yellow and black Wow I'm really loving this I don't know which one I love more the yellow or the red Let me take a look at 360 Oh I don't know Nate This is a tough choice Look at this Let's remove the doors I want to see how it looks on convertible and remove the roof man I love this configurator Look at that Oh my God This looks amazing Right now Are you leaning a little more towards one color than the other or I don't know I'm starting to like this yellow more Oh let me just quickly change the stitching of inside to yellow",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 73,
+        "audio_energy": 0.3041764461909595,
+        "motion": 0.24511251949317736,
+        "word_count": 173,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "scene_9261",
+      "start": 576.743,
+      "end": 632.966,
+      "duration": 56.222999999999956,
+      "source_type": "scene_boundary",
+      "source_concept_id": null,
+      "transcript": "There we go I think this looks a lot more cleaner now just yellow and black Wow I'm really loving this I don't know which one I love more the yellow or the red Let me take a look at 360 Oh I don't know Nate This is a tough choice Look at this Let's remove the doors I want to see how it looks on convertible and remove the roof man I love this configurator Look at that Oh my God This looks amazing Right now Are you leaning a little more towards one color than the other or I don't know I'm starting to like this yellow more Oh let me just quickly change the stitching of inside to yellow So to see how it looks It only has gold doesn't have yellow Let's try gold and see what it looks like How does that look Well actually looks good Well",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 88,
+        "audio_energy": 0.2867093006808461,
+        "motion": 0.2982625889679714,
+        "word_count": 153,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_2099",
+      "start": 588.421,
+      "end": 648.421,
+      "duration": 60.0,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "Oh I don't know Nate This is a tough choice Look at this Let's remove the doors I want to see how it looks on convertible and remove the roof man I love this configurator Look at that Oh my God This looks amazing Right now Are you leaning a little more towards one color than the other or I don't know I'm starting to like this yellow more Oh let me just quickly change the stitching of inside to yellow So to see how it looks It only has gold doesn't have yellow Let's try gold and see what it looks like How does that look Well actually looks good Well let's take a look Not bad I don't know I'm starting to like this more I feel like the red is a little too busy with the white pinstripe This is clean",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 120,
+        "audio_energy": 0.2738824875630845,
+        "motion": 0.37022103771832016,
+        "word_count": 144,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "B",
+        "needs_broll": true,
+        "platform_fit": "youtube",
+        "emotion": "excited",
+        "content_type": "demo"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "scene_12157",
+      "start": 605.105,
+      "end": 659.826,
+      "duration": 54.721000000000004,
+      "source_type": "scene_boundary",
+      "source_concept_id": null,
+      "transcript": "configurator Look at that Oh my God This looks amazing Right now Are you leaning a little more towards one color than the other or I don't know I'm starting to like this yellow more Oh let me just quickly change the stitching of inside to yellow So to see how it looks It only has gold doesn't have yellow Let's try gold and see what it looks like How does that look Well actually looks good Well let's take a look Not bad I don't know I'm starting to like this more I feel like the red is a little too busy with the white pinstripe This is clean Of course I got to pick the right yellow because there are some yellows that you know I like a deep yellow kind of like canary Yellow is too light something a little bit more heavy like a Bijan",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 86,
+        "audio_energy": 0.3037112816423913,
+        "motion": 0.29270929995929984,
+        "word_count": 149,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": true,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_2317",
+      "start": 617.0,
+      "end": 677.0,
+      "duration": 60.0,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "Oh let me just quickly change the stitching of inside to yellow So to see how it looks It only has gold doesn't have yellow Let's try gold and see what it looks like How does that look Well actually looks good Well let's take a look Not bad I don't know I'm starting to like this more I feel like the red is a little too busy with the white pinstripe This is clean Of course I got to pick the right yellow because there are some yellows that you know I like a deep yellow kind of like canary Yellow is too light something a little bit more heavy like a Bijan yellow but anyhow So I know you canceled the just just go absolute and the attack I was wondering did you have a spec in mind for those Yeah it was the same spec Yeah Well they're ideally you know same car just a heavier arrow with",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 81,
+        "audio_energy": 0.3299037538636718,
+        "motion": 0.2502588287037037,
+        "word_count": 161,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": true,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "inspiring",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "window_0180",
+      "start": 630.0,
+      "end": 690.0,
+      "duration": 60.0,
+      "source_type": "sliding_window",
+      "source_concept_id": null,
+      "transcript": "Well actually looks good Well let's take a look Not bad I don't know I'm starting to like this more I feel like the red is a little too busy with the white pinstripe This is clean Of course I got to pick the right yellow because there are some yellows that you know I like a deep yellow kind of like canary Yellow is too light something a little bit more heavy like a Bijan yellow but anyhow So I know you canceled the just just go absolute and the attack I was wondering did you have a spec in mind for those Yeah it was the same spec Yeah Well they're ideally you know same car just a heavier arrow with a Seder spear a little more horsepower But what's cool I do like the gear shift missing I think it's just going to look more refined But I think the cool part of this car is going to be the rear So the rear of this",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 45,
+        "audio_energy": 0.3431937288271474,
+        "motion": 0.14152325000000004,
+        "word_count": 169,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "calm",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_2654",
+      "start": 648.5,
+      "end": 708.5,
+      "duration": 60.0,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "course I got to pick the right yellow because there are some yellows that you know I like a deep yellow kind of like canary Yellow is too light something a little bit more heavy like a Bijan yellow but anyhow So I know you canceled the just just go absolute and the attack I was wondering did you have a spec in mind for those Yeah it was the same spec Yeah Well they're ideally you know same car just a heavier arrow with a Seder spear a little more horsepower But what's cool I do like the gear shift missing I think it's just going to look more refined But I think the cool part of this car is going to be the rear So the rear of this car is going to be like the absolute rear end with the huge wing bigger than the Jesko attack So I think the combination of the refinement of the rear with the bigger wing of the Jesko attack is like the two in one almost So I'm getting two cars for price on one there will be work in progress before I finalize my spec",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 8,
+        "audio_energy": 0.3795163917933851,
+        "motion": 0.037293979933110365,
+        "word_count": 196,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "calm",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_2686",
+      "start": 661.327,
+      "end": 721.327,
+      "duration": 60.0,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "I know you canceled the just just go absolute and the attack I was wondering did you have a spec in mind for those Yeah it was the same spec Yeah Well they're ideally you know same car just a heavier arrow with a Seder spear a little more horsepower But what's cool I do like the gear shift missing I think it's just going to look more refined But I think the cool part of this car is going to be the rear So the rear of this car is going to be like the absolute rear end with the huge wing bigger than the Jesko attack So I think the combination of the refinement of the rear with the bigger wing of the Jesko attack is like the two in one almost So I'm getting two cars for price on one there will be work in progress before I finalize my spec but I wanted to share the first session this great exciting news There's a Seder Spears coming in 2026 and I love to get your feedback on colors spec would be covered and what else do you think",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 3,
+        "audio_energy": 0.38735537424722755,
+        "motion": 0.02083185185185184,
+        "word_count": 192,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": false,
+        "clarity_grade": "B",
+        "needs_broll": true,
+        "platform_fit": "youtube",
+        "emotion": "calm",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_2733",
+      "start": 674.5,
+      "end": 734.5,
+      "duration": 60.0,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "car just a heavier arrow with a Seder spear a little more horsepower But what's cool I do like the gear shift missing I think it's just going to look more refined But I think the cool part of this car is going to be the rear So the rear of this car is going to be like the absolute rear end with the huge wing bigger than the Jesko attack So I think the combination of the refinement of the rear with the bigger wing of the Jesko attack is like the two in one almost So I'm getting two cars for price on one there will be work in progress before I finalize my spec but I wanted to share the first session this great exciting news There's a Seder Spears coming in 2026 and I love to get your feedback on colors spec would be covered and what else do you think should be a consideration So with that said hope you guys enjoyed it Be safe Be well and see you on the next one",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 3,
+        "audio_energy": 0.3760805503219801,
+        "motion": 0.022292948717948697,
+        "word_count": 179,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_2749",
+      "start": 687.854,
+      "end": 747.854,
+      "duration": 60.0,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "rear So the rear of this car is going to be like the absolute rear end with the huge wing bigger than the Jesko attack So I think the combination of the refinement of the rear with the bigger wing of the Jesko attack is like the two in one almost So I'm getting two cars for price on one there will be work in progress before I finalize my spec but I wanted to share the first session this great exciting news There's a Seder Spears coming in 2026 and I love to get your feedback on colors spec would be covered and what else do you think should be a consideration So with that said hope you guys enjoyed it Be safe Be well and see you on the next one",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 3,
+        "audio_energy": 0.3739888851530922,
+        "motion": 0.01919199999999999,
+        "word_count": 133,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_2761",
+      "start": 700.533,
+      "end": 760.533,
+      "duration": 60.0,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "like the two in one almost So I'm getting two cars for price on one there will be work in progress before I finalize my spec but I wanted to share the first session this great exciting news There's a Seder Spears coming in 2026 and I love to get your feedback on colors spec would be covered and what else do you think should be a consideration So with that said hope you guys enjoyed it Be safe Be well and see you on the next one",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 2,
+        "audio_energy": 0.32584902448665803,
+        "motion": 0.012553971571906361,
+        "word_count": 88,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    },
+    {
+      "candidate_id": "signal_2785",
+      "start": 718.5,
+      "end": 771.74,
+      "duration": 53.24000000000001,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "be covered and what else do you think should be a consideration So with that said hope you guys enjoyed it Be safe Be well and see you on the next one",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 1,
+        "audio_energy": 0.23832070720272389,
+        "motion": 0.006942737050960729,
+        "word_count": 32,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.0,
+        "clarity": 0.0,
+        "visual_change": 0.0,
+        "emotion": 0.0,
+        "subtitle_readability": 0.0
+      },
+      "final_score": 0.0
+    }
+  ]
+}

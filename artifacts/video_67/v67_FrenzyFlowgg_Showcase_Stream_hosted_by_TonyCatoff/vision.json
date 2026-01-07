@@ -1,0 +1,442 @@
+{
+  "video_id": "v67_FrenzyFlowgg_Showcase_Stream_hosted_by_TonyCatoff",
+  "total_segments": 54,
+  "frames_analyzed": 162,
+  "segment_scores": [
+    {
+      "start": 0.0,
+      "end": 30.538864197530867,
+      "visual_engagement": 0.8,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.6,
+      "visual_notes": "Speakers show good energy and use hand gestures. The lighting is decent, and the background is colorful and engaging. However, the shots are mostly static with limited scene changes."
+    },
+    {
+      "start": 30.538864197530867,
+      "end": 61.07772839506173,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker on the left shows good energy with hand gestures and facial expressions. Lighting and background are vibrant and professional. The right speaker is more static, with less dynamic movement."
+    },
+    {
+      "start": 61.07772839506173,
+      "end": 91.6165925925926,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker on the left shows good energy with expressive facial expressions and hand gestures. The lighting and framing are professional. The background is visually appealing. The speaker on the right has less dynamic movement and expression, which slightly reduces overall engagement."
+    },
+    {
+      "start": 91.6165925925926,
+      "end": 122.15545679012347,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speakers show good energy and engagement with expressive facial expressions and hand gestures. The lighting and framing are professional, with a visually appealing background. However, the scene is mostly static with limited motion or variety."
+    },
+    {
+      "start": 122.15545679012347,
+      "end": 152.69432098765432,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker shows good energy and uses hand gestures. Lighting is well-balanced with a colorful background. Limited scene changes and static framing."
+    },
+    {
+      "start": 152.69432098765432,
+      "end": 183.2331851851852,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker on the left has good energy with expressive gestures and eye contact. The lighting and background are vibrant and professional. The right speaker is less dynamic, with minimal movement and expression. Overall, the visuals are engaging but could benefit from more dynamic cuts or effects."
+    },
+    {
+      "start": 183.2331851851852,
+      "end": 213.77204938271606,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speakers show good energy and use hand gestures. The lighting and composition are professional, with a vibrant background. However, the shots are relatively static with limited scene changes or on-screen graphics."
+    },
+    {
+      "start": 213.77204938271606,
+      "end": 244.31091358024693,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speakers show good energy and use hand gestures. The lighting is bright and the background is visually appealing. There is limited movement and variety in the frames."
+    },
+    {
+      "start": 244.31091358024693,
+      "end": 274.8497777777778,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker on the left has good energy with expressive facial expressions and hand gestures. The lighting and background are vibrant and professional. The speaker on the right is less animated, with minimal movement. The video could benefit from more dynamic cuts or on-screen graphics."
+    },
+    {
+      "start": 274.8497777777778,
+      "end": 305.38864197530864,
+      "visual_engagement": 0.7,
+      "visual_quality": 0.8,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speakers show good energy and use facial expressions and gestures. The lighting and background are appealing, but there is limited movement and variety in the shots."
+    },
+    {
+      "start": 305.38864197530864,
+      "end": 335.9275061728395,
+      "visual_engagement": 0.8,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.9,
+      "visual_notes": "High energy from speakers, good use of split-screen, dynamic graphics and text, well-lit and engaging background."
+    },
+    {
+      "start": 335.9275061728395,
+      "end": 366.4663703703704,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.8,
+      "visual_notes": "The video frames show a lively interface with multiple clips and a colorful design. The presence of on-screen graphics and text adds to the visual dynamics. The speaker appears engaged, though not prominently featured. The production quality is decent with good lighting and composition."
+    },
+    {
+      "start": 366.4663703703704,
+      "end": 397.00523456790125,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker shows moderate energy with some facial expressions and gestures. The lighting and composition are decent, but the background is primarily digital. There is some movement and on-screen graphics, but the scene is mostly static."
+    },
+    {
+      "start": 397.00523456790125,
+      "end": 427.5440987654321,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker's presence is moderate with some facial expressions and gestures. The video quality is decent with good lighting and framing. There is limited movement and visual variety, with few scene changes or effects."
+    },
+    {
+      "start": 427.5440987654321,
+      "end": 458.082962962963,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker's presence is somewhat low-energy with minimal facial expressions and gestures. The production quality is decent with clear lighting and professional framing. There is some visual variety with on-screen graphics and text, but the overall dynamics are moderate."
+    },
+    {
+      "start": 458.082962962963,
+      "end": 488.62182716049386,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The video frames show a screen presentation with minimal speaker presence. The lighting and composition are decent, but the engagement is low due to limited facial expressions and body language. Visual dynamics are moderate with some on-screen graphics."
+    },
+    {
+      "start": 488.62182716049386,
+      "end": 519.1606913580247,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows moderate energy with some facial expressions and gestures. Lighting and framing are decent, but the scene is static with minimal motion or variety."
+    },
+    {
+      "start": 519.1606913580247,
+      "end": 549.6995555555555,
+      "visual_engagement": 0.5,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker's presence is somewhat engaging with moderate energy. The lighting and framing are decent, but the background is mostly digital and static. There is some movement and visual variety with on-screen graphics and text, but overall it feels a bit static."
+    },
+    {
+      "start": 549.6995555555555,
+      "end": 580.2384197530864,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows moderate energy with some facial expressions and gestures. Lighting and framing are decent, but the background is somewhat busy. There is minimal motion and variety with limited scene changes."
+    },
+    {
+      "start": 580.2384197530864,
+      "end": 610.7772839506173,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows moderate energy with some facial expressions and gestures. The lighting and framing are decent, but the background is digital and somewhat static. There is minimal movement and few scene changes, with limited on-screen graphics."
+    },
+    {
+      "start": 610.7772839506173,
+      "end": 641.3161481481482,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows moderate energy with some facial expressions and gestures. The lighting and framing are decent, but the background is mostly digital interface, which may not be very engaging. Visual dynamics are limited with minimal scene changes or effects."
+    },
+    {
+      "start": 641.3161481481482,
+      "end": 671.855012345679,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The video features a screen recording with minimal speaker presence. The visuals are primarily static with some on-screen graphics and text. Lighting and composition are decent, but the overall energy is low due to lack of direct engagement with the audience."
+    },
+    {
+      "start": 671.855012345679,
+      "end": 702.3938765432099,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows some energy and uses gestures, but the overall engagement is moderate. The video quality is decent with good lighting and clear visuals. However, the dynamics are limited with minimal scene changes and static shots."
+    },
+    {
+      "start": 702.3938765432099,
+      "end": 732.9327407407408,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker appears in a small window with limited expressions and gestures. The main focus is on the screen content, which is well-lit and has a clean layout. There is some variety in the video content shown, but the overall shot is static with minimal movement."
+    },
+    {
+      "start": 732.9327407407408,
+      "end": 763.4716049382716,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The video frames show a screen recording with minimal speaker presence. The lighting and composition are decent, but the visual engagement is low due to lack of facial expressions and body language. There are some on-screen graphics, but overall, the visuals are static."
+    },
+    {
+      "start": 763.4716049382716,
+      "end": 794.0104691358025,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows moderate engagement with some facial expressions and gestures. The video quality is decent with clear visuals but lacks dynamic elements and scene changes."
+    },
+    {
+      "start": 794.0104691358025,
+      "end": 824.5493333333334,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker's presence is minimal with limited facial expressions and gestures. The production quality is decent with clear visuals and good lighting. There is some visual variety with on-screen graphics and different scenes, but overall movement is limited."
+    },
+    {
+      "start": 824.5493333333334,
+      "end": 855.0881975308642,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows moderate energy with some facial expressions and gestures. Lighting and framing are decent, but the background is somewhat cluttered. Visual dynamics are limited with minimal scene changes and effects."
+    },
+    {
+      "start": 855.0881975308642,
+      "end": 885.6270617283951,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.5,
+      "visual_dynamics": 0.3,
+      "visual_notes": "The speaker's presence is somewhat low-energy with minimal facial expressions and gestures. The lighting is adequate but not exceptional, and the framing is basic with a cluttered background. There is little movement or variety in the visuals, with static shots and minimal on-screen graphics."
+    },
+    {
+      "start": 885.6270617283951,
+      "end": 916.165925925926,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.5,
+      "visual_dynamics": 0.7,
+      "visual_notes": "The speaker shows moderate energy with some facial expressions and gestures. Lighting and framing are average, with a cluttered background. There is some motion and variety with on-screen graphics and scene changes."
+    },
+    {
+      "start": 916.165925925926,
+      "end": 946.7047901234569,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows moderate energy with some facial expressions and gestures. The lighting and framing are decent, but the background is busy with screen content. There is limited motion and variety, with mostly static shots and minimal on-screen graphics."
+    },
+    {
+      "start": 946.7047901234569,
+      "end": 977.2436543209877,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker's presence is minimal with limited facial expressions and gestures. The lighting and framing are decent, but the scene lacks dynamic elements and variety."
+    },
+    {
+      "start": 977.2436543209877,
+      "end": 1007.7825185185186,
+      "visual_engagement": 0.5,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker shows moderate energy with some facial expressions and gestures. The lighting and composition are decent, but the background is a bit cluttered. There is some movement and on-screen text, but overall visual dynamics are limited."
+    },
+    {
+      "start": 1007.7825185185186,
+      "end": 1038.3213827160494,
+      "visual_engagement": 0.3,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.4,
+      "visual_notes": "The video frames show a screen recording with minimal speaker presence. The visuals are mostly static with limited movement or variety. The lighting and composition are decent, but the overall engagement is low due to lack of dynamic elements."
+    },
+    {
+      "start": 1038.3213827160494,
+      "end": 1068.8602469135803,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker's presence is low-energy with minimal facial expressions and gestures. Lighting and framing are adequate but not exceptional. The video lacks dynamic elements like scene changes or engaging graphics."
+    },
+    {
+      "start": 1068.8602469135803,
+      "end": 1099.399111111111,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker has limited presence with minimal facial expressions and gestures. The lighting and composition are decent, but the video lacks dynamic elements and variety."
+    },
+    {
+      "start": 1099.399111111111,
+      "end": 1129.937975308642,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "Limited speaker presence with low energy. Decent lighting and professional interface. Minimal movement and static shot."
+    },
+    {
+      "start": 1129.937975308642,
+      "end": 1160.4768395061728,
+      "visual_engagement": 0.5,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker shows moderate energy with some facial expressions and gestures. The lighting and composition are decent, but the background is primarily screen content. There is some visual variety with screen changes and graphics."
+    },
+    {
+      "start": 1160.4768395061728,
+      "end": 1191.0157037037038,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker's presence is low with minimal facial expressions and gestures. The video has decent lighting and professional framing, but lacks dynamic movement and variety."
+    },
+    {
+      "start": 1191.0157037037038,
+      "end": 1221.5545679012346,
+      "visual_engagement": 0.3,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.4,
+      "visual_notes": "Low speaker presence, static layout, moderate visual quality with clear interface."
+    },
+    {
+      "start": 1221.5545679012346,
+      "end": 1252.0934320987656,
+      "visual_engagement": 0.5,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.4,
+      "visual_notes": "The speaker's presence is moderate with some facial expressions and gestures. Lighting and composition are decent but not highly professional. The scene is mostly static with minimal movement or variety."
+    },
+    {
+      "start": 1252.0934320987656,
+      "end": 1282.6322962962963,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.3,
+      "visual_notes": "The speaker appears in a small inset, limiting engagement. The main screen shows a static interface with minimal movement or variety. Lighting and framing are adequate but not particularly dynamic or professional."
+    },
+    {
+      "start": 1282.6322962962963,
+      "end": 1313.1711604938273,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows some enthusiasm with facial expressions and gestures. Lighting and framing are decent, but the background is mostly digital graphics. Visual dynamics are limited with minimal scene changes."
+    },
+    {
+      "start": 1313.1711604938273,
+      "end": 1343.710024691358,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.3,
+      "visual_notes": "The speaker's presence is minimal with limited facial expressions and gestures. The video has decent lighting and composition but lacks dynamic elements and scene changes."
+    },
+    {
+      "start": 1343.710024691358,
+      "end": 1374.248888888889,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.5,
+      "visual_notes": "Low speaker energy, minimal movement, decent lighting, static background with on-screen graphics."
+    },
+    {
+      "start": 1374.248888888889,
+      "end": 1404.7877530864198,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker's presence is limited with minimal facial expressions and hand gestures. Lighting and framing are decent, but the background is static and lacks variety. The video includes some on-screen graphics, but overall motion and scene changes are limited."
+    },
+    {
+      "start": 1404.7877530864198,
+      "end": 1435.3266172839508,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows moderate energy with some facial expressions and gestures. The lighting and framing are decent, but the background is a bit cluttered. There is minimal movement and variety in the frames."
+    },
+    {
+      "start": 1435.3266172839508,
+      "end": 1465.8654814814815,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.3,
+      "visual_notes": "The speaker's presence is minimal and lacks dynamic energy. The video has decent lighting and a professional appearance, but the frame is mostly static with little movement or variety."
+    },
+    {
+      "start": 1465.8654814814815,
+      "end": 1496.4043456790125,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.3,
+      "visual_notes": "The speaker's presence is low due to small frame size and limited visibility. Lighting and framing are adequate but not highly professional. The scene is static with minimal movement or visual effects."
+    },
+    {
+      "start": 1496.4043456790125,
+      "end": 1526.9432098765433,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows some energy with facial expressions and gestures. The lighting and composition are decent, but the background is static with minimal scene changes or effects."
+    },
+    {
+      "start": 1526.9432098765433,
+      "end": 1557.4820740740743,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "The speaker shows moderate energy with some facial expressions and gestures. The video has decent lighting and framing, but the background is mostly static with limited motion or variety."
+    },
+    {
+      "start": 1557.4820740740743,
+      "end": 1588.020938271605,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.3,
+      "visual_notes": "The speaker appears in a small window with limited visibility, reducing engagement. The lighting and framing are adequate but not exceptional. The background is static, with minimal motion or visual variety."
+    },
+    {
+      "start": 1588.020938271605,
+      "end": 1618.559802469136,
+      "visual_engagement": 0.4,
+      "visual_quality": 0.6,
+      "visual_dynamics": 0.3,
+      "visual_notes": "The frames show a static screen with minimal speaker presence. The speaker is visible in a small inset, limiting engagement. Lighting and composition are adequate, but the overall setup lacks dynamic elements or variety."
+    },
+    {
+      "start": 1618.559802469136,
+      "end": 1649.0986666666668,
+      "visual_engagement": 0.6,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.5,
+      "visual_notes": "Moderate engagement with some facial expressions and gestures. Decent lighting and composition, but limited scene changes and visual effects."
+    }
+  ],
+  "overall_visual_engagement": 0.5203703703703703,
+  "overall_visual_quality": 0.6814814814814818,
+  "overall_visual_dynamics": 0.5148148148148148
+}

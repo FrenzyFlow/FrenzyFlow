@@ -1,0 +1,18 @@
+{
+  "video_id": "Alex Jones - My Labubu just pulled a major 67.",
+  "total_segments": 1,
+  "frames_analyzed": 3,
+  "segment_scores": [
+    {
+      "start": 0.0,
+      "end": 34.735,
+      "visual_engagement": 0.8,
+      "visual_quality": 0.7,
+      "visual_dynamics": 0.6,
+      "visual_notes": "The speaker shows good energy and uses hand gestures. The setting is festive with a Christmas tree, but the lighting and composition are average. Limited scene changes and static framing."
+    }
+  ],
+  "overall_visual_engagement": 0.8,
+  "overall_visual_quality": 0.7,
+  "overall_visual_dynamics": 0.6
+}

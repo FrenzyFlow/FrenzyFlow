@@ -1,0 +1,64 @@
+{
+  "packages": [
+    {
+      "candidate_id": "window_0019",
+      "rank": 1,
+      "start": 22.5,
+      "end": 67.5,
+      "duration": 45.0,
+      "final_score": 0.496,
+      "platform": "shorts",
+      "title": "Epic Touchdowns: Georgia Bulldogs Show Their Strength!",
+      "description": "Watch as the Georgia Bulldogs deliver an electrifying performance with stunning touchdowns and incredible plays! McIntosh and Stroud lead the charge in this thrilling highlight reel. Don't miss the excitement of college football at its finest!",
+      "hook_text": "Unbelievable touchdowns from Georgia!",
+      "hashtags": [
+        "GeorgiaBulldogs",
+        "CollegeFootball",
+        "Touchdown"
+      ],
+      "lower_third": "Georgia Bulldogs Highlights",
+      "broll_prompts": [],
+      "cta": "Like, share, and subscribe for more epic moments!"
+    },
+    {
+      "candidate_id": "scene_7292",
+      "rank": 2,
+      "start": 89.4,
+      "end": 119.0,
+      "duration": 29.599999999999994,
+      "final_score": 0.496,
+      "platform": "shorts",
+      "title": "Epic Touchdowns: Ohio State vs. Georgia Highlights",
+      "description": "Watch the thrilling moments as Ohio State takes the lead with two incredible touchdowns in this heart-pounding game! Experience the excitement of college football in just 29.6 seconds as the Buckeyes and Bulldogs battle for glory.",
+      "hook_text": "Unbelievable touchdowns you can't miss!",
+      "hashtags": [
+        "collegefootball",
+        "OhioState",
+        "highlights"
+      ],
+      "lower_third": "Ohio State Touchdown Highlights",
+      "broll_prompts": [],
+      "cta": "Like, share, and follow for more!"
+    },
+    {
+      "candidate_id": "scene_0000",
+      "rank": 3,
+      "start": 0.0,
+      "end": 15.0,
+      "duration": 15.0,
+      "final_score": 0.42,
+      "platform": "shorts",
+      "title": "Stroud's Brilliant Pass to Marvin Harrison Jr for TD!",
+      "description": "Watch as Stroud brilliantly directs his receivers and flips a perfect pass to Marvin Harrison Jr. for a stunning touchdown! This moment showcases elite talent in college football. Don't miss out on this electrifying play!",
+      "hook_text": "Epic touchdown moment you can't miss!",
+      "hashtags": [
+        "CollegeFootball",
+        "Touchdown",
+        "MarvinHarrisonJr"
+      ],
+      "lower_third": "Stroud to Harrison Jr. TD!",
+      "broll_prompts": [],
+      "cta": "Like, share, and follow for more highlights!"
+    }
+  ]
+}

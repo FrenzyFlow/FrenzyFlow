@@ -1,0 +1,154 @@
+{
+  "video_name": "test_video",
+  "analysis_date": "2025-12-27 00:53:56",
+  "metadata": {
+    "filename": "test_video.mp4",
+    "resolution": "480x270",
+    "width": 480,
+    "height": 270,
+    "fps": 29.97,
+    "total_frames": 450,
+    "duration_seconds": 15.02,
+    "duration_formatted": "00:15",
+    "file_size_mb": 0.62,
+    "file_size_bytes": 648906
+  },
+  "brightness_analysis": {
+    "average": 111.39,
+    "min": 91.12,
+    "max": 142.4,
+    "samples": 15
+  },
+  "motion_analysis": {
+    "average_motion": 40.2,
+    "max_motion": 131.27,
+    "min_motion": 8.56
+  },
+  "scene_detection": {
+    "total_scenes": 10,
+    "scenes": [
+      {
+        "frame": 80,
+        "timestamp": 2.67,
+        "timestamp_formatted": "00:02",
+        "difference_score": 41.18
+      },
+      {
+        "frame": 83,
+        "timestamp": 2.77,
+        "timestamp_formatted": "00:02",
+        "difference_score": 38.24
+      },
+      {
+        "frame": 84,
+        "timestamp": 2.8,
+        "timestamp_formatted": "00:02",
+        "difference_score": 36.16
+      },
+      {
+        "frame": 100,
+        "timestamp": 3.34,
+        "timestamp_formatted": "00:03",
+        "difference_score": 37.17
+      },
+      {
+        "frame": 165,
+        "timestamp": 5.51,
+        "timestamp_formatted": "00:05",
+        "difference_score": 46.99
+      },
+      {
+        "frame": 256,
+        "timestamp": 8.54,
+        "timestamp_formatted": "00:08",
+        "difference_score": 66.1
+      },
+      {
+        "frame": 332,
+        "timestamp": 11.08,
+        "timestamp_formatted": "00:11",
+        "difference_score": 58.75
+      },
+      {
+        "frame": 392,
+        "timestamp": 13.08,
+        "timestamp_formatted": "00:13",
+        "difference_score": 45.2
+      },
+      {
+        "frame": 408,
+        "timestamp": 13.61,
+        "timestamp_formatted": "00:13",
+        "difference_score": 33.22
+      },
+      {
+        "frame": 448,
+        "timestamp": 14.95,
+        "timestamp_formatted": "00:14",
+        "difference_score": 40.56
+      }
+    ]
+  },
+  "extracted_frames": [
+    {
+      "filename": "frame_001_t0s.jpg",
+      "frame_number": 0,
+      "timestamp": 0.0,
+      "path": "frames/test_video/frame_001_t0s.jpg"
+    },
+    {
+      "filename": "frame_002_t1s.jpg",
+      "frame_number": 45,
+      "timestamp": 1.5,
+      "path": "frames/test_video/frame_002_t1s.jpg"
+    },
+    {
+      "filename": "frame_003_t3s.jpg",
+      "frame_number": 90,
+      "timestamp": 3.0,
+      "path": "frames/test_video/frame_003_t3s.jpg"
+    },
+    {
+      "filename": "frame_004_t4s.jpg",
+      "frame_number": 135,
+      "timestamp": 4.5,
+      "path": "frames/test_video/frame_004_t4s.jpg"
+    },
+    {
+      "filename": "frame_005_t6s.jpg",
+      "frame_number": 180,
+      "timestamp": 6.01,
+      "path": "frames/test_video/frame_005_t6s.jpg"
+    },
+    {
+      "filename": "frame_006_t7s.jpg",
+      "frame_number": 225,
+      "timestamp": 7.51,
+      "path": "frames/test_video/frame_006_t7s.jpg"
+    },
+    {
+      "filename": "frame_007_t9s.jpg",
+      "frame_number": 270,
+      "timestamp": 9.01,
+      "path": "frames/test_video/frame_007_t9s.jpg"
+    },
+    {
+      "filename": "frame_008_t10s.jpg",
+      "frame_number": 315,
+      "timestamp": 10.51,
+      "path": "frames/test_video/frame_008_t10s.jpg"
+    },
+    {
+      "filename": "frame_009_t12s.jpg",
+      "frame_number": 360,
+      "timestamp": 12.01,
+      "path": "frames/test_video/frame_009_t12s.jpg"
+    },
+    {
+      "filename": "frame_010_t13s.jpg",
+      "frame_number": 405,
+      "timestamp": 13.51,
+      "path": "frames/test_video/frame_010_t13s.jpg"
+    }
+  ]
+}

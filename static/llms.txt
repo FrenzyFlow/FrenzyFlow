@@ -1,0 +1,52 @@
+# Frenzy - AI-Powered Video Clipping Platform
+# https://frenzyflow.app
+# Last updated: 2025-12-28
+
+## About Frenzy
+
+Frenzy is an AI-powered video clipping platform designed to transform long-form content into viral-ready social media clips for TikTok, YouTube Shorts, and Instagram Reels.
+
+## Key Features
+
+- **AI Clip Generation**: Uses Whisper transcription and GPT-4o to detect viral moments in videos
+- **Smart Auto-Reframe**: MediaPipe-powered face tracking for dynamic 9:16 vertical reframe
+- **Hollywood VFX**: Professional visual effects including bloom, light leaks, camera shake, and anime-style effects
+- **Frenzy Mode**: Beat-synced effects that pulse with music (zoom, flash, color boost)
+- **12 Caption Styles**: Word-by-word highlighting with ASS subtitle format support
+- **AI Background Music**: 18 genres including electronic, hip-hop, trap, lofi, and orchestral
+- **Speed Control**: Slow-motion (0.25x-0.99x) and fast-forward (1.01x-4.0x) with pitch preservation
+- **Virality Scoring**: AI-powered analysis of hook, payoff, clarity, and engagement potential
+
+## Use Cases
+
+1. Content creators repurposing long-form podcasts and interviews
+2. YouTubers creating Shorts from their main channel content
+3. Social media managers generating clips for multiple platforms
+4. Marketers creating promotional video snippets
+5. Educators turning lectures into bite-sized learning content
+
+## Pricing Tiers
+
+- **Starter**: $15/month - 150 minutes, 10 clips/video, AI voiceover
+- **Pro**: $29/month - 500 minutes, unlimited clips, voice cloning, 2 team seats
+- **Business**: $79/month - 2,000 minutes, 10 team seats, white-label exports
+
+## Technical Stack
+
+- Backend: Python/Flask with PostgreSQL
+- Video Processing: FFmpeg, OpenCV, MediaPipe
+- AI: OpenAI Whisper + GPT-4o, ElevenLabs TTS
+- Music Generation: MusicGen via Replicate
+
+## API & Integration
+
+Currently no public API. Contact support@frenzyflow.app for enterprise integrations.
+
+## Support
+
+- Website: https://frenzyflow.app
+- Email: support@frenzyflow.app
+
+## Social
+
+- Product updates available on the platform dashboard

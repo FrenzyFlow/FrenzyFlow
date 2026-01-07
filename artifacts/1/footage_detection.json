@@ -1,0 +1,14 @@
+{
+  "detectedType": "mixed",
+  "confidence": 0.5,
+  "signals": {
+    "avgShotLengthSec": 20.53,
+    "angleClusters": 4,
+    "totalShots": 6,
+    "screenShareRatio": 0.0,
+    "slideRatio": 0.0,
+    "splitRatio": 0.0,
+    "pipRatio": 0.5,
+    "screenShareDetected": false
+  }
+}

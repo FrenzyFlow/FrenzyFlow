@@ -1,0 +1,34 @@
+{
+  "video_id": 0,
+  "total_concepts": 2,
+  "concepts": [
+    {
+      "concept_id": "concept_001",
+      "start": 0.0,
+      "end": 15.399999618530273,
+      "concept_label": "intro",
+      "concept_summary": "For too long noise has drowned out real creators The loudest accounts ruled the ...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_002",
+      "start": 15.399999618530273,
+      "end": 31.959999084472656,
+      "concept_label": "outro",
+      "concept_summary": "filters noise spots truths and rewards impact that actually matters Real influen...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    }
+  ]
+}
