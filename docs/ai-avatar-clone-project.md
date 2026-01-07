@@ -1,167 +1,171 @@
-# Self-Hosted AI Avatar Clone System
+# AI Avatar Clone System
 ## Project Overview
 
-Build a self-hosted AI avatar cloning system that allows users to:
-1. Clone their appearance from video/photos
-2. Clone their voice
-3. Generate talking head videos on-demand
-4. Own all model data locally (no ongoing SaaS subscriptions)
-5. Future: Optionally stream live with their avatar (R&D phase)
+Build an AI avatar system that allows users to:
+1. Clone their appearance and voice
+2. Generate talking head videos on-demand
+3. Use best-in-class AI models (Sora, Veo, ElevenLabs voice)
+4. Optionally stream live with their AI avatar
+5. Simple architecture with minimal infrastructure
 
 ---
 
-## Architecture Approach: Control Plane + GPU Worker Split
+## Primary Approach: ElevenLabs All-in-One Platform
 
-**Critical Design Decision:** Replit cannot run SadTalker/Wav2Lip/Duix.Avatar effectively. The system must use a **control-plane/compute-worker split**:
+ElevenLabs launched **Image & Video (Beta)** in November 2025, integrating the best AI models into one platform. This dramatically simplifies our architecture.
 
-- **Replit (Control Plane):** API server, database, user interface, job orchestration
-- **External GPU Worker (Compute Plane):** RunPod/Vast.ai/Lambda for avatar training and video generation
+### What ElevenLabs Provides
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                    REPLIT (CONTROL PLANE)                       │
-│  ┌─────────────────────────────────────────────────────────┐    │
-│  │ Flask API │ PostgreSQL │ Redis │ React Frontend         │    │
-│  └─────────────────────────────────────────────────────────┘    │
-└─────────────────────────────────────────────────────────────────┘
-                                │
-                        Job Queue / API Calls
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│              EXTERNAL GPU WORKER (COMPUTE PLANE)                │
-│              (RunPod / Vast.ai / Lambda Labs)                   │
-│  ┌─────────────────────────────────────────────────────────┐    │
-│  │ Duix.Avatar │ XTTS Voice │ GFPGAN │ Model Storage       │    │
-│  └─────────────────────────────────────────────────────────┘    │
-└─────────────────────────────────────────────────────────────────┘
-                                │
-                        Secure Model Sync
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    OBJECT STORAGE (S3/R2)                       │
-│  ┌─────────────────────────────────────────────────────────┐    │
-│  │ User Models (encrypted) │ Generated Videos │ Voice Data │    │
-│  └─────────────────────────────────────────────────────────┘    │
-└─────────────────────────────────────────────────────────────────┘
-```
+| Feature | Models/Tech | Quality |
+|---------|-------------|---------|
+| Video Generation | OpenAI Sora 2 Pro, Google Veo 3.1, Kling 2.5 | Best-in-class |
+| Image Generation | Nanobanana, Flux Kontext, GPT Image | Production-ready |
+| Voice Cloning | ElevenLabs native | Industry-leading |
+| Lip-Sync | OmniHuman 1.5, Veed LipSync | Realistic |
+| Music/SFX | ElevenMusic, Text-to-SFX | Professional |
+| Studio Editor | Timeline, captions, collaboration | Full editing |
+
+### Why This Approach
+
+**Before (Complex):** 5+ separate tools, GPU workers, self-hosted ML
+**Now (Simple):** Single API, ElevenLabs handles all compute
 
 ---
 
-## Technology Stack (Revised)
-
-### Control Plane (Replit)
-
-| Component | Technology | Purpose |
-|-----------|------------|---------|
-| Backend API | Python Flask | Job orchestration, user management |
-| Database | PostgreSQL | User data, job tracking, metadata |
-| Job Queue | Redis + RQ | Queue GPU jobs to external workers |
-| Frontend | React + Tailwind | User interface |
-| Auth | Replit Auth | User authentication |
-| Storage Proxy | Replit Object Storage | Cache/proxy for user assets |
-
-### Compute Plane (External GPU)
-
-| Component | Technology | Purpose |
-|-----------|------------|---------|
-| Avatar Engine | Duix.Avatar | All-in-one avatar training + generation |
-| Voice Cloning | XTTS v2 (Coqui) | Self-hosted voice cloning (no subscription) |
-| Voice Fallback | OpenVoice | Alternative open-source option |
-| Face Enhancement | GFPGAN | Quality enhancement for generated videos |
-| LLM (Optional) | Ollama + Llama 3 | Offline LLM for conversational features |
-
-### Key Changes from Initial Plan:
-1. **Removed redundancy:** Duix.Avatar handles what SadTalker+Wav2Lip did - no need for both
-2. **Self-hosted voice by default:** XTTS replaces ElevenLabs as primary (ElevenLabs optional for quality)
-3. **GPU offloaded:** All ML workloads run on external GPU, not Replit
-4. **Offline LLM option:** Ollama for users who want zero cloud dependencies
-
----
-
-## System Architecture (Detailed)
+## System Architecture (Simplified)
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                         USER INTERFACE                          │
 │                    (React + Tailwind Frontend)                  │
 │  ┌─────────────────────────────────────────────────────────┐    │
-│  │ Avatar Manager │ Voice Manager │ Video Generator │ Library│   │
+│  │ Avatar Setup │ Voice Clone │ Video Generator │ Library  │    │
 │  └─────────────────────────────────────────────────────────┘    │
 └─────────────────────────────────────────────────────────────────┘
                                 │
                                 ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                    FLASK API (CONTROL PLANE)                    │
+│                    FLASK API (Replit Backend)                   │
 │  ┌─────────────┬─────────────┬─────────────┬─────────────────┐  │
-│  │ Avatar API  │ Voice API   │ Video API   │ GPU Worker API  │  │
+│  │ User Mgmt   │ Voice API   │ Video API   │ Project Mgmt    │  │
 │  └─────────────┴─────────────┴─────────────┴─────────────────┘  │
 │  ┌─────────────────────────────────────────────────────────┐    │
-│  │ Consent Verification │ Content Moderation │ Rate Limiting│   │
+│  │ Consent Verification │ Job Tracking │ Content Library   │    │
 │  └─────────────────────────────────────────────────────────┘    │
 └─────────────────────────────────────────────────────────────────┘
-                                │
-           ┌────────────────────┼────────────────────┐
-           ▼                    ▼                    ▼
+          │                     │                     │
+          ▼                     ▼                     ▼
 ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────────┐
 │   PostgreSQL    │  │     Redis       │  │  Object Storage     │
-│                 │  │                 │  │  (Encrypted)        │
-│ - Users         │  │ - Job Queue     │  │ - Model files       │
-│ - Avatars       │  │ - Session cache │  │ - Voice models      │
-│ - Voices        │  │ - Rate limits   │  │ - Generated videos  │
+│                 │  │                 │  │                     │
+│ - Users         │  │ - Job Queue     │  │ - User assets       │
+│ - Projects      │  │ - Session cache │  │ - Generated videos  │
+│ - Voice clones  │  │                 │  │ - Reference images  │
 │ - Videos        │  │                 │  │                     │
-│ - GPU Jobs      │  │                 │  │                     │
-│ - Consent logs  │  │                 │  │                     │
 └─────────────────┘  └─────────────────┘  └─────────────────────┘
                                 │
-                    Secure API / Webhook
+                    ElevenLabs API (handles all ML)
                                 │
                                 ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                    GPU WORKER SERVICE                           │
-│              (RunPod Serverless / Vast.ai Pod)                  │
-│  ┌─────────────────────────────────────────────────────────┐    │
-│  │ Worker API (FastAPI)                                     │    │
-│  │ ├── POST /train-avatar     (input: video → model)       │    │
-│  │ ├── POST /generate-video   (input: audio+model → video) │    │
-│  │ ├── POST /clone-voice      (input: audio → voice model) │    │
-│  │ └── GET  /health                                        │    │
-│  └─────────────────────────────────────────────────────────┘    │
-│  ┌─────────────────────────────────────────────────────────┐    │
-│  │ Duix.Avatar │ XTTS │ GFPGAN │ FFmpeg                    │    │
-│  └─────────────────────────────────────────────────────────┘    │
+│                    ELEVENLABS PLATFORM                          │
+│  ┌─────────────┬─────────────┬─────────────┬─────────────────┐  │
+│  │ Sora 2 Pro  │ Voice Clone │ OmniHuman   │ Studio 3.0      │  │
+│  │ Veo 3.1     │ v3 Model    │ Lip-Sync    │ Timeline        │  │
+│  │ Kling 2.5   │ 70+ langs   │             │ Captions        │  │
+│  └─────────────┴─────────────┴─────────────┴─────────────────┘  │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## Database Schema (Enhanced)
+## Technology Stack
+
+### Backend (Replit)
+
+| Component | Technology | Purpose |
+|-----------|------------|---------|
+| Backend API | Python Flask | Orchestration, user management |
+| Database | PostgreSQL | User data, projects, tracking |
+| Job Queue | Redis + RQ | Async job handling |
+| Auth | Replit Auth | User authentication |
+| Storage | Object Storage | User uploads, generated content |
+
+### AI Services (ElevenLabs API)
+
+| Feature | API Endpoint | Purpose |
+|---------|--------------|---------|
+| Voice Cloning | `/v1/voice-clones` | Create voice from audio sample |
+| Text-to-Speech | `/v1/text-to-speech` | Generate speech with cloned voice |
+| Video Generation | `/v1/video` | Sora/Veo/Kling video creation |
+| Lip-Sync | `/v1/lip-sync` | OmniHuman facial animation |
+| Image Generation | `/v1/image` | Reference images, thumbnails |
+
+### Frontend
+
+| Component | Technology |
+|-----------|------------|
+| Framework | React 18 |
+| Styling | Tailwind CSS |
+| State | React Query |
+| Routing | React Router |
+
+---
+
+## Core Workflow
+
+### 1. Voice Cloning
+```
+User uploads 30-60s audio → ElevenLabs API → Voice ID stored
+```
+
+### 2. Avatar Setup
+```
+User uploads reference photo → Stored for lip-sync → OmniHuman model
+```
+
+### 3. Video Generation
+```
+User enters script → Voice synthesis → Video generation → Lip-sync → Final video
+```
+
+### 4. Full Pipeline
+```python
+# Simplified workflow
+def generate_avatar_video(user_id, script, voice_id, reference_image):
+    # 1. Generate speech with cloned voice
+    audio = elevenlabs.text_to_speech(
+        text=script,
+        voice_id=voice_id,
+        model_id="eleven_v3"
+    )
+    
+    # 2. Generate video with lip-sync
+    video = elevenlabs.generate_video(
+        audio=audio,
+        reference_image=reference_image,
+        model="omnihuman_1.5"
+    )
+    
+    # 3. Store and return
+    video_url = storage.upload(video)
+    save_to_database(user_id, video_url)
+    
+    return video_url
+```
+
+---
+
+## Database Schema
 
 ```sql
 -- Users table
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     email VARCHAR(255) UNIQUE NOT NULL,
+    elevenlabs_api_key_encrypted TEXT,
     consent_agreed_at TIMESTAMP,
     created_at TIMESTAMP DEFAULT NOW()
-);
-
--- Avatar models table
-CREATE TABLE avatars (
-    id SERIAL PRIMARY KEY,
-    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
-    name VARCHAR(255),
-    model_path VARCHAR(512),
-    model_checksum VARCHAR(64),
-    model_size_bytes BIGINT,
-    encrypted BOOLEAN DEFAULT TRUE,
-    training_video_path VARCHAR(512),
-    preview_image_path VARCHAR(512),
-    status VARCHAR(50) DEFAULT 'pending',
-    error_message TEXT,
-    created_at TIMESTAMP DEFAULT NOW(),
-    updated_at TIMESTAMP DEFAULT NOW()
 );
 
 -- Voice clones table
@@ -169,14 +173,19 @@ CREATE TABLE voice_clones (
     id SERIAL PRIMARY KEY,
     user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
     name VARCHAR(255),
-    provider VARCHAR(50) DEFAULT 'xtts',
-    model_path VARCHAR(512),
-    model_checksum VARCHAR(64),
-    model_size_bytes BIGINT,
-    encrypted BOOLEAN DEFAULT TRUE,
+    elevenlabs_voice_id VARCHAR(255),
     sample_audio_path VARCHAR(512),
     status VARCHAR(50) DEFAULT 'pending',
-    error_message TEXT,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Avatar profiles table
+CREATE TABLE avatar_profiles (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    name VARCHAR(255),
+    reference_image_path VARCHAR(512),
+    voice_clone_id INTEGER REFERENCES voice_clones(id),
     created_at TIMESTAMP DEFAULT NOW()
 );
 
@@ -184,273 +193,155 @@ CREATE TABLE voice_clones (
 CREATE TABLE generated_videos (
     id SERIAL PRIMARY KEY,
     user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
-    avatar_id INTEGER REFERENCES avatars(id),
-    voice_id INTEGER REFERENCES voice_clones(id),
-    input_text TEXT,
-    input_audio_path VARCHAR(512),
+    avatar_profile_id INTEGER REFERENCES avatar_profiles(id),
+    input_script TEXT,
+    video_model VARCHAR(50),
     output_path VARCHAR(512),
-    output_checksum VARCHAR(64),
-    output_size_bytes BIGINT,
     duration_seconds FLOAT,
-    resolution VARCHAR(20),
+    elevenlabs_job_id VARCHAR(255),
+    credits_used INTEGER,
     status VARCHAR(50) DEFAULT 'pending',
     error_message TEXT,
     created_at TIMESTAMP DEFAULT NOW()
 );
 
--- GPU jobs table (for tracking external GPU work)
-CREATE TABLE gpu_jobs (
-    id SERIAL PRIMARY KEY,
-    user_id INTEGER REFERENCES users(id),
-    job_type VARCHAR(50) NOT NULL,
-    external_job_id VARCHAR(255),
-    worker_provider VARCHAR(50),
-    payload JSONB,
-    status VARCHAR(50) DEFAULT 'pending',
-    result JSONB,
-    error TEXT,
-    gpu_seconds_used FLOAT,
-    cost_usd DECIMAL(10,4),
-    attempts INTEGER DEFAULT 0,
-    max_attempts INTEGER DEFAULT 3,
-    created_at TIMESTAMP DEFAULT NOW(),
-    started_at TIMESTAMP,
-    completed_at TIMESTAMP
-);
-
--- Consent log table (legal requirement for voice/likeness cloning)
+-- Consent log table
 CREATE TABLE consent_logs (
     id SERIAL PRIMARY KEY,
     user_id INTEGER REFERENCES users(id),
     consent_type VARCHAR(50),
     ip_address VARCHAR(45),
-    user_agent TEXT,
-    consent_text TEXT,
     agreed_at TIMESTAMP DEFAULT NOW()
 );
-
--- Streaming sessions table (for future live streaming)
-CREATE TABLE streaming_sessions (
-    id SERIAL PRIMARY KEY,
-    user_id INTEGER REFERENCES users(id),
-    avatar_id INTEGER REFERENCES avatars(id),
-    voice_id INTEGER REFERENCES voice_clones(id),
-    session_token VARCHAR(255) UNIQUE,
-    status VARCHAR(50) DEFAULT 'active',
-    started_at TIMESTAMP DEFAULT NOW(),
-    ended_at TIMESTAMP,
-    total_seconds FLOAT
-);
 ```
 
 ---
 
-## Build Phases (Revised Priority)
+## Build Phases
 
-### Phase 1: Infrastructure + GPU Worker (Week 1-2)
-**Priority: Highest - foundation must be solid before UI**
-
+### Phase 1: Core Infrastructure (Week 1)
 - [ ] Set up Replit project with Flask backend
-- [ ] Configure PostgreSQL database with enhanced schema
+- [ ] Configure PostgreSQL database
 - [ ] Set up Redis for job queue
-- [ ] **Design GPU worker API contract**
-- [ ] **Set up RunPod serverless template with Duix.Avatar**
-- [ ] Implement secure model sync between worker and storage
-- [ ] Add encrypted object storage for model files
-- [ ] Implement job retry logic with exponential backoff
-- [ ] Add observability/logging (structured logs)
+- [ ] Implement Replit Auth
+- [ ] Set up object storage for uploads
+- [ ] Integrate ElevenLabs API client
 
-### Phase 2: Avatar Training Pipeline (Week 2-3)
-- [ ] Build video upload endpoint with validation
-- [ ] Implement consent verification workflow
-- [ ] Queue training jobs to GPU worker
-- [ ] Handle webhook callbacks for job completion
-- [ ] Store trained models in encrypted storage
-- [ ] Add training progress tracking
-
-### Phase 3: Voice Cloning (Week 3)
-- [ ] Integrate XTTS v2 on GPU worker (self-hosted, no subscription)
+### Phase 2: Voice Cloning (Week 1-2)
 - [ ] Build audio upload interface
-- [ ] Implement voice training pipeline
-- [ ] Store voice models with user
-- [ ] Optional: Add ElevenLabs as premium fallback
+- [ ] Implement consent verification flow
+- [ ] Integrate ElevenLabs voice cloning API
+- [ ] Store voice clone references
+- [ ] Add voice preview/testing
 
-### Phase 4: Video Generation (Week 4)
-- [ ] Build text-to-video pipeline
-- [ ] Connect voice synthesis + avatar model
-- [ ] Implement quality enhancement (GFPGAN)
-- [ ] Add video download/streaming
-- [ ] Implement lifecycle policies for old videos
+### Phase 3: Avatar Setup (Week 2)
+- [ ] Build reference image upload
+- [ ] Create avatar profile management
+- [ ] Link voice clones to avatar profiles
+- [ ] Add avatar preview functionality
 
-### Phase 5: Frontend (Week 5)
-- [ ] Dashboard with avatar management
-- [ ] Training/generation progress UI
+### Phase 4: Video Generation (Week 2-3)
+- [ ] Build script input interface
+- [ ] Integrate ElevenLabs video API (Sora/Veo/Kling options)
+- [ ] Add lip-sync with OmniHuman
+- [ ] Implement job tracking and progress
+- [ ] Create video library with download
+
+### Phase 5: Frontend Polish (Week 3-4)
+- [ ] Dashboard with project management
+- [ ] Generation wizard (step-by-step)
 - [ ] Video library with preview
-- [ ] Settings and model management
-- [ ] Consent and privacy controls
-
-### Phase 6: Live Streaming (Future R&D)
-**Deferred - requires significant GPU infrastructure**
-- [ ] Research feasibility benchmarks
-- [ ] Evaluate batch-mode vs true real-time
-- [ ] Build prototype if benchmarks pass
+- [ ] Settings and preferences
+- [ ] Usage tracking and credits display
 
 ---
 
-## GPU Worker Service Design
+## ElevenLabs API Integration
 
-### RunPod Serverless Template
-
+### Voice Cloning
 ```python
-# worker/handler.py
-import runpod
-from duix_avatar import DuixAvatar
-from xtts import XTTS
-import boto3
+from elevenlabs import ElevenLabs
 
-def handler(event):
-    job_type = event["input"]["job_type"]
-    
-    if job_type == "train_avatar":
-        return train_avatar(event["input"])
-    elif job_type == "generate_video":
-        return generate_video(event["input"])
-    elif job_type == "clone_voice":
-        return clone_voice(event["input"])
-    else:
-        return {"error": f"Unknown job type: {job_type}"}
+client = ElevenLabs(api_key="YOUR_API_KEY")
 
-def train_avatar(input_data):
-    video_url = input_data["video_url"]
-    output_key = input_data["output_key"]
-    
-    avatar = DuixAvatar()
-    model_path = avatar.train(video_url)
-    
-    upload_to_storage(model_path, output_key)
-    return {"status": "complete", "model_key": output_key}
+# Clone voice from audio file
+voice = client.voices.clone(
+    name="User Voice Clone",
+    files=["sample.mp3"],
+    description="Cloned voice for avatar"
+)
 
-def generate_video(input_data):
-    avatar_model_url = input_data["avatar_model_url"]
-    audio_url = input_data["audio_url"]
-    output_key = input_data["output_key"]
-    
-    avatar = DuixAvatar()
-    avatar.load_model(avatar_model_url)
-    video_path = avatar.generate(audio_url)
-    
-    upload_to_storage(video_path, output_key)
-    return {"status": "complete", "video_key": output_key}
-
-def clone_voice(input_data):
-    audio_url = input_data["audio_url"]
-    output_key = input_data["output_key"]
-    
-    xtts = XTTS()
-    voice_model = xtts.clone(audio_url)
-    
-    upload_to_storage(voice_model, output_key)
-    return {"status": "complete", "voice_key": output_key}
-
-runpod.serverless.start({"handler": handler})
+voice_id = voice.voice_id  # Store this
 ```
 
-### API Contract: Control Plane ↔ GPU Worker
-
-```yaml
-# Train Avatar
-POST /runsync
-{
-  "input": {
-    "job_type": "train_avatar",
-    "video_url": "https://storage.example.com/uploads/video.mp4",
-    "output_key": "users/123/avatars/abc123/model.pth",
-    "webhook_url": "https://app.example.com/api/webhooks/gpu-job"
-  }
-}
-
-# Response (async via webhook)
-{
-  "id": "job-xyz",
-  "status": "COMPLETED",
-  "output": {
-    "status": "complete",
-    "model_key": "users/123/avatars/abc123/model.pth"
-  }
-}
-```
-
----
-
-## Security & Compliance
-
-### Consent Verification (Required)
+### Text-to-Speech with Cloned Voice
 ```python
-def require_consent(user_id, consent_type):
-    consent = ConsentLog.query.filter_by(
-        user_id=user_id,
-        consent_type=consent_type
-    ).first()
-    
-    if not consent:
-        raise ConsentRequiredError(
-            f"User must agree to {consent_type} terms before proceeding"
-        )
+audio = client.text_to_speech.convert(
+    voice_id=voice_id,
+    text="Hello, this is my AI clone speaking.",
+    model_id="eleven_v3",
+    output_format="mp3_44100_128"
+)
 ```
 
-### Model Encryption at Rest
-- All model files encrypted with AES-256 before storage
-- Encryption keys stored in Replit Secrets (per-user)
-- Decryption happens only on GPU worker during inference
+### Video Generation with Lip-Sync
+```python
+# Generate video from reference image + audio
+video = client.video.generate(
+    model="omnihuman_1.5",
+    reference_image="path/to/photo.jpg",
+    audio=audio,
+    output_format="mp4"
+)
+```
 
-### Content Moderation Hooks
-- Pre-training video scan for inappropriate content
-- Post-generation video scan before delivery
-- Abuse detection for voice cloning requests
+### Streaming (Real-Time)
+```python
+from elevenlabs import stream
 
----
+# Real-time streaming for live applications
+audio_stream = client.text_to_speech.stream(
+    voice_id=voice_id,
+    text="Live streaming text...",
+    model_id="eleven_v3"
+)
 
-## Cost Analysis (Revised)
-
-### GPU Worker Costs (RunPod Serverless)
-
-| Operation | GPU Required | Time | Cost |
-|-----------|--------------|------|------|
-| Train avatar | RTX 3090 | ~10-20 min | $0.80-1.60 |
-| Generate 1-min video | RTX 3090 | ~2-5 min | $0.16-0.40 |
-| Clone voice (XTTS) | RTX 3090 | ~5 min | $0.40 |
-
-### Storage Costs
-
-| Item | Size | Monthly Cost |
-|------|------|--------------|
-| Avatar model | ~500MB | $0.01 |
-| Voice model | ~100MB | $0.002 |
-| Generated video (1 min) | ~50MB | $0.001 |
-
-### Total Cost per User (Example)
-- Train 1 avatar: $1.50
-- Train 1 voice: $0.40
-- Generate 10 videos: $2.00
-- Storage (1 month): $0.05
-- **Total initial setup: ~$4**
-- **Per video after: ~$0.20**
+stream(audio_stream)
+```
 
 ---
 
-## Risk Mitigation
+## Cost Analysis
 
-| Risk | Mitigation |
-|------|------------|
-| GPU availability/cost spikes | Multi-provider support (RunPod + Vast.ai), spot instances |
-| Pipeline fragility (ML models fail) | Retry logic, fallback models, graceful degradation |
-| Legal issues (voice cloning) | Mandatory consent workflow, audit logs, terms of service |
-| Live streaming infeasibility | Batch-first UX (generate clips, not real-time), defer streaming to R&D |
-| Model storage costs | Lifecycle policies (auto-delete old videos), user storage limits |
+### ElevenLabs Pricing (Estimated)
+
+| Model | Credits per Generation | Est. Cost |
+|-------|----------------------|-----------|
+| Sora 2 Pro (10s video) | 12,000 | ~$0.50 |
+| Veo 3.1 (10s video) | 8,000 | ~$0.35 |
+| Kling 2.5 (10s video) | 6,000 | ~$0.25 |
+| Voice clone (initial) | 500 | ~$0.02 |
+| Text-to-speech (1000 chars) | 200 | ~$0.01 |
+| OmniHuman lip-sync | 4,000 | ~$0.15 |
+
+### Monthly Plans
+
+| Plan | Credits | Best For |
+|------|---------|----------|
+| Free | Limited | Testing |
+| Starter | 30,000 | Light usage |
+| Creator | 100,000 | Regular content |
+| Pro | 500,000 | Heavy usage |
+
+### Cost per Avatar Video (1 minute)
+- Voice synthesis: ~$0.05
+- Video generation (Veo 3.1): ~$2.00
+- Lip-sync: ~$0.50
+- **Total: ~$2.50-3.00 per minute**
 
 ---
 
-## API Endpoints Summary
+## API Endpoints
 
 ```
 Authentication:
@@ -459,55 +350,103 @@ POST   /api/auth/logout
 GET    /api/auth/user
 
 Consent:
-POST   /api/consent/agree               - Record user consent
-GET    /api/consent/status              - Check consent status
-
-Avatars:
-GET    /api/avatars                     - List user's avatars
-POST   /api/avatars/upload              - Upload training video
-POST   /api/avatars/{id}/train          - Start training (queues GPU job)
-GET    /api/avatars/{id}/status         - Training status
-DELETE /api/avatars/{id}                - Delete avatar + model
+POST   /api/consent/agree
+GET    /api/consent/status
 
 Voice Clones:
-GET    /api/voices                      - List voice clones
-POST   /api/voices/upload               - Upload voice sample
-POST   /api/voices/{id}/clone           - Start cloning (queues GPU job)
-DELETE /api/voices/{id}                 - Delete voice + model
+GET    /api/voices                     - List voice clones
+POST   /api/voices/upload              - Upload audio sample
+POST   /api/voices/clone               - Start cloning
+GET    /api/voices/{id}/preview        - Preview voice
+DELETE /api/voices/{id}                - Delete voice
+
+Avatar Profiles:
+GET    /api/avatars                    - List avatar profiles
+POST   /api/avatars                    - Create avatar profile
+PUT    /api/avatars/{id}               - Update avatar
+DELETE /api/avatars/{id}               - Delete avatar
 
 Video Generation:
-POST   /api/videos/generate             - Generate new video
-GET    /api/videos                      - List generated videos
-GET    /api/videos/{id}                 - Get video details
-GET    /api/videos/{id}/download        - Download video
-DELETE /api/videos/{id}                 - Delete video
+POST   /api/videos/generate            - Generate new video
+GET    /api/videos                     - List generated videos
+GET    /api/videos/{id}                - Get video details
+GET    /api/videos/{id}/status         - Check generation status
+GET    /api/videos/{id}/download       - Download video
+DELETE /api/videos/{id}                - Delete video
 
-GPU Jobs (Internal):
-GET    /api/jobs/{id}/status            - Check GPU job status
-POST   /api/webhooks/gpu-job            - Receive GPU job completion
-
-Admin/Debug:
-GET    /api/health                      - Health check
-GET    /api/metrics                     - Usage metrics
+Usage:
+GET    /api/usage                      - Credits used/remaining
 ```
+
+---
+
+## Security & Compliance
+
+### Consent Verification
+- Required before voice cloning
+- Required before avatar creation
+- Logged with timestamp and IP
+
+### Data Storage
+- User uploads stored in encrypted object storage
+- Voice clone IDs stored (not raw models - ElevenLabs hosts)
+- Videos can be downloaded and deleted
+
+### API Key Management
+- User can bring their own ElevenLabs API key
+- Or use shared API key with per-user tracking
+- Keys stored encrypted in database
+
+---
+
+## Fallback: Self-Hosted Option
+
+For users who want zero ongoing subscription costs, offer an alternative path:
+
+| Component | Self-Hosted Alternative |
+|-----------|------------------------|
+| Voice Cloning | XTTS v2 (Coqui TTS) |
+| Avatar/Video | Duix.Avatar |
+| Lip-Sync | Wav2Lip |
+| LLM | Ollama + Llama 3 |
+
+**Trade-off:** More complex setup, needs GPU, lower quality
+
+This can be Phase 6+ if there's demand.
+
+---
+
+## Comparison: ElevenLabs vs Self-Hosted
+
+| Factor | ElevenLabs | Self-Hosted |
+|--------|------------|-------------|
+| Setup time | Hours | Days/Weeks |
+| Quality | Best-in-class | Good |
+| Cost model | Per-use credits | Upfront GPU |
+| Maintenance | Zero | Ongoing |
+| Data ownership | Cloud-hosted | Full control |
+| Offline capable | No | Yes |
+| Infrastructure | None needed | GPU server |
+
+**Recommendation:** Start with ElevenLabs for MVP, add self-hosted option later if needed.
 
 ---
 
 ## Next Steps
 
-1. **Create new Replit project** for this system (separate from Frenzy Flow)
-2. **Set up RunPod account** and create serverless template with Duix.Avatar + XTTS
-3. **Build control plane API** with job queue and storage integration
-4. **Implement consent workflow** before any training features
-5. **Test end-to-end** avatar training → video generation pipeline
-6. **Build frontend** once backend is proven
-7. **Benchmark live streaming feasibility** in future R&D phase
+1. **Create new Replit project** (separate from Frenzy Flow)
+2. **Set up ElevenLabs account** and get API key
+3. **Build Flask backend** with voice cloning integration
+4. **Implement consent flow** (required for cloning)
+5. **Add video generation** with lip-sync
+6. **Build React frontend** for user interface
+7. **Test end-to-end** voice clone → video generation
 
 ---
 
 ## References
 
-- Duix.Avatar: https://github.com/duixcom/Duix-Avatar
-- XTTS (Coqui): https://github.com/coqui-ai/TTS
-- RunPod Serverless: https://docs.runpod.io/serverless
-- GFPGAN: https://github.com/TencentARC/GFPGAN
+- ElevenLabs Image & Video: https://elevenlabs.io/image-video
+- ElevenLabs API Docs: https://elevenlabs.io/docs
+- ElevenLabs Python SDK: https://github.com/elevenlabs/elevenlabs-python
+- Studio 3.0: https://elevenlabs.io/blog/introducing-elevenlabs-image-and-video
