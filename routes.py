@@ -2358,16 +2358,20 @@ def api_get_videos():
     from models import Video, DownloadJob
     from sqlalchemy.orm import joinedload
     
-    # Check cache first (10 second TTL for videos list)
-    cache_key = f"user_videos:{current_user.id}"
-    cached = api_cache.get(cache_key)
-    if cached:
-        return jsonify(cached)
-    
     # Eager load download_jobs to avoid N+1 queries
     videos = Video.query.options(
         joinedload(Video.download_jobs)
     ).filter_by(user_id=current_user.id).order_by(Video.created_at.desc()).all()
+    
+    # Check if any video is actively downloading
+    has_active_downloads = any(v.status in ('downloading', 'pending') for v in videos)
+    
+    # Use cache only if no active downloads (2s TTL for faster updates)
+    cache_key = f"user_videos:{current_user.id}"
+    if not has_active_downloads:
+        cached = api_cache.get(cache_key)
+        if cached:
+            return jsonify(cached)
     
     result = []
     for v in videos:
@@ -2382,6 +2386,19 @@ def api_get_videos():
             if latest_job:
                 job_id = latest_job.id
         
+        # For active downloads, get real-time progress from in-memory dict
+        progress = v.download_progress or 0
+        speed = v.download_speed or ''
+        eta = v.download_eta or ''
+        
+        if v.status in ('downloading', 'pending'):
+            with progress_lock:
+                live_progress = download_progress.get(v.id)
+                if live_progress:
+                    progress = live_progress.get('percent', progress)
+                    speed = live_progress.get('speed', speed)
+                    eta = live_progress.get('eta', eta)
+        
         result.append({
             'id': v.id,
             'url': v.url,
@@ -2394,13 +2411,16 @@ def api_get_videos():
             'status': v.status,
             'error_message': v.error_message,
             'created_at': v.created_at.isoformat() if v.created_at else None,
-            'download_progress': v.download_progress or 0,
-            'download_speed': v.download_speed or '',
-            'download_eta': v.download_eta or '',
+            'download_progress': progress,
+            'download_speed': speed,
+            'download_eta': eta,
             'job_id': job_id
         })
-    # Cache for 10 seconds
-    api_cache.set(cache_key, result, ttl=10)
+    
+    # Only cache if no active downloads
+    if not has_active_downloads:
+        api_cache.set(cache_key, result, ttl=5)
+    
     return jsonify(result)
 
 

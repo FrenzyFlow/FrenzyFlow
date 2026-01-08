@@ -9721,7 +9721,21 @@
 
         function startAutoRefresh() {
             if (!refreshInterval) {
-                refreshInterval = setInterval(loadVideos, 5000);
+                // Check if any downloads are active for faster polling
+                const hasActiveDownloads = allVideos.some(v => v.status === 'downloading' || v.status === 'pending');
+                const interval = hasActiveDownloads ? 2000 : 5000;
+                refreshInterval = setInterval(() => {
+                    loadVideos();
+                    // Adjust polling rate based on active downloads
+                    const stillDownloading = allVideos.some(v => v.status === 'downloading' || v.status === 'pending');
+                    if (stillDownloading && refreshInterval) {
+                        clearInterval(refreshInterval);
+                        refreshInterval = setInterval(loadVideos, 2000);
+                    } else if (!stillDownloading && refreshInterval) {
+                        clearInterval(refreshInterval);
+                        refreshInterval = setInterval(loadVideos, 5000);
+                    }
+                }, interval);
             }
         }
 
