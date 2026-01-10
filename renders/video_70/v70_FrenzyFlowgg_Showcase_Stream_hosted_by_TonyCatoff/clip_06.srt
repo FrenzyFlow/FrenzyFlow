@@ -1,0 +1,108 @@
+1
+00:00:00,000 --> 00:00:01,919
+Thumbnails pop up And so we
+
+2
+00:00:01,919 --> 00:00:05,839
+have some really cool features when
+
+3
+00:00:05,839 --> 00:00:07,440
+it comes to it You can
+
+4
+00:00:07,440 --> 00:00:09,079
+download the clip as it is
+
+5
+00:00:09,079 --> 00:00:10,419
+right So you see this clip
+
+6
+00:00:10,419 --> 00:00:12,299
+is 45 seconds This is 60
+
+7
+00:00:12,299 --> 00:00:15,639
+seconds This is 43 seconds This
+
+8
+00:00:15,639 --> 00:00:18,059
+one is let's say 31 seconds
+
+9
+00:00:18,179 --> 00:00:19,440
+You can play Right let's see
+
+10
+00:00:19,440 --> 00:00:22,099
+what the results are No way
+
+11
+00:00:22,099 --> 00:00:22,339
+I have this in the clip
+
+12
+00:00:22,339 --> 00:00:32,119
+for you Right and so 
+
+13
+00:00:32,319 --> 00:00:33,979
+That's awesome And what is this
+
+14
+00:00:33,979 --> 00:00:35,199
+number that we're seeing out of
+
+15
+00:00:35,199 --> 00:00:36,679
+100 That's 68 out of 100
+
+16
+00:00:36,739 --> 00:00:38,059
+What is that telling us Yeah
+
+17
+00:00:38,059 --> 00:00:40,299
+so that's the virality score So
+
+18
+00:00:40,299 --> 00:00:41,919
+what that does is that tells
+
+19
+00:00:41,919 --> 00:00:43,679
+you how likely this clip is
+
+20
+00:00:43,679 --> 00:00:45,259
+to go viral if you were
+
+21
+00:00:45,259 --> 00:00:46,959
+to post it right And so
+
+22
+00:00:46,959 --> 00:00:49,799
+it's a full analysis of previous
+
+23
+00:00:49,799 --> 00:00:52,719
+videos that have gone viral that
+
+24
+00:00:52,719 --> 00:00:54,119
+are online that we have been
+
+25
+00:00:54,119 --> 00:00:57,019
+monitoring the AI agent monitors And
+
+26
+00:00:57,019 --> 00:00:58,179
+so it gives you a score
+
+27
+00:00:58,179 --> 00:00:59,799
+once it clips it
+

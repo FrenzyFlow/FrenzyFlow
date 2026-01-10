@@ -1,0 +1,136 @@
+1
+00:00:00,000 --> 00:00:01,639
+you know and you guys put
+
+2
+00:00:01,639 --> 00:00:03,679
+out some awesome content all throughout
+
+3
+00:00:04,360 --> 00:00:05,039
+Tell us a little bit more
+
+4
+00:00:05,039 --> 00:00:06,720
+about this problem statement that you
+
+5
+00:00:06,720 --> 00:00:08,539
+guys are specifically attacking with Frenzy
+
+6
+00:00:08,539 --> 00:00:11,639
+Flow Yeah so in the space
+
+7
+00:00:11,660 --> 00:00:13,139
+you're starting to see you saw
+
+8
+00:00:13,139 --> 00:00:14,460
+a lot of it last year
+
+9
+00:00:15,399 --> 00:00:18,899
+of clipping right The ability to
+
+10
+00:00:18,899 --> 00:00:20,880
+put out this long like long
+
+11
+00:00:20,880 --> 00:00:23,179
+form content is it has its
+
+12
+00:00:23,179 --> 00:00:24,360
+niche and has this group of
+
+13
+00:00:24,360 --> 00:00:25,619
+people that love long form but
+
+14
+00:00:25,619 --> 00:00:27,020
+a lot of people love short
+
+15
+00:00:27,020 --> 00:00:28,779
+form content reels and shorts and
+
+16
+00:00:28,779 --> 00:00:29,940
+things like that And so you
+
+17
+00:00:29,940 --> 00:00:31,520
+see a lot of these streamers
+
+18
+00:00:31,520 --> 00:00:33,279
+they're doing these you know 10
+
+19
+00:00:33,279 --> 00:00:35,059
+hour 24 hour streams and so
+
+20
+00:00:35,059 --> 00:00:37,199
+on and so forth And their
+
+21
+00:00:37,199 --> 00:00:38,839
+audience that watches that is dedicated
+
+22
+00:00:38,839 --> 00:00:40,160
+to that is great but the
+
+23
+00:00:40,160 --> 00:00:41,979
+ones that are actually where you're
+
+24
+00:00:41,979 --> 00:00:43,820
+feeding the algorithm to they're not
+
+25
+00:00:43,820 --> 00:00:45,380
+gonna watch these five 10 hour
+
+26
+00:00:45,380 --> 00:00:47,139
+streams So they use something called
+
+27
+00:00:47,139 --> 00:00:50,080
+clipping and they clip in thousands
+
+28
+00:00:50,080 --> 00:00:51,440
+of clips you know what I
+
+29
+00:00:51,440 --> 00:00:52,300
+mean And then they just push
+
+30
+00:00:52,300 --> 00:00:53,160
+them out and push them out
+
+31
+00:00:53,160 --> 00:00:54,440
+and push them out And that's
+
+32
+00:00:54,440 --> 00:00:55,860
+how they build up their user
+
+33
+00:00:55,860 --> 00:00:57,880
+base So the problem that we're
+
+34
+00:00:57,880 --> 00:00:59,720
+solving is on the decentralization
+

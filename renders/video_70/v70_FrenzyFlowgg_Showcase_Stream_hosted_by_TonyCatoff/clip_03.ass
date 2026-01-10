@@ -1,0 +1,44 @@
+[Script Info]
+Title: Frenzy Clip Subtitles
+ScriptType: v4.00+
+Collisions: Normal
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,48,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,2,2,40,40,200,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.05,Default,,0,0,0,,I don't know why we
+Dialogue: 0,0:00:01.05,0:00:01.75,Default,,0,0,0,,build some of these things
+Dialogue: 0,0:00:01.77,0:00:04.03,Default,,0,0,0,,but we do it Where
+Dialogue: 0,0:00:04.03,0:00:05.57,Default,,0,0,0,,you can input anyone's X
+Dialogue: 0,0:00:05.57,0:00:08.47,Default,,0,0,0,,account and the agent monitors
+Dialogue: 0,0:00:08.47,0:00:09.77,Default,,0,0,0,,that account and if a
+Dialogue: 0,0:00:09.77,0:00:12.57,Default,,0,0,0,,clip goes viral it reclips
+Dialogue: 0,0:00:12.57,0:00:14.44,Default,,0,0,0,,it for you and then
+Dialogue: 0,0:00:14.44,0:00:15.39,Default,,0,0,0,,adds it to your account
+Dialogue: 0,0:00:15.41,0:00:16.41,Default,,0,0,0,,I mean you don't have
+Dialogue: 0,0:00:16.41,0:00:17.73,Default,,0,0,0,,to use it It's a
+Dialogue: 0,0:00:17.73,0:00:19.65,Default,,0,0,0,,wait list thing I don't
+Dialogue: 0,0:00:19.65,0:00:20.59,Default,,0,0,0,,know why we wanted to
+Dialogue: 0,0:00:20.59,0:00:21.91,Default,,0,0,0,,build it but what the
+Dialogue: 0,0:00:21.91,0:00:22.51,Default,,0,0,0,,hell you know what I
+Dialogue: 0,0:00:22.51,0:00:23.65,Default,,0,0,0,,mean Like it's one of
+Dialogue: 0,0:00:23.65,0:00:25.89,Default,,0,0,0,,those things where some people
+Dialogue: 0,0:00:25.89,0:00:27.09,Default,,0,0,0,,have a way of pushing
+Dialogue: 0,0:00:27.09,0:00:28.33,Default,,0,0,0,,their content and wanting to
+Dialogue: 0,0:00:28.33,0:00:29.47,Default,,0,0,0,,grab content that they like
+Dialogue: 0,0:00:29.47,0:00:30.39,Default,,0,0,0,,and so on and so
+Dialogue: 0,0:00:30.39,0:00:32.91,Default,,0,0,0,,forth So it's definitely another
+Dialogue: 0,0:00:32.91,0:00:35.13,Default,,0,0,0,,monetization way for people to
+Dialogue: 0,0:00:35.13,0:00:37.09,Default,,0,0,0,,use it Simple pricing we
+Dialogue: 0,0:00:37.09,0:00:38.41,Default,,0,0,0,,have it's free you get
+Dialogue: 0,0:00:38.41,0:00:40.77,Default,,0,0,0,,60 credits a month 15
+Dialogue: 0,0:00:40.79,0:00:42.71,Default,,0,0,0,,29 and 79 bucks And
+Dialogue: 0,0:00:42.71,0:00:44.35,Default,,0,0,0,,later on next stream when
+Dialogue: 0,0:00:44.35,0:00:44.88,Default,,0,0,0,,we talk about

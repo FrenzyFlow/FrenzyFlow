@@ -1,0 +1,1351 @@
+{
+  "video_id": 0,
+  "total_candidates": 22,
+  "scoring_formula": {
+    "hook": 0.28,
+    "payoff": 0.18,
+    "clarity": 0.14,
+    "visual_change": 0.14,
+    "emotion": 0.1,
+    "subtitle_readability": 0.08,
+    "visual_continuity": 0.08
+  },
+  "candidates": [
+    {
+      "candidate_id": "window_0332",
+      "start": 1282.5,
+      "end": 1327.5,
+      "duration": 45.0,
+      "source_type": "sliding_window",
+      "source_concept_id": null,
+      "transcript": "is no more of the multi prompting Like give me what I want You know what I mean Absolutely Why don't you tell us a little bit more about the tokenomics Yeah absolutely We can jump into it Let me get back to here So we're gonna jump back and jumping into Frenzy So a lot of people say okay cool Clipping's great Love clipping Why the token Why Frenzy What does it do Tell me a bit more about it and so on and so forth So we love these great unique simple utility ways to talk about the Frenzy token So I love it I love this I'm just smiling",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 2,
+        "audio_energy": 0.22638867863136825,
+        "motion": 0.020363820987654314,
+        "word_count": 112,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": true,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.85,
+        "payoff": 1.0,
+        "clarity": 1.0,
+        "visual_change": 0.65,
+        "emotion": 0.9,
+        "subtitle_readability": 1.0,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.899,
+      "rank": 1,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Strong hook in first 2 seconds",
+        "Excited emotional tone",
+        "Crystal clear audio"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 85.0,
+        "energy_score": 22.6,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 83.0,
+        "caption_sync_passed": true,
+        "quality_grade": "S"
+      },
+      "rank_explanation": "Top factors: Payoff (100%), Clarity (100%)"
+    },
+    {
+      "candidate_id": "signal_2190",
+      "start": 1539.5,
+      "end": 1584.5,
+      "duration": 45.0,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "So you know that was just the four that we have coming out Absolutely sweet my dude Absolutely love it Coming in I'm so game to try this out I wanna subscribe and be a Frenzy holder So you've absolutely sold me The platform is sick So so dope Massively jam packed like I said such a you know elite combination of AI and web three that's you know rarely seen at this you know truly peak level So thank you so much Where can we find out more about you and about you know the project in general Frenzy Yeah absolutely So Frenzy Flow is a Venture Studios product from Venture Mind AI So we're",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.395615253812044,
+        "motion": 0.014476240740740736,
+        "word_count": 116,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": true,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.75,
+        "payoff": 1.0,
+        "clarity": 1.0,
+        "visual_change": 0.33,
+        "emotion": 0.9,
+        "subtitle_readability": 1.0,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.8262,
+      "rank": 2,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Strong hook in first 2 seconds",
+        "Excited emotional tone",
+        "Crystal clear audio"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 75.0,
+        "energy_score": 39.6,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 85.9,
+        "caption_sync_passed": true,
+        "quality_grade": "A"
+      },
+      "rank_explanation": "Top factors: Payoff (100%), Clarity (100%)"
+    },
+    {
+      "candidate_id": "window_0388",
+      "start": 1200.0,
+      "end": 1260.0,
+      "duration": 60.0,
+      "source_type": "sliding_window",
+      "source_concept_id": null,
+      "transcript": "when it comes to how you want to clip videos or how you want to do long form content maybe in or even adding the AI agent to the original video that you download before you start clipping it just to kind of make it a bit of your own right Because when you see clips online they're customized they have like B roll they have custom logos they have a lot of custom B roll that rolls out to something funny and memes and so on So clipping is becoming very unique as opposed to just standard straightforward And so we want to make sure that you're able to do that as easy as possible right Without having to go into a lot of these large software these software sasses to where you're paying extra dollars and so on That are all extremely expensive very difficult to use and yeah just quite",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.22466981797513597,
+        "motion": 0.005519430555555555,
+        "word_count": 153,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": true,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "funny",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.85,
+        "payoff": 0.8,
+        "clarity": 1.0,
+        "visual_change": 0.322,
+        "emotion": 0.9,
+        "subtitle_readability": 1.0,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.8171,
+      "rank": 3,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Strong hook in first 2 seconds",
+        "Funny emotional tone",
+        "Crystal clear audio"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 85.0,
+        "energy_score": 22.5,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 85.0,
+        "caption_sync_passed": true,
+        "quality_grade": "A"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Emotion (90%)"
+    },
+    {
+      "candidate_id": "signal_0137",
+      "start": 90.0,
+      "end": 146.89999389648438,
+      "duration": 56.899993896484375,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "Frenzy Flow Yeah so when it comes to the team how we build in house for Venture Studios is that we try to bring products to the community that are already done right And so we're able to build fast we're able to build good And we focus on this idea of how can we bring a product that is Solana based that people can build a community around and that is something that they could use every single day right And so when it comes to the team of course it's myself as the lead developer and founder You know it's funny I think founders today really have to be a bit technical right And because even being technical doesn't have to be this hard push of learning how to do full stack code front end back end stuff like that But you need to be able to understand the product you need to be able to control the product the timelines are a lot better",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.18392946465553126,
+        "motion": 0.10533820175438592,
+        "word_count": 167,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": true,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "funny",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.75,
+        "payoff": 0.8,
+        "clarity": 1.0,
+        "visual_change": 0.414,
+        "emotion": 0.9,
+        "subtitle_readability": 0.7,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.778,
+      "rank": 4,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Strong hook in first 2 seconds",
+        "Funny emotional tone",
+        "Crystal clear audio"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 75.0,
+        "energy_score": 18.4,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 97.8,
+        "caption_sync_passed": true,
+        "quality_grade": "A"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Emotion (90%)"
+    },
+    {
+      "candidate_id": "signal_2097",
+      "start": 1371.5,
+      "end": 1428.300048828125,
+      "duration": 56.800048828125,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "look like for someone that does a great video You know what I mean And just bringing more marketing awareness and everything and usage towards the Frenzy platform And so you have to be on a paid service not the highest paid service but at least a 15 one And that's where the token comes in again on the subscription discount If you pay in the Frenzy token once we launch of course if you pay in a Frenzy token you get 15  off of your monthly tier every single month right And so that 15 you minus 15  off of that right So we're trying to make it as accessible as possible in order for you to start participating and getting the rewards on your clip going viral But you have the clip with us and it doesn't have to be on X It could be on any platform out there It's completely up to you",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.20852925173224154,
+        "motion": 0.005895080203442876,
+        "word_count": 159,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": true,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "inspiring",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.75,
+        "payoff": 0.8,
+        "clarity": 1.0,
+        "visual_change": 0.278,
+        "emotion": 0.9,
+        "subtitle_readability": 0.7,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.7589,
+      "rank": 5,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Strong hook in first 2 seconds",
+        "Inspiring emotional tone",
+        "Crystal clear audio"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 75.0,
+        "energy_score": 20.9,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 93.3,
+        "caption_sync_passed": true,
+        "quality_grade": "A"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Emotion (90%)"
+    },
+    {
+      "candidate_id": "signal_0760",
+      "start": 560.4600219726562,
+      "end": 605.4600219726562,
+      "duration": 45.0,
+      "source_type": "signal_silence_boundary",
+      "source_concept_id": null,
+      "transcript": "I don't know why we build some of these things but we do it Where you can input anyone's X account and the agent monitors that account and if a clip goes viral it reclips it for you and then adds it to your account I mean you don't have to use it It's a wait list thing I don't know why we wanted to build it but what the hell you know what I mean Like it's one of those things where some people have a way of pushing their content and wanting to grab content that they like and so on and so forth So it's definitely another monetization way for people to use it Simple pricing we have it's free you get 60 credits a month 15 29 and 79 bucks And later on next stream when we talk about",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.2322056260174708,
+        "motion": 0.016634345679012348,
+        "word_count": 143,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": true,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.75,
+        "payoff": 1.0,
+        "clarity": 1.0,
+        "visual_change": 0.327,
+        "emotion": 0.5,
+        "subtitle_readability": 0.5,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.7458,
+      "rank": 6,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Strong hook in first 2 seconds",
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 75.0,
+        "energy_score": 23.2,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 105.9,
+        "caption_sync_passed": true,
+        "quality_grade": "B+"
+      },
+      "rank_explanation": "Top factors: Payoff (100%), Clarity (100%)"
+    },
+    {
+      "candidate_id": "signal_0333",
+      "start": 258.7200012207031,
+      "end": 318.7200012207031,
+      "duration": 60.0,
+      "source_type": "signal_silence_boundary",
+      "source_concept_id": null,
+      "transcript": "That's one big thing with us is you always keep your content It's always stored We never have access to it So even if you're on a free service or you're not on our paid service you still get to keep all of your content and everything like that We also on the free side you get to re up credits every single month It's not a hard pull on the software side and the backend API side for you to give out a couple of free credits for everyone So for those that don't have a lot of money to start clipping and they wanna create some content it's a better way for them and Web3 to do it as well Yeah Absolutely Super fascinating Let's go ahead and dive into a demo I wanna see what it looks like Of course I'm doing a lot of streams myself So personally very intrigued and I totally resonate with that I mean it's so hard to if somebody focuses on content to kind of come in and then a lot of times I have to allocate",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.2824176233898464,
+        "motion": 0.1354540185185185,
+        "word_count": 186,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": true,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.6,
+        "payoff": 0.8,
+        "clarity": 1.0,
+        "visual_change": 0.42,
+        "emotion": 0.5,
+        "subtitle_readability": 0.5,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.6808,
+      "rank": 7,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Good opening hook",
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 60.0,
+        "energy_score": 28.2,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 103.3,
+        "caption_sync_passed": true,
+        "quality_grade": "B+"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Payoff (80%)"
+    },
+    {
+      "candidate_id": "signal_1146",
+      "start": 804.167,
+      "end": 859.5599975585938,
+      "duration": 55.39299755859372,
+      "source_type": "signal_scene_change",
+      "source_concept_id": null,
+      "transcript": "And this is our AI editor And so on the backend we have some really cool things working with some different language models Runway Gen3 GPT Whispers or OpenAI Whispers to where you can prompt what you want inside of this video now right Changing the backgrounds making it from daytime to nighttime dub the video in Spanish or French or Russian or anything like that Or you can manually edit right And so when you manually edit it comes back here and this gives you a little bit more control right Like hey I want you to add a custom logo and I want it on the top right hand side and I want it large",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 11,
+        "audio_energy": 0.22417737679188923,
+        "motion": 0.04638145808263138,
+        "word_count": 117,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.4,
+        "payoff": 0.8,
+        "clarity": 1.0,
+        "visual_change": 0.534,
+        "emotion": 0.5,
+        "subtitle_readability": 1.0,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.6808,
+      "rank": 8,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 40.0,
+        "energy_score": 22.4,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 70.4,
+        "caption_sync_passed": true,
+        "quality_grade": "B+"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Payoff (80%)"
+    },
+    {
+      "candidate_id": "signal_0826",
+      "start": 633.0,
+      "end": 693.0,
+      "duration": 60.0,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "can upload up to two gigabyte a two gigabyte video That is crazy For the higher tier pricing you can go 10 gig So our storage is huge right It might take a little bit for the two gig or 10 gig but you can go up We can accept large files large MP4 files and so on and so forth So I've already uploaded a couple of videos for you guys So this one was directly from YouTube I don't know if you watch a drag times or anything like that but he's our friend and the quality is great It doesn't lose quality when you download it right And this is your video right If you wanted to simply just use us to snag and spin up videos and not clip them you can do that You can download this video to your computer to your phone or anything like that And it's yours right You don't have to use us for clipping but",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 5,
+        "audio_energy": 0.2646930731710966,
+        "motion": 0.07464517349575489,
+        "word_count": 166,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "excited",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.25,
+        "payoff": 0.8,
+        "clarity": 1.0,
+        "visual_change": 0.642,
+        "emotion": 0.9,
+        "subtitle_readability": 0.7,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.6699,
+      "rank": 9,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Excited emotional tone",
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 25.0,
+        "energy_score": 26.5,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 92.2,
+        "caption_sync_passed": true,
+        "quality_grade": "B+"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Emotion (90%)"
+    },
+    {
+      "candidate_id": "window_0377",
+      "start": 870.0,
+      "end": 930.0,
+      "duration": 60.0,
+      "source_type": "sliding_window",
+      "source_concept_id": null,
+      "transcript": "is speed control You can speed up the video slow it down however you want And this is where you apply all the edits You have VFX effects we have smart VFX effects Another really cool feature background music which is huge Just by adding any URL it doesn't matter if it's a paywall it doesn't matter where the audio is Add the URL we snag it it's yours it's inside your library right It doesn't matter if it's SoundCloud doesn't matter if it's YouTube it doesn't matter anything All you have to do is add that URL and it's yours And then I've added a couple here and then you can just play it from your library right And then you can use it you can refresh it So it doesn't matter how many songs you want to put into your library it's completely unlimited You can download those songs as well It just gives you that full out control Man amazing So many options",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 1.0,
+        "scene_changes": 6,
+        "audio_energy": 0.21655564760914592,
+        "motion": 0.028378100775193812,
+        "word_count": 166,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.25,
+        "payoff": 0.8,
+        "clarity": 1.0,
+        "visual_change": 0.614,
+        "emotion": 0.9,
+        "subtitle_readability": 0.7,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.666,
+      "rank": 10,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Excited emotional tone",
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 25.0,
+        "energy_score": 21.7,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 92.2,
+        "caption_sync_passed": true,
+        "quality_grade": "B+"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Emotion (90%)"
+    },
+    {
+      "candidate_id": "signal_0946",
+      "start": 713.9000244140625,
+      "end": 773.9000244140625,
+      "duration": 60.0,
+      "source_type": "signal_silence_boundary",
+      "source_concept_id": null,
+      "transcript": "Thumbnails pop up And so we have some really cool features when it comes to it You can download the clip as it is right So you see this clip is 45 seconds This is 60 seconds This is 43 seconds This one is let's say 31 seconds You can play Right let's see what the results are No way I have this in the clip for you Right and so  That's awesome And what is this number that we're seeing out of 100 That's 68 out of 100 What is that telling us Yeah so that's the virality score So what that does is that tells you how likely this clip is to go viral if you were to post it right And so it's a full analysis of previous videos that have gone viral that are online that we have been monitoring the AI agent monitors And so it gives you a score once it clips it",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 3,
+        "audio_energy": 0.36043824816694864,
+        "motion": 0.02792692592592593,
+        "word_count": 160,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "excited",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.15,
+        "payoff": 0.8,
+        "clarity": 1.0,
+        "visual_change": 0.642,
+        "emotion": 0.9,
+        "subtitle_readability": 1.0,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.6659,
+      "rank": 11,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Excited emotional tone",
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 15.0,
+        "energy_score": 36.0,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 88.9,
+        "caption_sync_passed": true,
+        "quality_grade": "B+"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Emotion (90%)"
+    },
+    {
+      "candidate_id": "signal_0060",
+      "start": 14.0,
+      "end": 33.599998474121094,
+      "duration": 19.599998474121094,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "out of Venture Studios Amazing So for those who don't know tell us a little bit about yourself and your Web3 journey Absolutely So you know I'm Jermaine Anaguon founder of Venturemind ai Venture Studios What we do is we put out some of the best projects in Web3 and Web2",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.17873435965293324,
+        "motion": 0.12208241213151931,
+        "word_count": 51,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": true,
+        "has_payoff": false,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "tiktok",
+        "emotion": "excited",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.75,
+        "payoff": 0,
+        "clarity": 1.0,
+        "visual_change": 0.42,
+        "emotion": 0.9,
+        "subtitle_readability": 1.0,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.6588,
+      "rank": 12,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Strong hook in first 2 seconds",
+        "Excited emotional tone",
+        "Crystal clear audio"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 75.0,
+        "energy_score": 17.9,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 86.7,
+        "caption_sync_passed": true,
+        "quality_grade": "B+"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Emotion (90%)"
+    },
+    {
+      "candidate_id": "window_0347",
+      "start": 1620.0,
+      "end": 1665.0,
+      "duration": 45.0,
+      "source_type": "sliding_window",
+      "source_concept_id": null,
+      "transcript": "content The content is yours You own it So yeah Also check us out in the Discord at Venture Mind AI Discord There is a channel for Frenzy Flow So make sure you go out and hang out with the community and let's get and we're gonna of course you can also go to sirenai com where you'll see the Frenzy Flow page already up So if you wanna stay and participate on that side as well you can go there and check us out as well Awesome Jermaine You're a gentleman and a scholar Appreciate you so much Yeah Really stoked to chat more about this super unique product So thank you so much Thanks Tony I appreciate it Always a pleasure And we'll see you guys soon Bye bye",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 1,
+        "audio_energy": 0.23428131757300208,
+        "motion": 0.054502660493827126,
+        "word_count": 131,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 1.0,
+        "clarity": 1.0,
+        "visual_change": 0.509,
+        "emotion": 0.9,
+        "subtitle_readability": 0.7,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.6173,
+      "rank": 13,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Excited emotional tone",
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 0.0,
+        "energy_score": 23.4,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 97.0,
+        "caption_sync_passed": true,
+        "quality_grade": "B"
+      },
+      "rank_explanation": "Top factors: Payoff (100%), Clarity (100%)"
+    },
+    {
+      "candidate_id": "signal_0512",
+      "start": 328.0,
+      "end": 387.6199951171875,
+      "duration": 59.6199951171875,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "in and see what it actually looks like Yeah Good So this is Frenzy Flow So we love the name Frenzy because we want it to be scalable right You know it's almost like a CapCut or something No clip really pushes off the brand or the name right As opposed to like CapCut So we like Frenzy You know hey man did you Frenzy that clip You know so when we're thinking about branding and marketing and is it an everyday word that someone can use when it comes to clipping if they like our product then that's kind of what we came up with But basically here you can turn any long form content into viral clips There's two ways to do it You can upload and we'll just go through this demo real quick You can upload your video or you can add any URL from over 1800 websites and that's where you'll pull your content So Facebook Instagram TikTok LinkedIn X Reddit",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 3,
+        "audio_energy": 0.2327259924533143,
+        "motion": 0.1034086677814938,
+        "word_count": 166,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.8,
+        "clarity": 1.0,
+        "visual_change": 0.738,
+        "emotion": 0.9,
+        "subtitle_readability": 0.7,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.6133,
+      "rank": 14,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Excited emotional tone",
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 0.0,
+        "energy_score": 23.3,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 92.8,
+        "caption_sync_passed": true,
+        "quality_grade": "B"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Emotion (90%)"
+    },
+    {
+      "candidate_id": "signal_1665",
+      "start": 1115.43994140625,
+      "end": 1174.5799560546875,
+      "duration": 59.1400146484375,
+      "source_type": "signal_silence_boundary",
+      "source_concept_id": null,
+      "transcript": "And so what it does is once you add the clip you want then you choose your voice or any other voice and then you enter the custom script If you don't enter a custom script your voice will say what the transcript is already that's in that video that we've already analyzed But if you enter a custom script it removes the audio voice from the video and it adds your voice and your script on top of that video So it removes the original audio speaking but not the background music And then it adds in your voice and your kind of custom script for what you want it to say Phenomenal Absolutely love it Anything else you'd like to show us here No that's it Yeah there's so much It's absolutely jam packed There's a lot there's a lot Yeah Aynan I know you alluded to a couple of things that were on the horizon but can you tell us a little bit more about the product roadmap",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.26445794811607615,
+        "motion": 0.0159046186440678,
+        "word_count": 171,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.15,
+        "payoff": 0.8,
+        "clarity": 1.0,
+        "visual_change": 0.322,
+        "emotion": 0.9,
+        "subtitle_readability": 0.7,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.5971,
+      "rank": 15,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Excited emotional tone",
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 15.0,
+        "energy_score": 26.4,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 96.4,
+        "caption_sync_passed": true,
+        "quality_grade": "B"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Emotion (90%)"
+    },
+    {
+      "candidate_id": "signal_2154",
+      "start": 1457.0,
+      "end": 1502.0,
+      "duration": 45.0,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "live streams podcasts and so on and so forth Just kind of adding more weapons or in your arsenal of how you're bringing your content to your community Then of course last but not least is the sponsorship campaigns We're gonna be really marketing this thing So we wanna make sure that we have some sponsorship partners that like content like kind of like the UGC of the world where they like their content to be clipped and pushed out and they like KPIs and driving traffic towards whatever their products are So them coming to us saying hey you got some great content creators that can create content and clip it and so on and so forth So what they do they take some Frenzy tokens",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.20302534894149632,
+        "motion": 0.0044567530864197515,
+        "word_count": 127,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.15,
+        "payoff": 1.0,
+        "clarity": 1.0,
+        "visual_change": 0.336,
+        "emotion": 0.5,
+        "subtitle_readability": 0.7,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.595,
+      "rank": 16,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 15.0,
+        "energy_score": 20.3,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 94.1,
+        "caption_sync_passed": true,
+        "quality_grade": "B"
+      },
+      "rank_explanation": "Top factors: Payoff (100%), Clarity (100%)"
+    },
+    {
+      "candidate_id": "signal_0235",
+      "start": 178.5,
+      "end": 238.5,
+      "duration": 60.0,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "know and you guys put out some awesome content all throughout Tell us a little bit more about this problem statement that you guys are specifically attacking with Frenzy Flow Yeah so in the space you're starting to see you saw a lot of it last year of clipping right The ability to put out this long like long form content is it has its niche and has this group of people that love long form but a lot of people love short form content reels and shorts and things like that And so you see a lot of these streamers they're doing these you know 10 hour 24 hour streams and so on and so forth And their audience that watches that is dedicated to that is great but the ones that are actually where you're feeding the algorithm to they're not gonna watch these five 10 hour streams So they use something called clipping and they clip in thousands of clips you know what I mean And then they just push them out and push them out and push them out And that's how they build up their user base So the problem that we're solving is on the decentralization",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.22556718327264802,
+        "motion": 0.1148744212962963,
+        "word_count": 202,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "excited",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.15,
+        "payoff": 0.8,
+        "clarity": 1.0,
+        "visual_change": 0.42,
+        "emotion": 0.9,
+        "subtitle_readability": 0.5,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.5948,
+      "rank": 17,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Excited emotional tone",
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 15.0,
+        "energy_score": 22.6,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 112.2,
+        "caption_sync_passed": true,
+        "quality_grade": "B"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Emotion (90%)"
+    },
+    {
+      "candidate_id": "signal_0092",
+      "start": 41.2400016784668,
+      "end": 71.2400016784668,
+      "duration": 30.0,
+      "source_type": "signal_silence_boundary",
+      "source_concept_id": null,
+      "transcript": "Front end developer for a Bitcoin private You know we were doing ZSNARKs in Bitcoin and kind of adding that together So I worked with that team Ray was the founder Fast forward 2019 2020 did work with Juicebox Protocol When people were raising funds via DAO 2023 was when we started Venturemind And then in 2024 we launched via Cedify through their incubation program right And so been in this space for a while feel like a little",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.17449409775659977,
+        "motion": 0.11542087962962962,
+        "word_count": 79,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 1.0,
+        "clarity": 1.0,
+        "visual_change": 0.42,
+        "emotion": 0.5,
+        "subtitle_readability": 1.0,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.5888,
+      "rank": 18,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 0.0,
+        "energy_score": 17.4,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 87.8,
+        "caption_sync_passed": true,
+        "quality_grade": "B"
+      },
+      "rank_explanation": "Top factors: Payoff (100%), Clarity (100%)"
+    },
+    {
+      "candidate_id": "signal_0719",
+      "start": 502.0,
+      "end": 545.239990234375,
+      "duration": 43.239990234375,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "and it all depends on what you use it for If you're using it to be creative and to be funny and to push content and really be unique great You know what I mean But of course you know you have malicious people out there but even still you wanna make sure that this technology is hard right Like it's one thing to do it within your own environment but it's another thing to do it live on anybody's live stream So it's coming soon It's a heavy push that we're building out but we can do it via 1 2 2 So big shout out to those guys Check out their GitHub 1 2 2 Yeah that's phenomenal Such cool stuff Yeah yeah So this is actually just kind of showing you everything you need to go viral everything we have in here face tracking",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.20958991758654302,
+        "motion": 0.030666807475678442,
+        "word_count": 147,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "shorts",
+        "emotion": "funny",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 1.0,
+        "clarity": 1.0,
+        "visual_change": 0.36,
+        "emotion": 0.9,
+        "subtitle_readability": 0.5,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.5804,
+      "rank": 19,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Funny emotional tone",
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 0.0,
+        "energy_score": 21.0,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 113.3,
+        "caption_sync_passed": true,
+        "quality_grade": "B"
+      },
+      "rank_explanation": "Top factors: Payoff (100%), Clarity (100%)"
+    },
+    {
+      "candidate_id": "signal_1521",
+      "start": 1017.5,
+      "end": 1077.5,
+      "duration": 60.0,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "that is a very nice sounding voice Right Hi my name is Tony with SirenEye So you can download this clip and it's yours right And you could use it however you want It could be in a different language You could type in a different language or anything like that right And it's completely yours You don't have to add it to your clips You can add it to some more editing But basically what it does it gives you full access to these AI voices right for voiceovers or any type of voiceover work You can clone your voice You can upload a 30 second clip It'll clone your voice and then your voice will end up here in the voice preview and then you can use it for however you want as well You can come back here to text to speech and then start using your own voice for voiceovers or anything like that You also can transform your voice into any of these Right so it's any type of audio recording",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.23939472224203415,
+        "motion": 0.03441982870370371,
+        "word_count": 176,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.15,
+        "payoff": 0.8,
+        "clarity": 1.0,
+        "visual_change": 0.344,
+        "emotion": 0.5,
+        "subtitle_readability": 0.7,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.5602,
+      "rank": 20,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 15.0,
+        "energy_score": 23.9,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 97.8,
+        "caption_sync_passed": true,
+        "quality_grade": "B"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Payoff (80%)"
+    },
+    {
+      "candidate_id": "signal_1401",
+      "start": 946.0,
+      "end": 1006.0,
+      "duration": 60.0,
+      "source_type": "signal_energy_spike",
+      "source_concept_id": null,
+      "transcript": "we have a couple of features to where if you are you could choose any of these predetermined voices Now you can test them but you can test them before you use them It is not so important to know everything as to appreciate what we learn God has given you one face and you make yourself another In the middle of every difficult  As salamu alaykum wa rahmatullahi wa barakatuh Wa ahlan wa sahlan Great so  Hey are you looking for a fresh and engaging voice One that I'm pretty with it sure suits you So it doesn't matter palestinian I'm heading to this art exhibition tonight Right so you could test out all of these videos and this is through our partnership with Eleven's Labs Great guys one of the best in conversational speech to speech AI And so write any text So you choose anyone you want Doesn't matter let's just hear and  My name is Tony",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.2087128600070493,
+        "motion": 0.009079065153193063,
+        "word_count": 163,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "serious",
+        "content_type": "explanation"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.8,
+        "clarity": 1.0,
+        "visual_change": 0.362,
+        "emotion": 0.7,
+        "subtitle_readability": 0.7,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.5407,
+      "rank": 21,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 0.0,
+        "energy_score": 20.9,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 90.6,
+        "caption_sync_passed": true,
+        "quality_grade": "C+"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Payoff (80%)"
+    },
+    {
+      "candidate_id": "signal_0625",
+      "start": 408.70001220703125,
+      "end": 468.70001220703125,
+      "duration": 60.0,
+      "source_type": "signal_silence_boundary",
+      "source_concept_id": null,
+      "transcript": "download it to your files and then you can clip it So we can jump into it right So you go here So the AI analyzes your clip speech recognition emotional and then it gives it a virality score between one it says one to 10 but it's really one to 100 From here you can pick your format as a lot of clips do 916 whether it's gonna be on TikTok or 169 11 45 and then it generates the clip So it generates between a 15 and 60 second clip in multiple languages It doesn't matter what language you're putting the clip in as well The AI can decipher between that and we'll jump into the voices as well And so let's go down here a little bit before we jump into it This is another cool one I think I was telling you about this a little bit last time is the faceless with AI avatars So we're doing an integration with one 2 2 And what this",
+      "features": {
+        "hook_phrases": 0,
+        "speaker_changes": 0.0,
+        "scene_changes": 0,
+        "audio_energy": 0.19776712931385393,
+        "motion": 0.030493833333333324,
+        "word_count": 171,
+        "asr_confidence": 1.0,
+        "ocr_events": 0.0,
+        "angle_switch_count": 0,
+        "screen_share_present": false,
+        "visual_continuity_score": 1.0,
+        "dominant_angle_id": null,
+        "dominant_shot_type": null
+      },
+      "labels": {
+        "is_hook": false,
+        "has_payoff": true,
+        "clarity_grade": "A",
+        "needs_broll": false,
+        "platform_fit": "youtube",
+        "emotion": "calm",
+        "content_type": "tutorial"
+      },
+      "scores": {
+        "hook": 0.0,
+        "payoff": 0.8,
+        "clarity": 1.0,
+        "visual_change": 0.362,
+        "emotion": 0.5,
+        "subtitle_readability": 0.7,
+        "visual_continuity": 1.0
+      },
+      "final_score": 0.5207,
+      "rank": 22,
+      "is_selected": true,
+      "is_pinned": false,
+      "is_banned": false,
+      "reason_tags": [
+        "Crystal clear audio",
+        "Has clear payoff/conclusion"
+      ],
+      "detailed_metrics": {
+        "hook_strength": 0.0,
+        "energy_score": 19.8,
+        "caption_coverage_pct": 100.0,
+        "speech_density_pct": 95.0,
+        "caption_sync_passed": true,
+        "quality_grade": "C+"
+      },
+      "rank_explanation": "Top factors: Clarity (100%), Payoff (80%)"
+    }
+  ]
+}

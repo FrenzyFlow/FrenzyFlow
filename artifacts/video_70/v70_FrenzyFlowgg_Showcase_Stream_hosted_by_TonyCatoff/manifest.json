@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "video_id": "v70_FrenzyFlowgg_Showcase_Stream_hosted_by_TonyCatoff",
+  "artifacts_dir": "artifacts/video_70/v70_FrenzyFlowgg_Showcase_Stream_hosted_by_TonyCatoff",
+  "timeline_path": "artifacts/video_70/v70_FrenzyFlowgg_Showcase_Stream_hosted_by_TonyCatoff/timeline.json",
+  "concepts_path": "artifacts/video_70/v70_FrenzyFlowgg_Showcase_Stream_hosted_by_TonyCatoff/concepts.json",
+  "candidates_path": "artifacts/video_70/v70_FrenzyFlowgg_Showcase_Stream_hosted_by_TonyCatoff/candidates_scored.json",
+  "packages_path": "artifacts/video_70/v70_FrenzyFlowgg_Showcase_Stream_hosted_by_TonyCatoff/packages.json",
+  "render_dir": "renders/video_70/v70_FrenzyFlowgg_Showcase_Stream_hosted_by_TonyCatoff",
+  "clips_rendered": 12,
+  "packages_generated": 12,
+  "duration_seconds": 813.63,
+  "started_at": "2026-01-08T15:53:03.262593",
+  "completed_at": "2026-01-08T16:06:36.888791"
+}

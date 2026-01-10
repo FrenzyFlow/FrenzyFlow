@@ -1,0 +1,49 @@
+[Script Info]
+Title: Frenzy Clip Subtitles
+ScriptType: v4.00+
+Collisions: Normal
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,48,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,2,2,40,40,200,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.73,Default,,0,0,0,,on Frenzy Flow Yeah so
+Dialogue: 0,0:00:02.73,0:00:03.86,Default,,0,0,0,,when it comes to the
+Dialogue: 0,0:00:03.86,0:00:06.36,Default,,0,0,0,,team how we build in
+Dialogue: 0,0:00:06.36,0:00:08.08,Default,,0,0,0,,house for Venture Studios is
+Dialogue: 0,0:00:08.08,0:00:09.44,Default,,0,0,0,,that we try to bring
+Dialogue: 0,0:00:09.44,0:00:10.76,Default,,0,0,0,,products to the community that
+Dialogue: 0,0:00:10.76,0:00:12.59,Default,,0,0,0,,are already done right And
+Dialogue: 0,0:00:12.59,0:00:14.18,Default,,0,0,0,,so we're able to build
+Dialogue: 0,0:00:14.18,0:00:15.31,Default,,0,0,0,,fast we're able to build
+Dialogue: 0,0:00:15.31,0:00:17.66,Default,,0,0,0,,good And we focus on
+Dialogue: 0,0:00:17.66,0:00:20.54,Default,,0,0,0,,this idea of how can
+Dialogue: 0,0:00:20.54,0:00:22.31,Default,,0,0,0,,we bring a product that
+Dialogue: 0,0:00:22.31,0:00:25.63,Default,,0,0,0,,is Solana based that people
+Dialogue: 0,0:00:25.63,0:00:27.16,Default,,0,0,0,,can build a community around
+Dialogue: 0,0:00:27.40,0:00:28.05,Default,,0,0,0,,and that is something that
+Dialogue: 0,0:00:28.05,0:00:29.13,Default,,0,0,0,,they could use every single
+Dialogue: 0,0:00:29.13,0:00:30.77,Default,,0,0,0,,day right And so when
+Dialogue: 0,0:00:30.77,0:00:31.77,Default,,0,0,0,,it comes to the team
+Dialogue: 0,0:00:32.13,0:00:33.45,Default,,0,0,0,,of course it's myself as
+Dialogue: 0,0:00:33.45,0:00:35.12,Default,,0,0,0,,the lead developer and founder
+Dialogue: 0,0:00:35.37,0:00:37.18,Default,,0,0,0,,You know it's funny I
+Dialogue: 0,0:00:37.18,0:00:40.27,Default,,0,0,0,,think founders today really have
+Dialogue: 0,0:00:40.27,0:00:41.44,Default,,0,0,0,,to be a bit technical
+Dialogue: 0,0:00:41.61,0:00:42.94,Default,,0,0,0,,right And because even being
+Dialogue: 0,0:00:42.94,0:00:45.47,Default,,0,0,0,,technical doesn't have to be
+Dialogue: 0,0:00:45.47,0:00:46.53,Default,,0,0,0,,this hard push of learning
+Dialogue: 0,0:00:46.53,0:00:47.88,Default,,0,0,0,,how to do full stack
+Dialogue: 0,0:00:47.88,0:00:48.96,Default,,0,0,0,,code front end back end
+Dialogue: 0,0:00:49.02,0:00:51.03,Default,,0,0,0,,stuff like that But you
+Dialogue: 0,0:00:51.03,0:00:52.24,Default,,0,0,0,,need to be able to
+Dialogue: 0,0:00:52.24,0:00:53.30,Default,,0,0,0,,understand the product you need
+Dialogue: 0,0:00:53.30,0:00:53.97,Default,,0,0,0,,to be able to control
+Dialogue: 0,0:00:53.97,0:00:56.02,Default,,0,0,0,,the product the timelines are
+Dialogue: 0,0:00:56.02,0:00:56.89,Default,,0,0,0,,a lot better

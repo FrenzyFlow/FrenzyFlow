@@ -1,0 +1,47 @@
+[Script Info]
+Title: Frenzy Clip Subtitles
+ScriptType: v4.00+
+Collisions: Normal
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,48,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,2,2,40,40,200,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.26,Default,,0,0,0,,payout look like for someone
+Dialogue: 0,0:00:02.26,0:00:06.11,Default,,0,0,0,,that does a great video
+Dialogue: 0,0:00:06.43,0:00:07.02,Default,,0,0,0,,You know what I mean
+Dialogue: 0,0:00:07.02,0:00:10.69,Default,,0,0,0,,And just bringing more marketing
+Dialogue: 0,0:00:10.69,0:00:12.28,Default,,0,0,0,,awareness and everything and usage
+Dialogue: 0,0:00:12.28,0:00:14.50,Default,,0,0,0,,towards the Frenzy platform And
+Dialogue: 0,0:00:14.50,0:00:15.42,Default,,0,0,0,,so you have to be
+Dialogue: 0,0:00:15.42,0:00:16.42,Default,,0,0,0,,on a paid service not
+Dialogue: 0,0:00:16.42,0:00:18.26,Default,,0,0,0,,the highest paid service but
+Dialogue: 0,0:00:18.26,0:00:19.78,Default,,0,0,0,,at least a 15 one
+Dialogue: 0,0:00:19.90,0:00:21.83,Default,,0,0,0,,And that's where the token
+Dialogue: 0,0:00:21.83,0:00:23.43,Default,,0,0,0,,comes in again on the
+Dialogue: 0,0:00:23.43,0:00:25.56,Default,,0,0,0,,subscription discount If you pay
+Dialogue: 0,0:00:25.56,0:00:27.09,Default,,0,0,0,,in the Frenzy token once
+Dialogue: 0,0:00:27.09,0:00:28.30,Default,,0,0,0,,we launch of course if
+Dialogue: 0,0:00:28.30,0:00:29.02,Default,,0,0,0,,you pay in a Frenzy
+Dialogue: 0,0:00:29.02,0:00:30.69,Default,,0,0,0,,token you get 15 
+Dialogue: 0,0:00:30.69,0:00:33.09,Default,,0,0,0,,off of your monthly tier
+Dialogue: 0,0:00:33.09,0:00:35.23,Default,,0,0,0,,every single month right And
+Dialogue: 0,0:00:35.23,0:00:37.06,Default,,0,0,0,,so that 15 you minus
+Dialogue: 0,0:00:37.06,0:00:38.31,Default,,0,0,0,,15  off of that
+Dialogue: 0,0:00:38.40,0:00:39.43,Default,,0,0,0,,right So we're trying to
+Dialogue: 0,0:00:39.43,0:00:41.45,Default,,0,0,0,,make it as accessible as
+Dialogue: 0,0:00:41.45,0:00:42.95,Default,,0,0,0,,possible in order for you
+Dialogue: 0,0:00:42.95,0:00:44.54,Default,,0,0,0,,to start participating and getting
+Dialogue: 0,0:00:44.54,0:00:46.69,Default,,0,0,0,,the rewards on your clip
+Dialogue: 0,0:00:46.69,0:00:48.18,Default,,0,0,0,,going viral But you have
+Dialogue: 0,0:00:48.18,0:00:49.92,Default,,0,0,0,,the clip with us and
+Dialogue: 0,0:00:49.92,0:00:51.07,Default,,0,0,0,,it doesn't have to be
+Dialogue: 0,0:00:51.07,0:00:52.14,Default,,0,0,0,,on X It could be
+Dialogue: 0,0:00:52.14,0:00:54.02,Default,,0,0,0,,on any platform out there
+Dialogue: 0,0:00:54.47,0:00:56.80,Default,,0,0,0,,It's completely up to you
