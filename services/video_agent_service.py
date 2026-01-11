@@ -183,6 +183,53 @@ class VideoAgentService:
                 clip_id=clip_id
             )
     
+    def _check_and_charge_credits(self, session: AgentSession, tool_name: str, 
+                                   duration_minutes: float = 0, runway_model: str = None,
+                                   runway_duration: float = 0) -> tuple:
+        """
+        Check if user has credits and charge them for the operation.
+        
+        Returns:
+            Tuple of (allowed, credits_charged, message)
+        """
+        from services.video_ai_billing_service import video_ai_billing_service
+        
+        user_id = session.context.get("user_id")
+        if not user_id:
+            return False, 0, "User not authenticated"
+        
+        estimated_credits = video_ai_billing_service.estimate_operation_cost(
+            operation=tool_name,
+            duration_minutes=duration_minutes,
+            runway_model=runway_model,
+            runway_duration=runway_duration
+        )
+        
+        has_credits, available, message = video_ai_billing_service.check_credits(user_id, estimated_credits)
+        if not has_credits:
+            emit_agent_tool_progress(session.session_id, tool_name, 0, f"Insufficient credits: {message}")
+            return False, 0, message
+        
+        success, deduct_msg = video_ai_billing_service.deduct_credits(
+            user_id=user_id,
+            credits=estimated_credits,
+            operation=tool_name,
+            details={"runway_model": runway_model, "duration_minutes": duration_minutes}
+        )
+        
+        if not success:
+            return False, 0, deduct_msg
+        
+        return True, estimated_credits, f"Charged {estimated_credits:.1f} credits"
+    
+    def _refund_credits(self, session: AgentSession, credits: float, reason: str):
+        """Refund credits for failed operations."""
+        from services.video_ai_billing_service import video_ai_billing_service
+        
+        user_id = session.context.get("user_id")
+        if user_id and credits > 0:
+            video_ai_billing_service.refund_credits(user_id, credits, reason)
+    
     def _build_tools(self) -> List[Dict[str, Any]]:
         """Build the tool definitions for Claude."""
         return [
@@ -1246,6 +1293,15 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
         if not current_path or not os.path.exists(current_path):
             return {"success": False, "error": "Input file not found"}
         
+        video_duration = self._get_video_duration(current_path)
+        duration_minutes = video_duration / 60.0 if video_duration else 1.0
+        
+        allowed, credits_charged, message = self._check_and_charge_credits(
+            session, "execute_ffmpeg", duration_minutes=duration_minutes
+        )
+        if not allowed:
+            return {"success": False, "error": message, "credits_required": True}
+        
         workspace = session.context["workspace"]
         resolved_inputs = []
         for inp in additional_inputs:
@@ -1303,7 +1359,7 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
         
         try:
             total_duration = self._get_video_duration(current_path)
-            emit_agent_tool_progress(session.session_id, "execute_ffmpeg", 0, "Starting render...")
+            emit_agent_tool_progress(session.session_id, "execute_ffmpeg", 0, f"Starting render... ({credits_charged:.1f} credits)")
             
             result = self._run_ffmpeg_with_progress(
                 cmd, session, "execute_ffmpeg", total_duration, timeout=300
@@ -1314,22 +1370,27 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
                 return {
                     "success": True,
                     "output_path": output_path,
-                    "description": description
+                    "description": description,
+                    "credits_charged": credits_charged
                 }
             else:
                 error_msg = result.stderr[:300] if result.stderr else "FFmpeg failed"
+                self._refund_credits(session, credits_charged, f"FFmpeg failed: {error_msg[:50]}")
                 emit_agent_tool_progress(session.session_id, "execute_ffmpeg", 0, f"Error: {error_msg[:100]}")
                 return {
                     "success": False,
-                    "error": error_msg
+                    "error": error_msg,
+                    "credits_refunded": credits_charged
                 }
                 
         except subprocess.TimeoutExpired:
+            self._refund_credits(session, credits_charged, "FFmpeg timeout")
             emit_agent_tool_progress(session.session_id, "execute_ffmpeg", 0, "Timeout after 5 min")
-            return {"success": False, "error": "Command timed out (5 min limit)"}
+            return {"success": False, "error": "Command timed out (5 min limit)", "credits_refunded": credits_charged}
         except Exception as e:
+            self._refund_credits(session, credits_charged, f"FFmpeg error: {str(e)[:50]}")
             emit_agent_tool_progress(session.session_id, "execute_ffmpeg", 0, f"Error: {str(e)[:100]}")
-            return {"success": False, "error": str(e)}
+            return {"success": False, "error": str(e), "credits_refunded": credits_charged}
     
     def _tool_analyze_video(self, session: AgentSession,
                             tool_input: Dict[str, Any],
@@ -1408,12 +1469,14 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
         if not runway_service.is_available():
             return {"success": False, "error": "Runway API key not configured. Please add RUNWAY_API_KEY to secrets."}
         
-        allowed, message = self._check_ai_quota(session, "generate_video", duration)
+        allowed, credits_charged, message = self._check_and_charge_credits(
+            session, "generate_video", runway_model=model, runway_duration=duration
+        )
         if not allowed:
-            return {"success": False, "error": message}
+            return {"success": False, "error": message, "credits_required": True}
         
         try:
-            emit_agent_tool_progress(session.session_id, "generate_video", 5, "Starting Runway ML generation...")
+            emit_agent_tool_progress(session.session_id, "generate_video", 5, f"Starting Runway ML generation... ({credits_charged:.1f} credits)")
             
             video_url = None
             if current_path and os.path.exists(current_path):
@@ -1445,13 +1508,15 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
                 "output_path": result_path,
                 "model": model,
                 "duration": duration,
-                "prompt": prompt[:100]
+                "prompt": prompt[:100],
+                "credits_charged": credits_charged
             }
             
         except Exception as e:
             logger.error(f"Runway generation failed: {e}")
+            self._refund_credits(session, credits_charged, f"Runway generation failed: {str(e)[:50]}")
             emit_agent_tool_progress(session.session_id, "generate_video", 0, f"Error: {str(e)[:100]}")
-            return {"success": False, "error": str(e)}
+            return {"success": False, "error": str(e), "credits_refunded": credits_charged}
     
     def _detect_scenes(self, video_path: str) -> List[Dict[str, Any]]:
         """Detect scene changes in video."""

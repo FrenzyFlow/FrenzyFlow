@@ -11422,6 +11422,21 @@ def ai_editor_quota():
     return jsonify(quota_info)
 
 
+@app.route('/api/ai-editor/pricing')
+@login_required
+def ai_editor_pricing():
+    """Get Video AI pricing information for credit estimation."""
+    from services.video_ai_billing_service import video_ai_billing_service
+    
+    user = User.query.get(current_user.id)
+    remaining_credits = user.remaining_minutes if user else 0
+    
+    pricing = video_ai_billing_service.get_pricing_info()
+    pricing['user_credits'] = remaining_credits
+    
+    return jsonify(pricing)
+
+
 # ============================================
 # REPLICATE JOB STATUS API (Polling Fallback)
 # ============================================
