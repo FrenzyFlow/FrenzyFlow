@@ -190,7 +190,7 @@ def safe_subprocess_run(
             raise ValueError(f"Null byte in argument {i}")
         validated_cmd.append(arg)
     
-    return subprocess.run(
+    return subprocess.run(  # nosec B603 - command validated via allowlist
         validated_cmd,
         capture_output=capture_output,
         text=text,

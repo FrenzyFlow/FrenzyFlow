@@ -1,0 +1,193 @@
+20 potential vulnerabilities found.
+Last ran on
+ 
+8:28 pm, Jan 10, 2026
+Security
+Outdated dependencies have known vulnerabilities
+There are dependencies that have vulnerabilities and may need to be updated.
+These dependencies may cause issues if updated without making additional changes. You can have the Agent update them for you and make any necessary changes.
+urllib3@2.6.2
+Security
+Avoid sqlalchemy.text() with dynamically constructed SQL strings as this bypasses SQLAlchemy's SQL injection protections. The constructed SQL is passed to the database mostly unchanged, making it vulnerable when user input is involved. Replace f-strings/concatenation with named parameters like `text("... :param_name")` and pass parameters separately to execute().
+Avoid sqlalchemy.text() with dynamically constructed SQL strings as this bypasses SQLAlchemy's SQL injection protections. The constructed SQL is passed to the database mostly unchanged, making it vulnerable when user input is involved. Replace f-strings/concatenation with named parameters like `text("... :param_name")` and pass parameters separately to execute().
+migrations/versions/002_add_missing_columns.py
+        stmt = text(f'ALTER TABLE "{table}" ADD COLUMN "{column}" {col_type}')
+Security
+Detected subprocess function 'run' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'.
+Detected subprocess function 'run' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'.
+services/security_utils.py
+    return subprocess.run(
+        validated_cmd,
+        capture_output=capture_output,
+        text=text,
+        timeout=timeout,
+        check=check,
+        shell=False,
+        **kwargs
+    )
+Security
+Detected subprocess function 'Popen' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'.
+Detected subprocess function 'Popen' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'.
+services/video_agent_service.py
+            process = subprocess.Popen(
+                validated_cmd,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                bufsize=1
+            )
+Security
+Detected subprocess function 'TimeoutExpired' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'.
+Detected subprocess function 'TimeoutExpired' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'.
+services/video_agent_service.py
+                    raise subprocess.TimeoutExpired(cmd, timeout)
+Security
+Detected subprocess function 'CompletedProcess' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'.
+Detected subprocess function 'CompletedProcess' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'.
+services/video_agent_service.py
+            return subprocess.CompletedProcess(
+                args=cmd,
+                returncode=process.returncode,
+                stdout=stdout_output,
+                stderr="".join(stderr_output)
+            )
+Security
+Detected subprocess function 'Popen' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'.
+Detected subprocess function 'Popen' without a static string. If this data can be controlled by a malicious actor, it may be an instance of command injection. Audit the use of this call to ensure it is not controllable by an external resource. You may consider using 'shlex.escape()'.
+streaming_service.py
+                self.process = subprocess.Popen(
+                    validated_cmd,
+                    stdin=subprocess.PIPE,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE
+                )
+Privacy
+Signed URL exposed via HTTP HTTP
+Signed URL exposed via HTTP HTTP
+Associated Compliance Framework
+GDPR-A5-32, CCPA, NIST-800-53
+Remediation Strategy:
+Verify that shared data aligns with the sensitive data types defined in your privacy notice and data processing agreement. Adjust or restrict sharing as necessary to maintain compliance and minimize privacy risks.
+storage_service.py
+           requests.put(
+    signed_url,
+    data=f,
+    headers={'Content-Type': 'video/mp4'},
+    timeout=600
+)
+Privacy
+Auth Token exposed to OpenAI OpenAI
+Auth Token exposed to OpenAI OpenAI
+Associated Compliance Framework
+GDPR-A5-28, CCPA, NIST-800-53
+Remediation Strategy:
+Verify that shared data aligns with the sensitive data types defined in your privacy notice and data processing agreement. Adjust or restrict sharing as necessary to maintain compliance and minimize privacy risks.
+services/video_agent_service.py
+openai.OpenAI(api_key=openai_key)
+Privacy
+Auth Token exposed to OpenAI OpenAI
+Auth Token exposed to OpenAI OpenAI
+Associated Compliance Framework
+GDPR-A5-28, CCPA, NIST-800-53
+Remediation Strategy:
+Verify that shared data aligns with the sensitive data types defined in your privacy notice and data processing agreement. Adjust or restrict sharing as necessary to maintain compliance and minimize privacy risks.
+services/video_agent_service.py
+openai.OpenAI(api_key=openai_key)
+Privacy
+Auth Token exposed to OpenAI OpenAI
+Auth Token exposed to OpenAI OpenAI
+Associated Compliance Framework
+GDPR-A5-28, CCPA, NIST-800-53
+Remediation Strategy:
+Verify that shared data aligns with the sensitive data types defined in your privacy notice and data processing agreement. Adjust or restrict sharing as necessary to maintain compliance and minimize privacy risks.
+pipeline_workers/vision_worker.py
+openai.OpenAI(api_key=self.api_key)
+Privacy
+Auth Token exposed to Logs Logs
+Auth Token exposed to Logs Logs
+Associated Compliance Framework
+GDPR-A5-32, CCPA, NIST-800-53
+Remediation Strategy:
+Delete the offending code.
+services/video_agent_service.py
+logger.info(f"[translate_audio] Initializing ElevenLabs client with key length: {len(elevenlabs_key)}")
+Privacy
+Auth Token exposed to OpenAI OpenAI
+Auth Token exposed to OpenAI OpenAI
+Associated Compliance Framework
+GDPR-A5-28, CCPA, NIST-800-53
+Remediation Strategy:
+Verify that shared data aligns with the sensitive data types defined in your privacy notice and data processing agreement. Adjust or restrict sharing as necessary to maintain compliance and minimize privacy risks.
+services/generative_video_service.py
+openai.OpenAI(api_key=openai_key)
+Privacy
+Auth Token exposed to Logs Logs
+Privacy
+Email, First Name, Last Name and Password exposed via HTTP HTTP
+Email, First Name, Last Name and Password exposed via HTTP HTTP
+Associated Compliance Framework
+GDPR-A5-32, CCPA, NIST-800-53
+Remediation Strategy:
+Verify that shared data aligns with the sensitive data types defined in your privacy notice and data processing agreement. Adjust or restrict sharing as necessary to maintain compliance and minimize privacy risks.
+scripts/qa_bot.py
+           requests.post(
+    f'{BASE_URL}/auth/signup/email',
+    data={
+        'email': 'test_qa_bot_' + str(int(__import__('time').time())) + '@test.local',
+        'password': 'TestPassword123!',
+        'first_name': 'QA',
+        'last_name': 'Bot'
+    },
+    allow_redirects=False,
+    timeout=10
+)
+Privacy
+Auth Token exposed to OpenAI OpenAI
+Auth Token exposed to OpenAI OpenAI
+Associated Compliance Framework
+GDPR-A5-28, CCPA, NIST-800-53
+Remediation Strategy:
+Verify that shared data aligns with the sensitive data types defined in your privacy notice and data processing agreement. Adjust or restrict sharing as necessary to maintain compliance and minimize privacy risks.
+content_moderation.py
+OpenAI(api_key=OPENAI_API_KEY)
+Privacy
+Signed URL exposed via HTTP HTTP
+Signed URL exposed via HTTP HTTP
+Associated Compliance Framework
+GDPR-A5-32, CCPA, NIST-800-53
+Remediation Strategy:
+Verify that shared data aligns with the sensitive data types defined in your privacy notice and data processing agreement. Adjust or restrict sharing as necessary to maintain compliance and minimize privacy risks.
+storage_service.py
+           requests.put(
+    signed_url,
+    data=f,
+    headers={'Content-Type': 'video/mp4'},
+    timeout=300
+)
+Privacy
+Auth Token exposed to JSON Web Token JSON Web Token
+Auth Token exposed to JSON Web Token JSON Web Token
+Associated Compliance Framework
+GDPR-A5-32, CCPA, NIST-800-53
+Remediation Strategy:
+Verify that shared data aligns with the sensitive data types defined in your privacy notice and data processing agreement. Adjust or restrict sharing as necessary to maintain compliance and minimize privacy risks.
+participant_service.py
+jwt.encode(token_payload, secret_key, algorithm='HS256')
+Privacy
+Auth Token exposed to JSON Web Token JSON Web Token
+Auth Token exposed to JSON Web Token JSON Web Token
+Associated Compliance Framework
+GDPR-A5-32, CCPA, NIST-800-53
+Remediation Strategy:
+Verify that shared data aligns with the sensitive data types defined in your privacy notice and data processing agreement. Adjust or restrict sharing as necessary to maintain compliance and minimize privacy risks.
+participant_service.py
+jwt.decode(token, secret_key, algorithms=['HS256'])
+Privacy
+Signed URL exposed via HTTP HTTP
+Signed URL exposed via HTTP HTTP
+Associated Compliance Framework
+GDPR-A5-32, CCPA, NIST-800-53
+Remediation Strategy:
+Verify that shared data aligns with the sensitive data types defined in your privacy notice and data processing agreement. Adjust or restrict sharing as necessary to maintain compliance and minimize privacy risks.
+storage_service.py
+requests.delete(signed_url, timeout=30)

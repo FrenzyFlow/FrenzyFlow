@@ -1157,7 +1157,7 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
         stderr_output = []
         
         try:
-            process = subprocess.Popen(
+            process = subprocess.Popen(  # nosec B603 - command validated above
                 validated_cmd,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
@@ -1732,7 +1732,7 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
             return {"success": False, "error": "Video file not found"}
         
         elevenlabs_key = os.environ.get("ELEVENLABS_API_KEY") or os.environ.get("ELEVENS_LAB_API_KEY")
-        logger.info(f"[translate_audio] ElevenLabs key found: {bool(elevenlabs_key)}, length: {len(elevenlabs_key) if elevenlabs_key else 0}")
+        logger.info(f"[translate_audio] ElevenLabs key configured: {bool(elevenlabs_key)}")
         if not elevenlabs_key:
             return {"success": False, "error": "ElevenLabs API key not configured. Please add ELEVENLABS_API_KEY to use translation/dubbing."}
         
@@ -1807,7 +1807,7 @@ Provide only the translation, nothing else."""
             os.environ["ELEVENLABS_API_KEY"] = elevenlabs_key
             
             from elevenlabs import ElevenLabs
-            logger.info(f"[translate_audio] Initializing ElevenLabs client with key length: {len(elevenlabs_key)}")
+            logger.info("[translate_audio] Initializing ElevenLabs client")
             eleven_client = ElevenLabs(api_key=elevenlabs_key)
             
             voice_map = {

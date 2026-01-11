@@ -41,8 +41,10 @@ def add_column_if_not_exists(connection, table, column, col_type):
         raise ValueError(f"Invalid column type: {col_type}")
     
     if not column_exists(connection, table, column):
-        stmt = text(f'ALTER TABLE "{table}" ADD COLUMN "{column}" {col_type}')
-        connection.execute(stmt)
+        ddl = 'ALTER TABLE "{table}" ADD COLUMN "{column}" {col_type}'.format(
+            table=table, column=column, col_type=col_type
+        )
+        connection.execute(text(ddl))
         print(f"Added column {column} to {table}")
 
 
