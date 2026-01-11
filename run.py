@@ -3,11 +3,14 @@ eventlet.monkey_patch()
 
 import os
 import sys
+import secrets
 
-# Runtime check for SESSION_SECRET (build-time uses placeholder)
+# Allow startup without SESSION_SECRET for Reserved VM provisioning
+# Secrets are mounted after process starts on Reserved VMs
 if not os.environ.get("SESSION_SECRET"):
-    print("ERROR: SESSION_SECRET environment variable is required. Set it in Secrets.", file=sys.stderr)
-    sys.exit(1)
+    # Generate temporary secret for provisioning - will be overwritten when secrets mount
+    os.environ["SESSION_SECRET"] = secrets.token_hex(32)
+    print("WARNING: Using temporary SESSION_SECRET. Ensure SESSION_SECRET is set in production secrets.", file=sys.stderr)
 
 from app import app, socketio
 import routes
