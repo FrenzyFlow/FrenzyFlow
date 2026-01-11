@@ -75,7 +75,7 @@
 - [x] File upload validation
 - [x] CSRF protection
 - [x] Rate limiting implemented on sensitive endpoints
-- [ ] Security headers CSP, HSTS (TODO: add before production)
+- [x] Security headers CSP, HSTS (implemented in app.py)
 - [ ] Penetration testing (TODO: schedule before scale)
 - [ ] Input sanitization audit (TODO)
 
@@ -93,5 +93,5 @@ Rate limit responses return HTTP 429 with `Retry-After` header.
 
 ## Known Gaps (Pre-Production)
 1. ~~Rate limiting not implemented~~ - **IMPLEMENTED**
-2. CSP/HSTS headers not configured - add to production config
+2. ~~CSP/HSTS headers not configured~~ - **IMPLEMENTED** in app.py after_request handler
 3. No formal pen test conducted - schedule before major scale

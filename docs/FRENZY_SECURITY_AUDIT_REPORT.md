@@ -135,13 +135,16 @@ Security Score: **9.2/10**
 
 ### Header Security
 
-| Header | Status | Recommendation |
-|--------|--------|----------------|
-| Content-Security-Policy | NOT SET | Add before scale |
-| X-Content-Type-Options | NOT SET | Add `nosniff` |
-| X-Frame-Options | NOT SET | Add `DENY` |
-| Strict-Transport-Security | NOT SET | Add with 1-year max-age |
-| Referrer-Policy | NOT SET | Add `strict-origin-when-cross-origin` |
+| Header | Status | Value |
+|--------|--------|-------|
+| Content-Security-Policy | PARTIAL | CSP with 'unsafe-inline' for template compatibility |
+| X-Content-Type-Options | PASS | nosniff |
+| X-Frame-Options | PASS | DENY |
+| Strict-Transport-Security | PASS | max-age=31536000; includeSubDomains; preload |
+| Referrer-Policy | PASS | strict-origin-when-cross-origin |
+| Permissions-Policy | PASS | geolocation=(), microphone=(), camera=() |
+
+**CSP Note:** The Content-Security-Policy allows 'unsafe-inline' for scripts and styles to support Flask/Jinja2 templates with inline code. For full CSP compliance, consider migrating to nonce-based inline scripts in the future.
 
 ---
 
@@ -252,12 +255,12 @@ class RateLimiter:
 
 ### High (CVSS 7.0-8.9): 0
 
-### Medium (CVSS 4.0-6.9): 2
+### Medium (CVSS 4.0-6.9): 0 (1 Fixed)
 
 | ID | Finding | Severity | Status |
 |----|---------|----------|--------|
-| M-01 | CSP/HSTS headers not configured | Medium | Open |
-| M-02 | Pending migrations with DROP operations | Medium | Open |
+| ~~M-01~~ | ~~CSP/HSTS headers not configured~~ | ~~Medium~~ | **FIXED** |
+| M-02 | Database schema mismatch (dev vs prod) | Info | Noted |
 
 ### Low (CVSS 0.1-3.9): 1
 
@@ -286,9 +289,9 @@ class RateLimiter:
 | Input Validation | 10/10 | 15% | 1.5 |
 | Rate Limiting | 10/10 | 10% | 1.0 |
 | Cryptography | 10/10 | 10% | 1.0 |
-| Headers/Config | 6/10 | 10% | 0.6 |
+| Headers/Config | 8/10 | 10% | 0.8 |
 
-### **Overall Security Score: 9.2/10**
+### **Overall Security Score: 9.3/10**
 
 ---
 

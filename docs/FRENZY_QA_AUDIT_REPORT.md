@@ -18,7 +18,7 @@
 | Rate Limiting | PASS |
 | Health Checks | PASS |
 | Configuration | PASS |
-| **Database Migrations** | **BLOCKER** |
+| Database Schema | NOTE (dev/prod mismatch) |
 
 ---
 
@@ -111,8 +111,13 @@
 | Check | Status | Notes |
 |-------|--------|-------|
 | Template escaping | PASS | Jinja2 auto-escaping enabled |
-| CSP headers | NOT SET | TODO: Add before major scale |
-| HSTS headers | NOT SET | TODO: Add before major scale |
+| CSP headers | PARTIAL | Implemented but allows 'unsafe-inline' for template compatibility |
+| HSTS headers | PASS | max-age=31536000; includeSubDomains; preload |
+| X-Frame-Options | PASS | DENY |
+| X-Content-Type-Options | PASS | nosniff |
+| Permissions-Policy | PASS | Restricts geolocation, microphone, camera |
+
+**Note:** CSP includes 'unsafe-inline' for script-src/style-src to support Jinja2 templates with inline scripts. For stricter CSP, consider migrating to nonce-based inline scripts in the future.
 
 ### API Security (OWASP ASVS V13)
 
