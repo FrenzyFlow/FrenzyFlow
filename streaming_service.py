@@ -127,11 +127,12 @@ class RTMPStreamer:
                         raise ValueError("Null byte in argument")
                     validated_cmd.append(arg_str)
                 
-                self.process = subprocess.Popen(  # nosec B603 - command validated above
+                self.process = subprocess.Popen(
                     validated_cmd,
                     stdin=subprocess.PIPE,
                     stdout=subprocess.PIPE,
-                    stderr=subprocess.PIPE
+                    stderr=subprocess.PIPE,
+                    shell=False  # Explicit: no shell interpretation of arguments
                 )
                 
                 self.is_streaming = True
