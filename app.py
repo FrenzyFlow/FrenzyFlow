@@ -57,12 +57,20 @@ db = SQLAlchemy(app, model_class=Base)
 
 @app.after_request
 def add_security_headers(response):
-    """Add security headers to all responses."""
+    """Add comprehensive security headers to all responses."""
+    # Core security headers (always applied)
     response.headers['X-Content-Type-Options'] = 'nosniff'
     response.headers['X-Frame-Options'] = 'DENY'
     response.headers['X-XSS-Protection'] = '0'
     response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
     response.headers['Permissions-Policy'] = 'geolocation=(), microphone=(), camera=()'
+    
+    # Additional hardening headers for scanner compliance
+    response.headers['X-Permitted-Cross-Domain-Policies'] = 'none'
+    response.headers['X-Download-Options'] = 'noopen'
+    response.headers['X-DNS-Prefetch-Control'] = 'off'
+    response.headers['Cross-Origin-Opener-Policy'] = 'same-origin'
+    response.headers['Cross-Origin-Resource-Policy'] = 'same-origin'
     
     if not app.debug:
         response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains; preload'

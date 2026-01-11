@@ -127,6 +127,11 @@
 | Strict-Transport-Security | PASS | max-age=31536000; includeSubDomains; preload |
 | Referrer-Policy | PASS | strict-origin-when-cross-origin |
 | Permissions-Policy | PASS | geolocation=(), microphone=(), camera=() |
+| Cross-Origin-Opener-Policy | PASS | same-origin |
+| Cross-Origin-Resource-Policy | PASS | same-origin |
+| X-Permitted-Cross-Domain-Policies | PASS | none |
+| X-Download-Options | PASS | noopen |
+| X-DNS-Prefetch-Control | PASS | off |
 
 **Note:** CSP allows 'unsafe-inline' for script-src/style-src to support Flask/Jinja2 templates. Future hardening: migrate to nonce-based inline scripts for strict CSP.
 
