@@ -19,6 +19,14 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
+def get_queue_name() -> str:
+    """Get environment-scoped queue name to prevent cross-environment job processing."""
+    env = os.environ.get('REPLIT_DEPLOYMENT', 'development')
+    if env == '1' or env.lower() == 'production':
+        return 'clips:prod'
+    return 'clips:dev'
+
+
 def main():
     """Start the RQ worker."""
     redis_url = os.environ.get('REDIS_URL')
@@ -35,7 +43,8 @@ def main():
         logger.error(f"Failed to connect to Redis: {e}")
         sys.exit(1)
     
-    queues = ['clips', 'default']
+    clips_queue = get_queue_name()
+    queues = [clips_queue, 'default']
     queue_objs = [Queue(q, connection=conn) for q in queues]
     
     worker = Worker(queue_objs, connection=conn)

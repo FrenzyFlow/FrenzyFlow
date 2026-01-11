@@ -17,10 +17,18 @@ from rq.job import Job
 logger = logging.getLogger(__name__)
 
 
+def get_queue_name() -> str:
+    """Get environment-scoped queue name to prevent cross-environment job processing."""
+    env = os.environ.get('REPLIT_DEPLOYMENT', 'development')
+    if env == '1' or env.lower() == 'production':
+        return 'clips:prod'
+    return 'clips:dev'
+
+
 class JobQueueService:
     """Manages background job queuing and status tracking."""
     
-    QUEUE_NAME = "clips"
+    QUEUE_NAME = get_queue_name()
     PROGRESS_KEY_PREFIX = "job_progress:"
     JOB_TIMEOUT = 3600
     
