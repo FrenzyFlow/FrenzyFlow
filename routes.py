@@ -3504,10 +3504,12 @@ def api_generate_clips(video_id):
     if current_user.is_authenticated:
         user = User.query.get(current_user.id)
         
-        # Check if user has exceeded their monthly credits
-        if user.credits_used >= user.credits_limit:
+        # Check if user has exceeded their monthly credits (null-safe)
+        credits_used = user.credits_used or 0
+        credits_limit = user.credits_limit or 60
+        if credits_used >= credits_limit:
             return jsonify({
-                'error': f'You have used all your {user.credits_limit} credits this month. Please upgrade to continue.',
+                'error': f'You have used all your {credits_limit} credits this month. Please upgrade to continue.',
                 'upgrade_required': True
             }), 403
         
