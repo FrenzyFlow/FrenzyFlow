@@ -143,11 +143,17 @@ def require_downloads(f):
     return decorated
 
 
+def is_static_asset_path():
+    """Check if request is for a static asset (should bypass DB-dependent checks)"""
+    static_prefixes = ['/static/', '/avatars/', '/thumbnails/', '/favicon.ico', '/manifest.json', '/sw.js', '/offline.html']
+    return any(request.path.startswith(p) for p in static_prefixes)
+
+
 def check_maintenance_mode():
     """Middleware check for maintenance mode - returns response if in maintenance"""
     if is_maintenance_mode():
-        # Health endpoints must always be accessible for Replit's deployment probe (Stallwart)
-        allowed_paths = ['/api/health', '/health', '/_health', '/api/kill-switches', '/static/', '/favicon.ico']
+        # Health endpoints and static assets must always be accessible
+        allowed_paths = ['/api/health', '/health', '/_health', '/api/kill-switches', '/static/', '/favicon.ico', '/avatars/', '/thumbnails/', '/manifest.json', '/sw.js', '/offline.html']
         if not any(request.path.startswith(p) for p in allowed_paths):
             return jsonify({
                 'error': 'Frenzy is currently undergoing maintenance. Please try again later.',

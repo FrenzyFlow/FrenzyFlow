@@ -58,19 +58,19 @@ rate_limiter = RateLimiter()
 
 
 # ============================================
-# HEALTH CHECK BYPASS (Must run first for Replit deployment probe)
+# HEALTH CHECK & STATIC ASSET BYPASS (Must run first)
 # ============================================
-from kill_switches import is_health_check_path
+from kill_switches import is_health_check_path, is_static_asset_path
 
 @app.before_request
-def bypass_health_checks():
-    """Immediately serve health checks without any authentication/guards.
-    This is critical for Replit's Stallwart deployment probe which cannot
-    provide session cookies or CSRF tokens.
+def bypass_health_and_static():
+    """Immediately serve health checks and static assets without guards.
+    This is critical for:
+    - Replit's Stallwart deployment probe (health checks)
+    - Static assets which should never hit the database
     """
-    if is_health_check_path():
-        # Skip all other before_request handlers for health endpoints
-        # The actual health check route will handle the response
+    if is_health_check_path() or is_static_asset_path():
+        # Skip all other before_request handlers
         return None
 
 
