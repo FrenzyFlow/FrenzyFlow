@@ -1172,7 +1172,7 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
             while process.poll() is None:
                 if time.time() - start_time > timeout:
                     process.kill()
-                    raise subprocess.TimeoutExpired(cmd, timeout)
+                    raise subprocess.TimeoutExpired(validated_cmd, timeout)
                 
                 try:
                     ready, _, _ = select.select([process.stderr], [], [], 0.5)
