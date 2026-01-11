@@ -3402,6 +3402,7 @@ def api_get_feedback_stats():
 
 
 @app.route('/api/generate-clips/<int:video_id>', methods=['POST'])
+@login_required
 @require_generation
 def api_generate_clips(video_id):
     from models import Video, User, Clip
