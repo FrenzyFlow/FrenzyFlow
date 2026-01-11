@@ -34,7 +34,7 @@ requiredFiles = [".replit", "replit.nix"]
 [deployment]
 run = ["sh", "-c", "gunicorn --bind=0.0.0.0:5000 --workers=1 --worker-class=eventlet --timeout=120 --reuse-port run:app"]
 deploymentTarget = "vm"
-build = ["bash", "-c", "echo 'Build starting...' && flask db upgrade && echo 'Build complete'"]
+build = ["bash", "-c", "echo 'Build complete - run migrations manually if needed'"]
 
 [agent]
 expertMode = true
