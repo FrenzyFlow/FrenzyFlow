@@ -57,9 +57,12 @@ class RunwayService:
     BASE_URL = "https://api.dev.runwayml.com/v1"
     
     def __init__(self):
-        self.api_key = os.environ.get("RUNWAY_API_KEY")
-        if not self.api_key:
-            logger.warning("RUNWAY_API_KEY not set - Runway features will be unavailable")
+        pass
+    
+    @property
+    def api_key(self) -> Optional[str]:
+        """Get API key dynamically from environment."""
+        return os.environ.get("RUNWAY_API_KEY")
     
     def _get_headers(self) -> Dict[str, str]:
         return {
@@ -69,6 +72,7 @@ class RunwayService:
         }
     
     def is_available(self) -> bool:
+        """Check if Runway API is available (API key is set)."""
         return bool(self.api_key)
     
     def estimate_credits(self, duration_seconds: float, model: str = "gen4_turbo") -> int:
