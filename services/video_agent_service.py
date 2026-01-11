@@ -1199,7 +1199,7 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
             stdout_output = process.stdout.read() if process.stdout else ""
             
             return subprocess.CompletedProcess(
-                args=cmd,
+                args=validated_cmd,
                 returncode=process.returncode,
                 stdout=stdout_output,
                 stderr="".join(stderr_output)
