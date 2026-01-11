@@ -20,10 +20,50 @@ STAGE_COSTS = {
     "packaging": {"fixed": 0.2, "per_minute": 0.02},
 }
 
+RUNWAY_COSTS_PER_SECOND = {
+    "gen4_turbo": 0.05,
+    "gen4_aleph": 0.15,
+    "veo3.1": 0.40,
+}
+
+RUNWAY_CREDIT_MULTIPLIER = 10
+
 PIPELINE_STAGES = ["ingest", "probe", "timeline", "concepts", "candidates", 
                    "classification", "ranking", "rendering", "packaging"]
 
 BUDGET_OVERAGE_THRESHOLD = 1.2
+
+
+def estimate_runway_cost(model: str, duration_seconds: float) -> float:
+    """Estimate credit cost for a Runway API operation."""
+    cost_per_second = RUNWAY_COSTS_PER_SECOND.get(model, 0.15)
+    dollar_cost = cost_per_second * duration_seconds
+    credits = dollar_cost * RUNWAY_CREDIT_MULTIPLIER
+    return round(credits, 2)
+
+
+def get_runway_models() -> Dict[str, Dict[str, Any]]:
+    """Get available Runway models with pricing info."""
+    return {
+        "gen4_turbo": {
+            "name": "Gen-4 Turbo",
+            "cost_per_second": 0.05,
+            "credits_per_second": 0.5,
+            "description": "Fast generation, good quality"
+        },
+        "gen4_aleph": {
+            "name": "Gen-4 Aleph",
+            "cost_per_second": 0.15,
+            "credits_per_second": 1.5,
+            "description": "Balanced quality and speed"
+        },
+        "veo3.1": {
+            "name": "Veo 3.1",
+            "cost_per_second": 0.40,
+            "credits_per_second": 4.0,
+            "description": "Premium cinema-grade quality"
+        }
+    }
 
 
 class StageCostEstimator:

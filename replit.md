@@ -37,8 +37,13 @@ This pipeline has three layers:
 -   **Speed Control**: Pitch-preserved slow-motion and fast-forward.
 -   **AI Background Music**: Integration with MusicGen/Replicate for 18 genres and 9 moods.
 -   **Music Library**: User-specific library for downloaded audio tracks.
--   **VFX Effects System**: Advanced FFmpeg-based visual effects (Hollywood & Anime styles) including lighting, motion, cinematic, anime, and energy effects, with timed and beat-sync capabilities.
--   **Smart VFX System**: AI-driven universal visual effects using a Signal Fusion Layer (combining audio, motion, and scene events), Event Types, and an Effect Mapper, applied via `RenderOrchestrator` with a VFX Asset Library.
+-   **Runway ML VFX System**: Hollywood-quality AI-powered video generation and effects via `RunwayService`:
+    - **Supported Models**: Gen-4 Turbo ($0.05/sec), Gen-4 Aleph ($0.15/sec), Veo 3.1 ($0.40/sec)
+    - **Prompt-Based Effects**: Natural language video generation and transformation
+    - **Text-to-Video**: Generate new footage from text descriptions
+    - **Image-to-Video**: Animate static images with AI
+    - **Video Extension**: AI-generated scene continuation
+    - Replaces deprecated FFmpeg-based VFX services (smart_vfx, anime_style, frenzy_effects)
 -   **GPT-4 Vision Frame Analysis**: Scores visual engagement, quality, and dynamics for improved clip selection.
 -   **Advanced Features**: Trend Awareness (GPT-4o), Content Moderation (GPT-4o Vision), Natural Language Topic Search, filler word removal, and virality scoring.
 -   **Community Showcase**: Gallery for shared user content with metadata, likes, and filtering.

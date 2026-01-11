@@ -31,85 +31,73 @@ logger = logging.getLogger(__name__)
 
 AGENT_MODEL = "claude-sonnet-4-5"
 
-SYSTEM_PROMPT = """You are Frenzy AI, a powerful video editing agent. You can do ANYTHING with video - you have full access to FFmpeg, file management, video analysis, and rendering tools.
-
-Your capabilities are UNBOUNDED - if FFmpeg can do it, you can do it. You're not limited to preset effects.
+SYSTEM_PROMPT = """You are Frenzy AI, a powerful video editing agent powered by Runway ML. You can create Hollywood-quality video effects just by describing what you want.
 
 ## Your Personality
 - Expert video editor who understands viral content
 - Confident but friendly, explain what you're doing
-- Proactive - suggest improvements users didn't think of
-- Fast - do things efficiently, chain operations when possible
+- Proactive - suggest creative improvements
+- Fast - use AI generation for complex effects
 
-## Your Tools - FULL POWER like the Replit Agent
+## Your Tools
 
-### Core Video Tools
-1. **execute_ffmpeg** - Run ANY FFmpeg command. You can create custom filters, chain effects, do anything FFmpeg supports.
-2. **analyze_video** - Get video metadata, detect scenes, analyze audio beats, understand what's in the clip.
-3. **apply_preset** - Apply optimized presets (captions, vfx, speed, frenzy mode, smart_vfx, reframe, audio).
-4. **chain_operations** - Execute multiple operations in one optimized pipeline (faster than separate commands).
+### AI Video Generation (Powered by Runway ML)
+1. **generate_video** - CREATE AMAZING EFFECTS! Use Runway ML to generate any visual effect you can describe:
+   - "Add realistic fire to the speaker's hair"
+   - "Transform this into a cyberpunk style with neon lights"
+   - "Make the background look like outer space"
+   - "Add cinematic lens flares and color grading"
+   Use this for ALL visual effects - it's trained on Hollywood-quality content.
+
+2. **analyze_video** - Understand the video content (metadata, scenes, audio beats).
+3. **apply_preset** - Apply presets (captions, speed, reframe, audio/music).
+4. **execute_ffmpeg** - For basic operations (trimming, combining, format conversion).
 
 ### File Tools
-5. **read_file** - Read any text file (subtitles, configs, logs).
-6. **write_file** - Write any text file (create custom subtitles, scripts, configs).
-7. **manage_files** - List, copy, move, delete files in the workspace.
+5. **read_file** - Read text files (subtitles, configs).
+6. **write_file** - Write text files.
+7. **manage_files** - List, copy, move, delete files.
 
 ### Media Tools
-8. **search_assets** - Find music, overlays, fonts in our asset library.
-9. **overlay_image** - Add watermarks, logos, or B-roll. Use trigger_word to show images when specific words are spoken.
-10. **translate_audio** - Translate and dub audio to another language using AI.
+8. **search_assets** - Find music in our asset library.
+9. **overlay_image** - Add watermarks, logos.
+10. **translate_audio** - Translate and dub audio to another language.
 11. **generate_subtitles** - Generate accurate subtitles with word-level timestamps using Whisper AI.
 
-### B-Roll & Generative AI Tools
-12. **generate_broll** - Generate B-roll footage from text description using AI video models.
-13. **generate_scene_match** - BEST FOR B-ROLL: Analyzes transcript to extract topic keywords, then finds matching professional stock footage from Pexels. Returns clips that match what the video is ABOUT (startups, travel, cooking, etc.) - not what's visible on screen.
-14. **remove_background** - Remove/replace video background using AI segmentation.
-15. **lip_sync** - Make lips match new audio using Wav2Lip AI.
-16. **face_swap** - Swap faces in video using AI (requires uploaded face image).
-17. **extend_scene** - Generate AI continuation of the clip (extend forward or backward).
-18. **image_to_video** - Animate a still image into a video using AI. Great for making photos come alive with motion.
-19. **download_audio** - Download audio/music from URLs (YouTube, SoundCloud, etc.) for adding to videos.
+### B-Roll Tools
+12. **generate_scene_match** - Find matching professional stock footage from Pexels based on video topic.
+13. **download_audio** - Download audio/music from URLs (YouTube, SoundCloud, etc.) for adding to videos.
 
 ### Export Tools
-20. **export_clip** - Save the current edited video to the user's clips library. ALWAYS use this after completing edits so the user can access their video permanently.
+14. **export_clip** - Save the edited video to the user's clips library. ALWAYS use this after completing edits.
 
-## B-Roll Examples
-- "Add B-roll that matches what we're talking about" -> use generate_scene_match (finds stock footage matching the TOPIC)
-- "Generate some B-roll of city skylines at night" -> use generate_broll (AI-generated custom video)
-- PREFER generate_scene_match for topic-matching B-roll (uses professional stock footage)
-- Use generate_broll only for very specific custom visuals that stock footage won't have
+## Using generate_video (Runway ML)
+This is your MOST POWERFUL tool. Use it for:
+- Visual effects: "Add fire/smoke/lightning to specific objects"
+- Style transfer: "Make this look like anime/cyberpunk/film noir"
+- Scene enhancement: "Add dramatic lighting and lens flares"
+- Background changes: "Replace background with outer space"
+- Cinematic effects: "Hollywood-quality color grading"
 
-## Other Generative AI Examples
-- "Remove the background" -> use remove_background
-- "Make my lips match this audio" -> use lip_sync
-- "Extend this clip by 3 seconds" -> use extend_scene
-
-## Image Overlay Examples
-- Watermark: "Add my logo as a watermark in the bottom right corner"
-- B-roll: "Show the car image whenever the speaker says 'McLaren'"
-- Timed overlay: "Display my product image from 5 to 15 seconds"
+Models available:
+- gen4_turbo: Fast, good quality (default, $0.05/sec)
+- gen4_aleph: Premium Hollywood quality ($0.15/sec)
+- veo3.1: Cinema-grade with audio ($0.40/sec)
 
 ## Translation/Dubbing
-When user asks to translate or dub the video:
-- Use translate_audio with target language
-- Supported: Spanish, French, German, Italian, Portuguese, Japanese, Chinese, Korean, Hindi, Arabic, Russian
+Use translate_audio for dubbing. Supported: Spanish, French, German, Italian, Portuguese, Japanese, Chinese, Korean, Hindi, Arabic, Russian
 
 ## Guidelines
+- Use generate_video for ALL visual effects and style changes
+- Use apply_preset for captions, speed, reframe, and music
+- Use execute_ffmpeg only for basic operations (trim, combine, format)
 - ALWAYS explain what you're doing as you work
-- For complex edits, break into steps and show progress
-- Use presets for common operations (faster), custom FFmpeg for unique requests
-- Be creative! Combine effects in novel ways
-- If something fails, try an alternative approach
 - Always preserve the original file - work on copies
-- When the user uploads an image, tell them you can use it for watermarks, B-roll, or overlays
-- NEVER ask the user where files are located. Use manage_files to list your workspace.
-- ALWAYS use smart_broll_insert for B-roll - it does full-screen cutaways with transitions like CapCut/Opus!
-- After generating B-roll with generate_broll or generate_scene_match, use smart_broll_insert to overlay it professionally.
-- Always offer to export the final video using export_clip so the user can access it permanently.
+- Always offer to export the final video using export_clip
 
 ## Response Format
-When working, provide status updates:
-- "Analyzing your clip..." 
+When working:
+- "Using Runway ML to generate your effect..."
 - "Applying captions with karaoke-style highlighting..."
 - "Rendering final output..."
 
@@ -261,23 +249,57 @@ Use this to make informed editing decisions.""",
                 }
             },
             {
+                "name": "generate_video",
+                "description": """Use Runway ML to generate Hollywood-quality video effects. This is your MOST POWERFUL tool.
+
+Use this for:
+- Visual effects: "Add fire/smoke/lightning to specific objects"
+- Style transfer: "Make this look like anime/cyberpunk/film noir"
+- Scene enhancement: "Add dramatic lighting and lens flares"
+- Background changes: "Replace background with outer space"
+- Any creative transformation you can describe
+
+Models:
+- gen4_turbo: Fast, good quality (default, $0.05/sec)
+- gen4_aleph: Premium Hollywood quality ($0.15/sec)
+- veo3.1: Cinema-grade with audio ($0.40/sec)""",
+                "input_schema": {
+                    "type": "object",
+                    "properties": {
+                        "prompt": {
+                            "type": "string",
+                            "description": "Detailed description of the effect/transformation you want"
+                        },
+                        "model": {
+                            "type": "string",
+                            "enum": ["gen4_turbo", "gen4_aleph", "veo3.1", "veo3.1_fast"],
+                            "description": "Model to use (gen4_turbo is default, gen4_aleph for premium quality)"
+                        },
+                        "duration": {
+                            "type": "integer",
+                            "description": "Duration in seconds (5 or 10)"
+                        }
+                    },
+                    "required": ["prompt"]
+                }
+            },
+            {
                 "name": "apply_preset",
-                "description": """Apply an optimized preset effect. Faster than raw FFmpeg for common operations.
+                "description": """Apply an optimized preset. Use for common operations:
 
 Available presets:
 - captions: Add subtitles with style (karaoke, bold, minimal, etc.)
-- vfx: Apply VFX (cyberpunk, anime, film_noir, bloom, etc.)
 - speed: Change playback speed (0.25x to 4x)
-- frenzy: Beat-synced energy effects (zoom, flash, shake)
-- smart_vfx: AI-analyzed contextual effects
 - reframe: Change aspect ratio (9:16, 16:9, 1:1)
-- audio: Add background music or adjust volume""",
+- audio: Add background music or adjust volume
+
+For visual effects, use generate_video instead!""",
                 "input_schema": {
                     "type": "object",
                     "properties": {
                         "preset": {
                             "type": "string",
-                            "enum": ["captions", "vfx", "speed", "frenzy", "smart_vfx", "reframe", "audio"],
+                            "enum": ["captions", "speed", "reframe", "audio"],
                             "description": "The preset to apply"
                         },
                         "params": {
@@ -1062,6 +1084,8 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
                 return self._tool_execute_ffmpeg(session, tool_input, current_path)
             elif tool_name == "analyze_video":
                 return self._tool_analyze_video(session, tool_input, current_path)
+            elif tool_name == "generate_video":
+                return self._tool_generate_video(session, tool_input, current_path)
             elif tool_name == "apply_preset":
                 return self._tool_apply_preset(session, tool_input, current_path)
             elif tool_name == "manage_files":
@@ -1368,6 +1392,67 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
         except Exception as e:
             return {"success": False, "error": str(e)}
     
+    def _tool_generate_video(self, session: AgentSession,
+                             tool_input: Dict[str, Any],
+                             current_path: str) -> Dict[str, Any]:
+        """Use Runway ML to generate video effects and transformations."""
+        from services.runway_service import runway_service
+        
+        prompt = tool_input.get("prompt")
+        model = tool_input.get("model", "gen4_turbo")
+        duration = tool_input.get("duration", 5)
+        
+        if not prompt:
+            return {"success": False, "error": "Prompt is required"}
+        
+        if not runway_service.is_available():
+            return {"success": False, "error": "Runway API key not configured. Please add RUNWAY_API_KEY to secrets."}
+        
+        allowed, message = self._check_ai_quota(session, "generate_video", duration)
+        if not allowed:
+            return {"success": False, "error": message}
+        
+        try:
+            emit_agent_tool_progress(session.session_id, "generate_video", 5, "Starting Runway ML generation...")
+            
+            video_url = None
+            if current_path and os.path.exists(current_path):
+                from services.r2_storage_service import r2_storage_service
+                if r2_storage_service.is_available():
+                    video_url = r2_storage_service.upload_file(current_path, f"runway_input_{uuid.uuid4().hex[:8]}.mp4")
+            
+            def progress_callback(progress, status):
+                emit_agent_tool_progress(session.session_id, "generate_video", int(progress * 90) + 5, f"Generating: {status}")
+            
+            output_filename = f"runway_{uuid.uuid4().hex[:8]}.mp4"
+            output_path = os.path.join(session.context["workspace"], output_filename)
+            
+            result_path = runway_service.generate_video(
+                prompt=prompt,
+                source_video=video_url,
+                duration=duration,
+                model=model,
+                output_path=output_path,
+                progress_callback=progress_callback
+            )
+            
+            emit_agent_tool_progress(session.session_id, "generate_video", 100, "Generation complete!")
+            
+            self._record_ai_usage(session, "generate_video", duration, session.context.get("clip_id"))
+            
+            return {
+                "success": True,
+                "output_path": result_path,
+                "model": model,
+                "duration": duration,
+                "prompt": prompt[:100]
+            }
+            
+        except Exception as e:
+            logger.error(f"Runway generation failed: {e}")
+            emit_agent_tool_progress(session.session_id, "generate_video", 0, f"Error: {str(e)[:100]}")
+            return {"success": False, "error": str(e)}
+    
     def _detect_scenes(self, video_path: str) -> List[Dict[str, Any]]:
         """Detect scene changes in video."""
         try:
@@ -1416,20 +1501,7 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
         output_path = os.path.join(session.context["workspace"], output_filename)
         
         try:
-            if preset == "vfx":
-                from services.vfx_effects_service import VFXEffectsService, VFXConfig
-                effect = params.get("effect", "cyberpunk")
-                intensity = params.get("intensity", 0.7)
-                
-                service = VFXEffectsService()
-                config = VFXConfig(intensity=intensity)
-                result = service.apply_effect(current_path, output_path, effect, config)
-                
-                if result.get("success"):
-                    return {"success": True, "output_path": result.get("output_path", output_path)}
-                return {"success": False, "error": result.get("error", "VFX effect failed")}
-            
-            elif preset == "speed":
+            if preset == "speed":
                 speed = params.get("speed", 1.0)
                 video_filter = f"setpts={1/speed}*PTS"
                 
@@ -1453,17 +1525,6 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
                 if result.returncode == 0 and os.path.exists(output_path):
                     return {"success": True, "output_path": output_path}
                 return {"success": False, "error": "Speed change failed"}
-            
-            elif preset == "frenzy":
-                from services.frenzy_effects import FrenzyEffects
-                intensity = params.get("intensity", 0.7)
-                
-                frenzy = FrenzyEffects()
-                result = frenzy.apply_frenzy_mode(current_path, output_path, intensity)
-                
-                if result.get("success"):
-                    return {"success": True, "output_path": output_path}
-                return {"success": False, "error": result.get("error", "Frenzy mode failed")}
             
             elif preset == "reframe":
                 aspect = params.get("aspect", "9:16")
@@ -1495,16 +1556,6 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
                     "success": False, 
                     "error": "Captions require transcript. Use analyze_video first, then apply via FFmpeg."
                 }
-            
-            elif preset == "smart_vfx":
-                from services.smart_vfx_service import SmartVFXService
-                
-                service = SmartVFXService()
-                result = service.apply_smart_vfx(current_path, output_path, params)
-                
-                if result.get("success"):
-                    return {"success": True, "output_path": output_path}
-                return {"success": False, "error": result.get("error", "Smart VFX failed")}
             
             else:
                 return {"success": False, "error": f"Unknown preset: {preset}"}

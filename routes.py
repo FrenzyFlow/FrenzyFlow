@@ -4802,220 +4802,34 @@ def api_analyze_clip_audio(clip_id):
 @app.route('/api/clips/<int:clip_id>/frenzy-mode', methods=['POST'])
 @login_required
 def api_apply_frenzy_mode(clip_id):
-    """Apply Frenzy Mode effects to a clip - beat-synced zoom, flash, color boost."""
-    from models import Clip, Video
-    from tier_service import TIER_LIMITS
-    
-    clip = Clip.query.get_or_404(clip_id)
-    video = Video.query.get(clip.video_id)
-    
-    if video and video.user_id != current_user.id:
-        return jsonify({'error': 'Unauthorized'}), 403
-    
-    user_tier = current_user.subscription_tier or 'free'
-    if user_tier == 'free':
-        return jsonify({'error': 'Frenzy Mode requires a paid subscription'}), 403
-    
-    if not clip.file_path or not os.path.exists(clip.file_path):
-        return jsonify({'error': 'Clip file not found'}), 404
-    
-    data = request.get_json() or {}
-    zoom_on_beats = data.get('zoom_on_beats', True)
-    flash_on_drops = data.get('flash_on_drops', True)
-    color_boost = data.get('color_boost', True)
-    use_edit_stack = data.get('use_edit_stack', False)
-    
-    if use_edit_stack:
-        from services.edit_stack_service import edit_stack_service
-        
-        params = {
-            'zoom_on_beats': zoom_on_beats,
-            'flash_on_drops': flash_on_drops,
-            'color_boost': color_boost,
-            'intensity': 0.7
-        }
-        success, message, edit_id = edit_stack_service.add_edit(clip_id, 'frenzy', params)
-        
-        if success:
-            return jsonify({
-                'success': True,
-                'message': message,
-                'edit_id': edit_id,
-                'edits': edit_stack_service.get_edit_stack(clip_id),
-                'non_destructive': True
-            })
-        else:
-            return jsonify({'error': message}), 400
-    
-    try:
-        from services.beat_detector import BeatDetector
-        from services.frenzy_effects import FrenzyEffectsRenderer, FrenzyEffectConfig
-        import uuid
-        
-        print(f"[FrenzyMode] Analyzing clip {clip_id}...")
-        detector = BeatDetector()
-        analysis = detector.analyze_video(clip.file_path)
-        
-        if analysis is None:
-            return jsonify({'error': 'Audio analysis failed - clip may not have audio'}), 400
-        
-        config = FrenzyEffectConfig(
-            zoom_on_beats=zoom_on_beats,
-            flash_on_drops=flash_on_drops,
-            color_boost=color_boost
-        )
-        
-        os.makedirs("/tmp/frenzy_output", exist_ok=True)
-        temp_output = f"/tmp/frenzy_output/frenzy_{uuid.uuid4().hex}.mp4"
-        
-        renderer = FrenzyEffectsRenderer(config)
-        success = renderer.apply_quick_frenzy(
-            clip.file_path,
-            temp_output,
-            analysis.to_dict()
-        )
-        
-        if not success:
-            if os.path.exists(temp_output):
-                os.remove(temp_output)
-            return jsonify({'error': 'Effect rendering failed'}), 500
-        
-        unique_id = uuid.uuid4().hex[:8]
-        base_name = os.path.splitext(os.path.basename(clip.file_path))[0]
-        new_filename = f"{base_name}_frenzy_{unique_id}.mp4"
-        new_path = os.path.join(os.path.dirname(clip.file_path), new_filename)
-        
-        import shutil
-        shutil.move(temp_output, new_path)
-        
-        old_path = clip.file_path
-        clip.file_path = new_path
-        db.session.commit()
-        
-        if old_path and os.path.exists(old_path) and old_path != new_path:
-            try:
-                os.remove(old_path)
-            except Exception:
-                pass
-        
-        return jsonify({
-            'success': True,
-            'clip': {
-                'id': clip.id,
-                'file_path': new_path,
-                'filepath': os.path.basename(new_path)
-            },
-            'effects': {
-                'tempo': analysis.tempo,
-                'mood': analysis.mood,
-                'beats_synced': len(analysis.beats),
-                'drops_detected': len(analysis.drops)
-            }
-        })
-        
-    except Exception as e:
-        import traceback
-        print(f"ERROR applying Frenzy Mode to clip {clip_id}: {e}")
-        print(traceback.format_exc())
-        db.session.rollback()
-        return jsonify({'error': str(e)}), 500
+    """DEPRECATED: Use Frenzy AI (Video AI agent) for all visual effects."""
+    return jsonify({
+        'error': 'VFX effects have been upgraded! Use Frenzy AI (the AI Video Editor) to describe the effects you want.',
+        'redirect': 'ai_editor',
+        'message': 'For beat-synced effects, open Frenzy AI and describe what you want, e.g., "Add zoom pulses on every beat"'
+    }), 410
 
 
 @app.route('/api/clips/<int:clip_id>/smart-vfx/analyze', methods=['POST'])
 @login_required
 def api_analyze_smart_vfx(clip_id):
-    """Analyze a clip for Smart VFX - detect moments and suggest effects."""
-    from models import Clip, Video
-    
-    clip = Clip.query.get_or_404(clip_id)
-    video = Video.query.get(clip.video_id)
-    
-    if video and video.user_id != current_user.id:
-        return jsonify({'error': 'Unauthorized'}), 403
-    
-    if not clip.file_path or not os.path.exists(clip.file_path):
-        return jsonify({'error': 'Clip file not found'}), 404
-    
-    try:
-        from services.smart_vfx_service import SmartVFXService
-        
-        service = SmartVFXService()
-        result = service.analyze_clip(clip.file_path, clip_id)
-        
-        return jsonify(result)
-        
-    except Exception as e:
-        import traceback
-        print(f"ERROR analyzing Smart VFX for clip {clip_id}: {e}")
-        print(traceback.format_exc())
-        return jsonify({'error': str(e)}), 500
+    """DEPRECATED: Use Frenzy AI (Video AI agent) for all visual effects."""
+    return jsonify({
+        'error': 'Smart VFX has been upgraded! Use Frenzy AI (the AI Video Editor) powered by Runway ML.',
+        'redirect': 'ai_editor',
+        'message': 'Just describe the effects you want and AI will generate Hollywood-quality results.'
+    }), 410
 
 
 @app.route('/api/clips/<int:clip_id>/smart-vfx/apply', methods=['POST'])
 @login_required
 def api_apply_smart_vfx(clip_id):
-    """Apply Smart VFX effects to a clip based on analysis."""
-    from models import Clip, Video
-    from services.edit_stack_service import edit_stack_service
-    
-    clip = Clip.query.get_or_404(clip_id)
-    video = Video.query.get(clip.video_id)
-    
-    if video and video.user_id != current_user.id:
-        return jsonify({'error': 'Unauthorized'}), 403
-    
-    user_tier = current_user.subscription_tier or 'free'
-    if user_tier not in ('pro', 'business'):
-        return jsonify({'error': 'Smart VFX requires Pro or Business plan'}), 403
-    
-    if not clip.file_path or not os.path.exists(clip.file_path):
-        return jsonify({'error': 'Clip file not found'}), 404
-    
-    data = request.get_json() or {}
-    effect_type = data.get('effect_type', 'auto')
-    intensity = data.get('intensity', 0.7)
-    categories = data.get('categories', ['focus', 'energy', 'motion', 'atmosphere'])
-    
-    try:
-        from services.smart_vfx_service import SmartVFXService, EffectCategory
-        
-        service = SmartVFXService()
-        analysis = service.analyze_clip(clip.file_path, clip_id)
-        
-        if not analysis.get('success'):
-            return jsonify({'error': 'Analysis failed'}), 500
-        
-        params = {
-            'effect_type': effect_type,
-            'intensity': intensity,
-            'categories': categories,
-            'event_graph': analysis.get('event_graph'),
-            'suggested_effects': analysis.get('suggested_effects', [])[:10]
-        }
-        
-        success, message, edit_id = edit_stack_service.add_edit(clip_id, 'smart_vfx', params)
-        
-        if success:
-            return jsonify({
-                'success': True,
-                'message': message,
-                'edit_id': edit_id,
-                'edits': edit_stack_service.get_edit_stack(clip_id),
-                'analysis': {
-                    'content_type': analysis.get('content_type'),
-                    'tempo': analysis.get('tempo'),
-                    'mood': analysis.get('mood'),
-                    'effects_count': len(analysis.get('suggested_effects', []))
-                }
-            })
-        else:
-            return jsonify({'error': message}), 400
-        
-    except Exception as e:
-        import traceback
-        print(f"ERROR applying Smart VFX to clip {clip_id}: {e}")
-        print(traceback.format_exc())
-        return jsonify({'error': str(e)}), 500
+    """DEPRECATED: Use Frenzy AI (Video AI agent) for all visual effects."""
+    return jsonify({
+        'error': 'Smart VFX has been upgraded! Use Frenzy AI (the AI Video Editor) powered by Runway ML.',
+        'redirect': 'ai_editor',
+        'message': 'Just describe the effects you want and AI will generate Hollywood-quality results.'
+    }), 410
 
 
 @app.route('/api/smart-vfx/effects', methods=['GET'])
@@ -5137,22 +4951,43 @@ def api_change_clip_speed(clip_id):
             return jsonify({'error': message}), 400
     
     try:
-        from services.frenzy_effects import SpeedController
         import uuid
         import shutil
+        import subprocess
         
         os.makedirs("/tmp/frenzy_output", exist_ok=True)
         temp_output = f"/tmp/frenzy_output/speed_{uuid.uuid4().hex}.mp4"
         
         print(f"[SpeedChange] Applying {speed}x speed to clip {clip_id}...")
         
-        success = SpeedController.change_speed(
-            clip.file_path,
-            temp_output,
-            speed=speed
-        )
+        pts_factor = 1.0 / speed
+        atempo_factor = speed
         
-        if not success:
+        atempo_filters = []
+        remaining = atempo_factor
+        while remaining > 2.0:
+            atempo_filters.append("atempo=2.0")
+            remaining /= 2.0
+        while remaining < 0.5:
+            atempo_filters.append("atempo=0.5")
+            remaining /= 0.5
+        atempo_filters.append(f"atempo={remaining}")
+        
+        audio_filter = ",".join(atempo_filters)
+        video_filter = f"setpts={pts_factor}*PTS"
+        
+        cmd = [
+            'ffmpeg', '-y', '-i', clip.file_path,
+            '-filter_complex', f"[0:v]{video_filter}[v];[0:a]{audio_filter}[a]",
+            '-map', '[v]', '-map', '[a]',
+            '-c:v', 'libx264', '-preset', 'fast', '-crf', '23',
+            '-c:a', 'aac', '-b:a', '128k',
+            temp_output
+        ]
+        
+        result = subprocess.run(cmd, capture_output=True, timeout=300)
+        
+        if result.returncode != 0 or not os.path.exists(temp_output):
             if os.path.exists(temp_output):
                 os.remove(temp_output)
             return jsonify({'error': 'Speed change failed'}), 500
@@ -5485,202 +5320,23 @@ def api_add_audio_to_clip(clip_id):
 @app.route('/api/vfx/effects', methods=['GET'])
 @login_required
 def api_get_vfx_effects():
-    """
-    Get all available VFX effects.
-    
-    Response:
-        Dictionary of VFX effects grouped by category
-    """
-    from services.vfx_effects_service import VFXEffectsService, VFX_PRESETS
-    
-    service = VFXEffectsService()
-    effects_by_category = service.get_available_effects()
-    
+    """DEPRECATED: Use Frenzy AI (Video AI agent) for all visual effects."""
     return jsonify({
-        'success': True,
-        'effects': effects_by_category,
-        'all_presets': VFX_PRESETS
-    })
+        'error': 'VFX effects have been upgraded! Use Frenzy AI (the AI Video Editor) powered by Runway ML.',
+        'redirect': 'ai_editor',
+        'message': 'Just describe the effects you want and AI will generate Hollywood-quality results.'
+    }), 410
 
 
 @app.route('/api/clips/<int:clip_id>/vfx', methods=['POST'])
 @login_required
 def api_apply_vfx(clip_id):
-    """
-    Apply Hollywood/Anime style VFX effects to a clip. No external API required.
-    
-    Request JSON:
-        effect: str - effect name (bloom, teal_orange, anime_shake, cyberpunk, etc.)
-        effects: list - chain of effects [{"effect": "bloom", "intensity": 0.7}, ...]
-        intensity: float - effect intensity 0.0-1.0 (default 0.7)
-        beat_sync: bool - sync effect to audio beats (flash, shake, punch_zoom)
-        start_time: float - for timed effects, when to start
-        end_time: float - for timed effects, when to end
-        
-    Available effects:
-        Lighting: bloom, light_leak, flash_impact
-        Motion: camera_shake, ground_pound, punch_zoom, motion_blur, speed_ramp
-        Cinematic: teal_orange, cyberpunk, film_noir, vignette, film_grain, anamorphic_bars
-        Anime: anime_cel, anime_pastel, anime_dark, anime_impact_flash, anime_shake, anime_punch_zoom, edge_pop
-        Energy: energy_aura, chromatic_aberration, radial_blur
-        
-    Response:
-        Updated clip with VFX applied
-    """
-    from models import Clip, Video
-    from services.vfx_effects_service import VFXEffectsService, VFXConfig
-    
-    clip = Clip.query.get_or_404(clip_id)
-    video = Video.query.get(clip.video_id)
-    
-    if video and video.user_id != current_user.id:
-        return jsonify({'error': 'Unauthorized'}), 403
-    
-    user_tier = current_user.subscription_tier or 'free'
-    if user_tier == 'free':
-        return jsonify({'error': 'VFX Effects require a paid subscription'}), 403
-    
-    if not clip.file_path or not os.path.exists(clip.file_path):
-        return jsonify({'error': 'Clip file not found'}), 404
-    
-    data = request.get_json() or {}
-    single_effect = data.get('effect')
-    effects_chain = data.get('effects', [])
-    intensity = float(data.get('intensity', 0.7))
-    beat_sync = data.get('beat_sync', False)
-    start_time = data.get('start_time')
-    end_time = data.get('end_time')
-    use_edit_stack = data.get('use_edit_stack', False)
-    
-    if not single_effect and not effects_chain:
-        return jsonify({'error': 'No effect specified. Provide "effect" or "effects" list.'}), 400
-    
-    if use_edit_stack:
-        from services.edit_stack_service import edit_stack_service
-        
-        if effects_chain:
-            params = {
-                'effects_chain': effects_chain,
-                'intensity': intensity,
-                'beat_sync': beat_sync
-            }
-        else:
-            params = {
-                'effect': single_effect,
-                'intensity': intensity,
-                'beat_sync': beat_sync
-            }
-        if start_time is not None:
-            params['start_time'] = start_time
-        if end_time is not None:
-            params['end_time'] = end_time
-        
-        success, message, edit_id = edit_stack_service.add_edit(clip_id, 'vfx', params)
-        
-        if success:
-            return jsonify({
-                'success': True,
-                'message': message,
-                'edit_id': edit_id,
-                'edits': edit_stack_service.get_edit_stack(clip_id),
-                'non_destructive': True
-            })
-        else:
-            return jsonify({'error': message}), 400
-    
-    try:
-        import uuid
-        import shutil
-        
-        os.makedirs("/tmp/frenzy_output", exist_ok=True)
-        temp_output = f"/tmp/frenzy_output/vfx_{uuid.uuid4().hex}.mp4"
-        
-        service = VFXEffectsService()
-        config = VFXConfig(intensity=intensity)
-        
-        if single_effect:
-            impact_effects = ['flash_impact', 'anime_impact_flash', 'camera_shake', 
-                            'anime_shake', 'punch_zoom', 'anime_punch_zoom', 'ground_pound']
-            
-            if start_time is not None and end_time is not None:
-                print(f"[VFX] Applying timed {single_effect} to clip {clip_id} ({start_time:.2f}s-{end_time:.2f}s)")
-                result = service.apply_timed_effect(
-                    input_path=clip.file_path,
-                    output_path=temp_output,
-                    effect=single_effect,
-                    start_time=float(start_time),
-                    end_time=float(end_time),
-                    config=config
-                )
-            elif beat_sync and single_effect in impact_effects:
-                from services.beat_detector import BeatDetector
-                detector = BeatDetector()
-                analysis = detector.analyze(clip.file_path)
-                beat_times = [b['time'] for b in analysis.get('beats', [])]
-                
-                print(f"[VFX] Applying beat-synced {single_effect} to clip {clip_id} ({len(beat_times)} beats)")
-                result = service.apply_beat_synced_effect(
-                    input_path=clip.file_path,
-                    output_path=temp_output,
-                    effect=single_effect,
-                    beat_times=beat_times,
-                    effect_duration=0.15,
-                    config=config
-                )
-            else:
-                print(f"[VFX] Applying {single_effect} to clip {clip_id}")
-                result = service.apply_effect(
-                    input_path=clip.file_path,
-                    output_path=temp_output,
-                    effect=single_effect,
-                    config=config
-                )
-        else:
-            print(f"[VFX] Applying {len(effects_chain)} effects to clip {clip_id}")
-            result = service.apply_effects_chain(
-                input_path=clip.file_path,
-                output_path=temp_output,
-                effects=effects_chain
-            )
-        
-        if not result.get('success') or not os.path.exists(temp_output):
-            if os.path.exists(temp_output):
-                os.remove(temp_output)
-            return jsonify({'error': result.get('error', 'VFX processing failed')}), 500
-        
-        unique_id = uuid.uuid4().hex[:8]
-        base_name = os.path.splitext(os.path.basename(clip.file_path))[0]
-        new_filename = f"{base_name}_vfx_{unique_id}.mp4"
-        new_path = os.path.join(os.path.dirname(clip.file_path), new_filename)
-        
-        shutil.move(temp_output, new_path)
-        
-        old_path = clip.file_path
-        clip.file_path = new_path
-        db.session.commit()
-        
-        if old_path and os.path.exists(old_path) and old_path != new_path:
-            try:
-                os.remove(old_path)
-            except:
-                pass
-        
-        return jsonify({
-            'success': True,
-            'clip': {
-                'id': clip.id,
-                'file_path': new_path,
-                'filepath': os.path.basename(new_path)
-            },
-            'vfx': result
-        })
-        
-    except Exception as e:
-        import traceback
-        print(f"ERROR applying VFX to clip {clip_id}: {e}")
-        print(traceback.format_exc())
-        db.session.rollback()
-        return jsonify({'error': str(e)}), 500
+    """DEPRECATED: Use Frenzy AI (Video AI agent) for all visual effects."""
+    return jsonify({
+        'error': 'VFX effects have been upgraded! Use Frenzy AI (the AI Video Editor) powered by Runway ML.',
+        'redirect': 'ai_editor',
+        'message': 'Just describe the effects you want (e.g., "Add cinematic color grading" or "Make it look like a Hollywood action movie") and AI will generate stunning results.'
+    }), 410
 
 
 @app.route('/api/clips/<int:clip_id>/captions', methods=['POST'])

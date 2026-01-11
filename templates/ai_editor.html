@@ -957,8 +957,17 @@
             
             <section class="chat-section">
                 <div class="chat-header">
-                    <h2 class="chat-title">AI Video Editor</h2>
-                    <p class="chat-subtitle">Describe what you want - I'll make it happen</p>
+                    <h2 class="chat-title">Frenzy AI</h2>
+                    <p class="chat-subtitle">Hollywood-quality video effects with natural language</p>
+                    <div class="model-selector" style="margin-top: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                        <label style="font-size: 12px; color: var(--color-neutral-400);">Model:</label>
+                        <select id="runway-model" style="background: var(--color-neutral-800); border: 1px solid var(--color-border-default); border-radius: 6px; padding: 6px 10px; color: var(--color-neutral-200); font-size: 12px;">
+                            <option value="gen4_turbo">Gen-4 Turbo ($0.05/sec) - Fast</option>
+                            <option value="gen4_aleph" selected>Gen-4 Aleph ($0.15/sec) - Balanced</option>
+                            <option value="veo3.1">Veo 3.1 ($0.40/sec) - Premium</option>
+                        </select>
+                        <span style="font-size: 10px; color: var(--color-neutral-500);">Powered by <strong style="color: var(--color-cyan);">Runway ML</strong></span>
+                    </div>
                     {% if quota_info %}
                     <div class="quota-display" id="quota-display">
                         <div class="quota-bar">
@@ -1005,27 +1014,26 @@
                 
                 <div class="chat-messages" id="chat-messages">
                     <div class="welcome-message">
-                        <div class="welcome-icon">✨</div>
-                        <h3 class="welcome-title">What would you like to do?</h3>
+                        <div class="welcome-icon">🎬</div>
+                        <h3 class="welcome-title">Describe your vision</h3>
                         <p class="welcome-text">
-                            I can add effects, captions, music, change speed, reframe for TikTok - anything you can imagine. Just tell me!
+                            Just describe what you want in natural language - I'll generate Hollywood-quality effects using AI. No sliders needed!
                         </p>
                     </div>
                 </div>
                 
                 <div class="quick-prompts">
-                    <button class="quick-prompt" onclick="sendQuickPrompt('Make this TikTok ready - 9:16 with trending captions')">TikTok Ready</button>
-                    <button class="quick-prompt" onclick="sendQuickPrompt('Add energetic beat-synced effects')">Add Energy</button>
-                    <button class="quick-prompt" onclick="sendQuickPrompt('Apply a cinematic film look')">Cinematic</button>
-                    <button class="quick-prompt" onclick="sendQuickPrompt('Speed it up 1.5x')">Speed Up</button>
-                    <button class="quick-prompt" onclick="sendQuickPrompt('Make it more viral')">Go Viral</button>
+                    <button class="quick-prompt" onclick="sendQuickPrompt('Make this look like a Hollywood action movie')">Hollywood Action</button>
+                    <button class="quick-prompt" onclick="sendQuickPrompt('Add cinematic color grading and dramatic lighting')">Cinematic Look</button>
+                    <button class="quick-prompt" onclick="sendQuickPrompt('Create an anime-style visual transformation')">Anime Style</button>
+                    <button class="quick-prompt" onclick="sendQuickPrompt('Add dreamy, ethereal atmosphere with soft glow')">Dreamy Vibe</button>
                 </div>
                 
                 <div class="quick-prompts" style="margin-top: 8px;">
-                    <span style="font-size: 11px; color: rgba(255,255,255,0.5); margin-right: 8px;">AI Gen:</span>
-                    <button class="quick-prompt gen-ai" onclick="sendQuickPrompt('Generate B-roll related to what were talking about in this video')">Smart B-Roll</button>
-                    <button class="quick-prompt gen-ai" onclick="sendQuickPrompt('Remove the background from this video')">Remove BG</button>
-                    <button class="quick-prompt gen-ai" onclick="sendQuickPrompt('Extend this clip by 3 seconds at the end')">Extend Scene</button>
+                    <span style="font-size: 11px; color: rgba(255,255,255,0.5); margin-right: 8px;">AI Video:</span>
+                    <button class="quick-prompt gen-ai" onclick="sendQuickPrompt('Generate B-roll footage related to this video topic')">Generate B-Roll</button>
+                    <button class="quick-prompt gen-ai" onclick="sendQuickPrompt('Extend this scene with AI-generated continuation')">Extend Scene</button>
+                    <button class="quick-prompt gen-ai" onclick="sendQuickPrompt('Transform this into a music video style with dynamic effects')">Music Video</button>
                 </div>
                 
                 <div id="uploaded-images-panel" class="uploaded-images-panel" style="display: none;">
@@ -1265,7 +1273,11 @@
                 'read_file': 'Reading File',
                 'write_file': 'Writing File',
                 'generate_subtitles': 'Generating Subtitles',
-                'chain_operations': 'Processing Chain'
+                'chain_operations': 'Processing Chain',
+                'runway_generate': 'Generating with Runway AI',
+                'runway_image_to_video': 'Creating Video from Image',
+                'runway_extend': 'Extending Video Scene',
+                'runway_text_to_video': 'Generating AI Video'
             };
             return names[name] || name;
         }
@@ -1392,6 +1404,7 @@
             updatePreviewBadge('rendering');
             
             try {
+                const selectedModel = document.getElementById('runway-model')?.value || 'gen4_aleph';
                 const response = await fetch('/api/agent/chat', {
                     method: 'POST',
                     headers: { 
@@ -1400,7 +1413,8 @@
                     },
                     body: JSON.stringify({
                         session_id: sessionId,
-                        message: message
+                        message: message,
+                        runway_model: selectedModel
                     })
                 });
                 

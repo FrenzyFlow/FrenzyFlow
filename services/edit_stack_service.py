@@ -287,33 +287,11 @@ class EditStackService:
             return EditResult(success=False, error=f"Unknown edit type: {edit_type}")
     
     def _apply_vfx(self, input_path: str, output_path: str, params: Dict) -> EditResult:
-        """Apply VFX effect or effects chain."""
-        from services.vfx_effects_service import VFXEffectsService, VFXConfig
-        
-        effects_chain = params.get('effects_chain')
-        effect = params.get('effect', 'cyberpunk')
-        intensity = params.get('intensity', 0.7)
-        beat_sync = params.get('beat_sync', False)
-        
-        service = VFXEffectsService()
-        
-        if effects_chain and isinstance(effects_chain, list):
-            result = service.apply_effects_chain(
-                input_path=input_path,
-                output_path=output_path,
-                effects=effects_chain
-            )
-        else:
-            config = VFXConfig(
-                intensity=intensity
-            )
-            result = service.apply_effect(input_path, output_path, effect, config)
-        
-        if result.get('success') if isinstance(result, dict) else result.success:
-            return EditResult(success=True, output_path=output_path)
-        else:
-            error = result.get('error') if isinstance(result, dict) else result.error
-            return EditResult(success=False, error=error)
+        """DEPRECATED: VFX has been migrated to Runway ML."""
+        return EditResult(
+            success=False, 
+            error="VFX effects have been upgraded to Runway ML. Use Frenzy AI (the Video AI agent) for Hollywood-quality effects."
+        )
     
     def _apply_audio(self, input_path: str, output_path: str, params: Dict) -> EditResult:
         """Apply background audio."""
@@ -438,26 +416,11 @@ class EditStackService:
             return EditResult(success=False, error=str(e))
     
     def _apply_frenzy(self, input_path: str, output_path: str, params: Dict) -> EditResult:
-        """Apply Frenzy mode effects."""
-        from services.frenzy_effects import FrenzyEffects
-        
-        intensity = params.get('intensity', 0.7)
-        
-        try:
-            frenzy = FrenzyEffects()
-            result = frenzy.apply_frenzy_mode(
-                video_path=input_path,
-                output_path=output_path,
-                intensity=intensity
-            )
-            
-            if result.get('success'):
-                return EditResult(success=True, output_path=output_path)
-            else:
-                return EditResult(success=False, error=result.get('error', 'Frenzy mode failed'))
-                
-        except Exception as e:
-            return EditResult(success=False, error=str(e))
+        """DEPRECATED: Frenzy mode has been migrated to Runway ML."""
+        return EditResult(
+            success=False, 
+            error="Frenzy mode has been upgraded to Runway ML. Use Frenzy AI (the Video AI agent) for Hollywood-quality effects."
+        )
     
     def _apply_smart_vfx(self, input_path: str, output_path: str, params: Dict) -> EditResult:
         """Apply Smart VFX effects based on analyzed event graph with overlay compositing."""
