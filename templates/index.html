@@ -8223,6 +8223,7 @@
                     throw new Error('Server returned non-JSON response');
                 }
                 allVideos = await response.json();
+                filteredVideos = [];
                 renderVideos();
                 checkForActiveDownloads();
                 checkForActiveClipJobs();
