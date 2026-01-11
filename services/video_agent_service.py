@@ -1732,7 +1732,6 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
             return {"success": False, "error": "Video file not found"}
         
         elevenlabs_key = os.environ.get("ELEVENLABS_API_KEY") or os.environ.get("ELEVENS_LAB_API_KEY")
-        logger.info(f"[translate_audio] ElevenLabs key configured: {bool(elevenlabs_key)}")
         if not elevenlabs_key:
             return {"success": False, "error": "ElevenLabs API key not configured. Please add ELEVENLABS_API_KEY to use translation/dubbing."}
         
