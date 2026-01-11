@@ -455,6 +455,8 @@ def download_video_task(video_id, url, user_id=None, job_id=None):
                         'progress': 100
                     })
     
+    ffmpeg_path = shutil.which('ffmpeg')
+    
     base_opts = {
         'outtmpl': f'{DOWNLOADS_DIR}/%(title)s.%(ext)s',
         'quiet': True,
@@ -481,6 +483,10 @@ def download_video_task(video_id, url, user_id=None, job_id=None):
         'js_runtimes': {'node': {}},
         'remote_components': {'ejs': 'github'},
     }
+    
+    if ffmpeg_path:
+        base_opts['ffmpeg_location'] = ffmpeg_path
+        logging.info(f"Using FFmpeg at: {ffmpeg_path}")
     
     web_unlocker_url = os.environ.get('WEB_UNLOCKER_URL')
     proxy_url = os.environ.get('PROXY_URL')
