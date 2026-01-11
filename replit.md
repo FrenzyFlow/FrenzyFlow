@@ -73,6 +73,24 @@ Environment Variables:
 ### Video Ingestion System
 Managed by `IngestManager` for filename sanitization, validation, preflight checks, retry mechanisms, and user-friendly error propagation.
 
+### URL Download System
+Universal video downloader supporting 1000+ platforms via yt-dlp:
+
+**Download Sequence:**
+1. User submits URL → `POST /api/download` creates Video record (status='pending') and DownloadJob
+2. Background thread (`download_video_task`) starts with yt-dlp
+3. Progress updates via SSE (`/api/jobs/<job_id>/events`) or polling (`/api/progress/<video_id>`)
+4. Frontend shows real-time progress bar with speed/ETA via `startJobEventStream()`
+5. On completion: Video status → 'ready', thumbnail generated, cache invalidated
+6. `job.done` event triggers frontend `loadVideos(0, true)` to refresh video grid
+
+**Real-time Updates:**
+- SSE events: `job.progress`, `job.done`, `job.error`, `video.status`
+- Cache invalidation on completion ensures immediate UI refresh
+- Fallback polling every 1s if SSE unavailable
+
+**Supported Platforms:** YouTube (with proxy), TikTok, Instagram, Twitter/X, Facebook, Reddit, Vimeo, Twitch, and 1000+ others via yt-dlp.
+
 ### Pipeline Recovery System
 Ensures production-grade fault tolerance with atomic commits, checkpoint resume, orphan recovery, and auto-recovery on errors.
 

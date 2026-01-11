@@ -363,6 +363,10 @@ def download_video_task(video_id, url, user_id=None, job_id=None):
                 
                 db.session.commit()
                 
+                # Invalidate the user's video cache so loadVideos gets fresh data
+                cache_key = f"user_videos:{video.user_id}"
+                api_cache.delete(cache_key)
+                
                 with progress_lock:
                     download_progress[video_id] = {
                         'percent': 100,
@@ -598,6 +602,10 @@ def download_video_task(video_id, url, user_id=None, job_id=None):
                             logging.warning(f"Failed to generate thumbnail for video {video_id}: {thumb_error}")
                         
                         db.session.commit()
+                        
+                        # Invalidate the user's video cache so loadVideos gets fresh data
+                        cache_key = f"user_videos:{video.user_id}"
+                        api_cache.delete(cache_key)
                 
                 if job_id:
                     emit_job_event(job_id, 'job.done', {
@@ -627,6 +635,10 @@ def download_video_task(video_id, url, user_id=None, job_id=None):
             video.status = 'failed'
             video.error_message = error_str
             db.session.commit()
+            
+            # Invalidate the user's video cache so loadVideos gets fresh data
+            cache_key = f"user_videos:{video.user_id}"
+            api_cache.delete(cache_key)
     
     if job_id:
         emit_job_event(job_id, 'job.error', {
