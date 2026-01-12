@@ -14,7 +14,7 @@ requiredFiles = [".replit", "replit.nix"]
 [deployment]
 run = ["sh", "-c", "gunicorn --bind=0.0.0.0:5000 --workers=1 --worker-class=eventlet --timeout=120 --reuse-port run:app"]
 deploymentTarget = "vm"
-build = ["bash", "-c", "mkdir -p renders && mkdir -p thumbnails && mkdir -p clip_thumbnails && mkdir -p uploads && mkdir -p voiceovers && mkdir -p recordings && mkdir -p downloads && mkdir -p frames && mkdir -p static/demo && python -c 'from app import db; from flask_migrate import upgrade; from app import app; app.app_context().push(); upgrade()' && echo 'Build complete'"]
+build = ["python", "build.py"]
 
 [agent]
 expertMode = true
