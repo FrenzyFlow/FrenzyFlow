@@ -210,7 +210,7 @@ class VideoAgentService:
             emit_agent_tool_progress(session.session_id, tool_name, 0, f"Insufficient credits: {message}")
             return False, 0, message
         
-        success, deduct_msg = video_ai_billing_service.deduct_credits(
+        success, actual_credits, deduct_msg = video_ai_billing_service.deduct_credits(
             user_id=user_id,
             credits=estimated_credits,
             operation=tool_name,

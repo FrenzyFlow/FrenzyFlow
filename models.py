@@ -49,6 +49,9 @@ class User(UserMixin, db.Model):
     avatar_minutes_used_this_period = db.Column(db.Float, default=0.0)  # Used this billing period
     avatar_minutes_overage = db.Column(db.Float, default=0.0)  # Overage minutes (to be billed)
     
+    # Video AI fractional credits ledger (syncs to credits_used when >= 1 credit accumulated)
+    video_ai_credits_pending = db.Column(db.Float, default=0.0)  # Fractional credits not yet synced
+    
     payment_failed_at = db.Column(db.DateTime, nullable=True)
     low_credits_notified_at = db.Column(db.DateTime, nullable=True)
     

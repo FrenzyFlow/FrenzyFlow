@@ -26,13 +26,13 @@ RUNWAY_CREDITS_PER_SECOND = {
 FFMPEG_CREDITS_PER_MINUTE = 0.5
 
 OPERATION_BASE_COSTS = {
-    "analyze_video": 1,
-    "apply_preset": 1,
-    "add_image_overlay": 1,
-    "add_broll": 1,
-    "translate_audio": 3,
-    "generate_subtitles": 1,
-    "export_clip": 1,
+    "analyze_video": 0.1,
+    "apply_preset": 0.25,
+    "add_image_overlay": 0.25,
+    "add_broll": 0.5,
+    "translate_audio": 2.0,
+    "generate_subtitles": 0.5,
+    "export_clip": 0.1,
 }
 
 
@@ -86,7 +86,7 @@ class VideoAIBillingService:
             return self.estimate_runway_cost(runway_model, runway_duration or 5)
         
         if operation == "execute_ffmpeg":
-            return max(1.0, self.estimate_ffmpeg_cost(duration_minutes))
+            return max(0.5, self.estimate_ffmpeg_cost(duration_minutes))
         
         return OPERATION_BASE_COSTS.get(operation, 0.25)
     
@@ -113,72 +113,85 @@ class VideoAIBillingService:
         return True, available, "OK"
     
     def deduct_credits(self, user_id: str, credits: float, operation: str, 
-                       details: Optional[Dict[str, Any]] = None) -> Tuple[bool, str]:
+                       details: Optional[Dict[str, Any]] = None) -> Tuple[bool, float, str]:
         """
-        Deduct credits from user account.
-        Uses ceiling rounding to ensure we never undercharge.
+        Deduct credits from user account using dual-ledger approach.
+        Fractional credits accumulate in video_ai_credits_pending, whole credits sync to credits_used.
         
         Args:
             user_id: User ID
-            credits: Credits to deduct
+            credits: Credits to deduct (can be fractional)
             operation: Operation name for logging
             details: Optional details about the operation
             
         Returns:
-            Tuple of (success, message)
+            Tuple of (success, actual_credits_deducted, message)
         """
         try:
             import math
             user = User.query.get(user_id)
             if not user:
-                return False, "User not found"
-            
-            credits_to_deduct = max(1, math.ceil(credits))
+                return False, 0, "User not found"
             
             current = user.remaining_minutes
-            if current < credits_to_deduct:
-                return False, f"Insufficient credits: need {credits_to_deduct}, have {int(current)}"
+            if current < credits:
+                return False, 0, f"Insufficient credits: need {credits:.2f}, have {current:.2f}"
             
-            user.credits_used = (user.credits_used or 0) + credits_to_deduct
+            pending = user.video_ai_credits_pending or 0.0
+            new_pending = pending + credits
+            
+            whole_credits = int(new_pending)
+            fractional_remainder = new_pending - whole_credits
+            
+            if whole_credits > 0:
+                user.credits_used = (user.credits_used or 0) + whole_credits
+            user.video_ai_credits_pending = fractional_remainder
+            
             db.session.commit()
             
-            logger.info(f"Video AI billing: User {user_id} charged {credits_to_deduct} credits for {operation}. "
-                       f"Balance: {user.remaining_minutes:.0f}")
+            logger.info(f"Video AI billing: User {user_id} charged {credits:.2f} credits for {operation}. "
+                       f"Synced {whole_credits} whole credits, {fractional_remainder:.2f} pending. "
+                       f"Balance: {user.remaining_minutes:.2f}")
             
-            return True, f"Charged {credits_to_deduct} credits"
+            return True, credits, f"Charged {credits:.2f} credits"
             
         except Exception as e:
             db.session.rollback()
             logger.error(f"Failed to deduct credits: {e}")
-            return False, str(e)
+            return False, 0, str(e)
     
     def refund_credits(self, user_id: str, credits: float, reason: str) -> Tuple[bool, str]:
         """
-        Refund credits to user (for failed operations).
-        Uses same ceiling rounding as deduct to ensure exact refund.
+        Refund exact credits to user (for failed operations).
+        Reverses the dual-ledger deduction by subtracting from pending first, then credits_used.
         
         Args:
             user_id: User ID
-            credits: Credits to refund (will be ceiling-rounded same as deduct)
+            credits: Exact credits to refund (same value passed to deduct_credits)
             reason: Reason for refund
             
         Returns:
             Tuple of (success, message)
         """
         try:
-            import math
             user = User.query.get(user_id)
             if not user:
                 return False, "User not found"
             
-            credits_to_refund = max(1, math.ceil(credits))
+            pending = user.video_ai_credits_pending or 0.0
             
-            user.credits_used = max(0, (user.credits_used or 0) - credits_to_refund)
+            if credits <= pending:
+                user.video_ai_credits_pending = pending - credits
+            else:
+                remainder = credits - pending
+                user.video_ai_credits_pending = 0.0
+                user.credits_used = max(0, (user.credits_used or 0) - int(round(remainder)))
+            
             db.session.commit()
             
-            logger.info(f"Video AI refund: User {user_id} refunded {credits_to_refund} credits. Reason: {reason}")
+            logger.info(f"Video AI refund: User {user_id} refunded {credits:.2f} credits. Reason: {reason}")
             
-            return True, f"Refunded {credits_to_refund} credits"
+            return True, f"Refunded {credits:.2f} credits"
             
         except Exception as e:
             db.session.rollback()
