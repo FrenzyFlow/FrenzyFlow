@@ -54,7 +54,7 @@ class RunwayService:
     Handles text-to-video, image-to-video, and video editing.
     """
     
-    BASE_URL = "https://api.runwayml.com/v1"
+    BASE_URL = "https://api.dev.runwayml.com/v1"
     
     def __init__(self):
         pass
@@ -86,22 +86,22 @@ class RunwayService:
     def text_to_video(
         self,
         prompt: str,
-        duration: int = 5,
-        model: str = "gen4_turbo",
-        ratio: str = "16:9",
+        duration: int = 6,
+        model: str = "veo3.1",
+        ratio: str = "1280:720",
         seed: Optional[int] = None,
-        watermark: bool = False
+        audio: bool = True
     ) -> RunwayTask:
         """
         Generate video from text prompt.
         
         Args:
             prompt: Text description of the video to generate
-            duration: Length in seconds (5 or 10)
-            model: Model to use (gen4_turbo, gen4_aleph, veo3.1, etc.)
-            ratio: Aspect ratio (16:9, 9:16, 1:1)
+            duration: Length in seconds (4, 6, or 8)
+            model: Model to use (veo3.1, veo3.1_fast, veo3)
+            ratio: Aspect ratio (1280:720, 720:1280, 1920:1080, 1080:1920)
             seed: Random seed for reproducibility
-            watermark: Whether to include Runway watermark
+            audio: Whether to generate audio (affects pricing)
             
         Returns:
             RunwayTask with task_id for polling
@@ -114,15 +114,12 @@ class RunwayService:
             "promptText": prompt,
             "duration": duration,
             "ratio": ratio,
-            "watermark": watermark
+            "audio": audio
         }
-        
-        if seed is not None:
-            payload["seed"] = seed
         
         try:
             response = requests.post(
-                f"{self.BASE_URL}/tasks",
+                f"{self.BASE_URL}/text_to_video",
                 headers=self._get_headers(),
                 json=payload,
                 timeout=30
@@ -132,7 +129,7 @@ class RunwayService:
             
             return RunwayTask(
                 task_id=data.get("id", ""),
-                status=data.get("status", "pending"),
+                status=data.get("status", "PENDING"),
                 model=model
             )
         except requests.exceptions.RequestException as e:
@@ -145,9 +142,8 @@ class RunwayService:
         image_url: str,
         duration: int = 5,
         model: str = "gen4_turbo",
-        ratio: str = "16:9",
-        seed: Optional[int] = None,
-        watermark: bool = False
+        ratio: str = "1280:720",
+        seed: Optional[int] = None
     ) -> RunwayTask:
         """
         Generate video from image + text prompt.
@@ -155,11 +151,10 @@ class RunwayService:
         Args:
             prompt: Text description of the motion/video to generate
             image_url: URL to starting image
-            duration: Length in seconds (5 or 10)
-            model: Model to use
-            ratio: Aspect ratio
+            duration: Length in seconds (2-10)
+            model: Model to use (gen4_turbo, veo3.1, gen3a_turbo)
+            ratio: Aspect ratio (1280:720, 720:1280, 960:960, etc)
             seed: Random seed
-            watermark: Include watermark
             
         Returns:
             RunwayTask with task_id for polling
@@ -169,19 +164,20 @@ class RunwayService:
         
         payload = {
             "model": model,
-            "promptText": prompt,
             "promptImage": image_url,
-            "duration": duration,
             "ratio": ratio,
-            "watermark": watermark
+            "duration": duration
         }
+        
+        if prompt:
+            payload["promptText"] = prompt
         
         if seed is not None:
             payload["seed"] = seed
         
         try:
             response = requests.post(
-                f"{self.BASE_URL}/tasks",
+                f"{self.BASE_URL}/image_to_video",
                 headers=self._get_headers(),
                 json=payload,
                 timeout=30
@@ -191,7 +187,7 @@ class RunwayService:
             
             return RunwayTask(
                 task_id=data.get("id", ""),
-                status=data.get("status", "pending"),
+                status=data.get("status", "PENDING"),
                 model=model
             )
         except requests.exceptions.RequestException as e:
@@ -203,8 +199,8 @@ class RunwayService:
         prompt: str,
         video_url: str,
         duration: int = 5,
-        model: str = "gen4_turbo",
-        ratio: str = "16:9",
+        model: str = "gen4_aleph",
+        ratio: str = "1280:720",
         seed: Optional[int] = None,
         watermark: bool = False
     ) -> RunwayTask:
@@ -215,10 +211,10 @@ class RunwayService:
             prompt: Text description of the transformation
             video_url: URL to source video
             duration: Length in seconds
-            model: Model to use
-            ratio: Aspect ratio
+            model: Model to use (gen4_aleph only)
+            ratio: Aspect ratio (1280:720, 720:1280, etc)
             seed: Random seed
-            watermark: Include watermark
+            watermark: Include watermark (not used in API)
             
         Returns:
             RunwayTask with task_id for polling
@@ -227,12 +223,10 @@ class RunwayService:
             raise ValueError("Runway API key not configured")
         
         payload = {
-            "model": model,
+            "model": "gen4_aleph",
             "promptText": prompt,
-            "promptVideo": video_url,
-            "duration": duration,
-            "ratio": ratio,
-            "watermark": watermark
+            "videoUri": video_url,
+            "ratio": ratio
         }
         
         if seed is not None:
@@ -240,7 +234,7 @@ class RunwayService:
         
         try:
             response = requests.post(
-                f"{self.BASE_URL}/tasks",
+                f"{self.BASE_URL}/video_to_video",
                 headers=self._get_headers(),
                 json=payload,
                 timeout=30
@@ -250,7 +244,7 @@ class RunwayService:
             
             return RunwayTask(
                 task_id=data.get("id", ""),
-                status=data.get("status", "pending"),
+                status=data.get("status", "PENDING"),
                 model=model
             )
         except requests.exceptions.RequestException as e:
@@ -276,14 +270,12 @@ class RunwayService:
             raise ValueError("Runway API key not configured")
         
         payload = {
-            "model": "upscale_v1",
-            "inputVideo": video_url,
-            "resolution": resolution
+            "videoUri": video_url
         }
         
         try:
             response = requests.post(
-                f"{self.BASE_URL}/tasks",
+                f"{self.BASE_URL}/video_upscale",
                 headers=self._get_headers(),
                 json=payload,
                 timeout=30
@@ -293,8 +285,8 @@ class RunwayService:
             
             return RunwayTask(
                 task_id=data.get("id", ""),
-                status=data.get("status", "pending"),
-                model="upscale_v1"
+                status=data.get("status", "PENDING"),
+                model="upscale"
             )
         except requests.exceptions.RequestException as e:
             logger.error(f"Runway API error: {e}")
