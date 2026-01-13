@@ -50,4 +50,6 @@ dependencies = [
     "aiohttp>=3.13.3",
     "urllib3>=2.6.2",
     "whitenoise>=6.11.0",
+    "rembg>=2.0.69",
+    "onnxruntime>=1.23.2",
 ]

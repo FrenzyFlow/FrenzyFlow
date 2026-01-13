@@ -470,6 +470,12 @@ Respond in JSON format:
             frames_to_process = frames[:60]
             total_frames = len(frames_to_process)
             
+            from rembg import remove, new_session
+            from PIL import Image
+            import gc
+            
+            session = new_session()
+            
             for i, frame_file in enumerate(frames_to_process):
                 frame_path = os.path.join(frames_dir, frame_file)
                 output_frame = os.path.join(masked_dir, frame_file)
@@ -478,18 +484,24 @@ Respond in JSON format:
                     progress = int(10 + (i / total_frames) * 80)
                     progress_callback(progress, f"Processing frame {i+1}/{total_frames}")
                 
-                with open(frame_path, "rb") as f:
-                    import base64
-                    image_data = base64.b64encode(f.read()).decode("utf-8")
-                    image_uri = f"data:image/png;base64,{image_data}"
-                
-                result = self._run_replicate(
-                    GenerativeModel.REMBG.value,
-                    {"image": image_uri}
-                )
-                
-                if result:
-                    self._download_image(result, output_frame)
+                try:
+                    input_img = Image.open(frame_path)
+                    if input_img.width > 1920:
+                        ratio = 1920 / input_img.width
+                        new_size = (1920, int(input_img.height * ratio))
+                        input_img = input_img.resize(new_size, Image.LANCZOS)
+                    
+                    output_img = remove(input_img, session=session, alpha_matting=False)
+                    output_img.save(output_frame, "PNG")
+                    
+                    del input_img, output_img
+                    if i % 10 == 0:
+                        gc.collect()
+                except Exception as e:
+                    print(f"[GenerativeVideoService] Frame {i+1} failed: {e}")
+            
+            del session
+            gc.collect()
             
             output_filename = f"nobg_{uuid.uuid4().hex[:8]}.mp4"
             output_path = os.path.join(self.output_dir, output_filename)
