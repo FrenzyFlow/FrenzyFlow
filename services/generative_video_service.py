@@ -474,7 +474,7 @@ Respond in JSON format:
             from PIL import Image
             import gc
             
-            session = new_session()
+            session = new_session("u2net_human_seg")
             
             for i, frame_file in enumerate(frames_to_process):
                 frame_path = os.path.join(frames_dir, frame_file)
