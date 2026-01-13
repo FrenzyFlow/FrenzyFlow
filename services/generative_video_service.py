@@ -504,17 +504,17 @@ Respond in JSON format:
                 frame_width, frame_height = img.size
             
             if new_background:
-                run_ffmpeg([
+                ffmpeg_result = run_ffmpeg([
                     "ffmpeg", "-y",
-                    "-framerate", "24",
-                    "-i", f"{masked_dir}/frame_%04d.png",
                     "-stream_loop", "-1",
                     "-i", new_background,
+                    "-framerate", "24",
+                    "-i", f"{masked_dir}/frame_%04d.png",
                     "-i", video_path,
                     "-filter_complex",
-                    f"[1:v]scale={frame_width}:{frame_height}:force_original_aspect_ratio=increase,"
+                    f"[0:v]scale={frame_width}:{frame_height}:force_original_aspect_ratio=increase,"
                     f"crop={frame_width}:{frame_height},setsar=1[bg];"
-                    f"[bg][0:v]overlay=format=auto:shortest=1[vout]",
+                    f"[bg][1:v]overlay=format=auto:shortest=1[vout]",
                     "-map", "[vout]",
                     "-map", "2:a?",
                     "-c:v", "libx264", "-pix_fmt", "yuv420p",
@@ -522,15 +522,14 @@ Respond in JSON format:
                     "-shortest",
                     output_path
                 ], timeout=180, context="composite_background")
+                if ffmpeg_result.returncode != 0:
+                    print(f"[GenerativeVideoService] FFmpeg composite error: {ffmpeg_result.stderr}")
             else:
                 hex_color = background_color.lstrip('#')
-                r = int(hex_color[0:2], 16)
-                g = int(hex_color[2:4], 16)
-                b = int(hex_color[4:6], 16)
-                run_ffmpeg([
+                ffmpeg_result = run_ffmpeg([
                     "ffmpeg", "-y",
                     "-f", "lavfi",
-                    "-i", f"color=c=0x{hex_color}:s={frame_width}x{frame_height}:r=24",
+                    "-i", f"color=c=0x{hex_color}:s={frame_width}x{frame_height}:r=24:d=10",
                     "-framerate", "24",
                     "-i", f"{masked_dir}/frame_%04d.png",
                     "-i", video_path,
@@ -543,6 +542,8 @@ Respond in JSON format:
                     "-shortest",
                     output_path
                 ], timeout=180, context="composite_color_background")
+                if ffmpeg_result.returncode != 0:
+                    print(f"[GenerativeVideoService] FFmpeg color composite error: {ffmpeg_result.stderr}")
             
             import shutil
             shutil.rmtree(frames_dir, ignore_errors=True)
