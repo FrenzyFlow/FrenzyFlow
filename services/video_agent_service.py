@@ -272,6 +272,39 @@ class VideoAgentService:
         if user_id and credits > 0:
             video_ai_billing_service.refund_credits(user_id, credits, reason)
     
+    def _compress_tool_result(self, result: Dict[str, Any], max_length: int = 2000) -> str:
+        """Compress tool result to reduce token usage when sending back to Claude."""
+        essential_keys = ["success", "output_path", "error", "message", "quota_exceeded"]
+        
+        compressed = {k: v for k, v in result.items() if k in essential_keys}
+        
+        for key in ["duration", "resolution", "fps", "scenes_count", "has_audio"]:
+            if key in result:
+                compressed[key] = result[key]
+        
+        if "metadata" in result and isinstance(result["metadata"], dict):
+            meta = result["metadata"]
+            compressed["metadata"] = {k: v for k, v in list(meta.items())[:5]}
+        
+        if "scenes" in result and isinstance(result["scenes"], list):
+            compressed["scenes_count"] = len(result["scenes"])
+            compressed["scenes"] = result["scenes"][:3]
+            if len(result["scenes"]) > 3:
+                compressed["scenes_note"] = f"...and {len(result['scenes']) - 3} more scenes"
+        
+        if "transcript" in result:
+            transcript = result.get("transcript", "")
+            if len(transcript) > 500:
+                compressed["transcript"] = transcript[:500] + "... [truncated]"
+            else:
+                compressed["transcript"] = transcript
+        
+        result_str = json.dumps(compressed)
+        if len(result_str) > max_length:
+            result_str = result_str[:max_length] + '..."}'
+        
+        return result_str
+    
     def _build_tools(self) -> List[Dict[str, Any]]:
         """Build the tool definitions for Claude."""
         return [
@@ -1128,10 +1161,11 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
                             session.context["current_path"] = current_path
                             session.context["renders"].append(current_path)
                         
+                        compressed_result = self._compress_tool_result(result)
                         tool_results.append({
                             "type": "tool_result",
                             "tool_use_id": tool_id,
-                            "content": [{"type": "text", "text": json.dumps(result)}]
+                            "content": [{"type": "text", "text": compressed_result}]
                         })
                     elif block.type == "text":
                         assistant_content.append({
