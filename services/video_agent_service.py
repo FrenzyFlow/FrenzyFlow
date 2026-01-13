@@ -1480,9 +1480,14 @@ IMPORTANT: You have full access to all files in your workspace. Use manage_files
             
             video_url = None
             if current_path and os.path.exists(current_path):
-                from services.r2_storage_service import r2_storage_service
-                if r2_storage_service.is_available():
-                    video_url = r2_storage_service.upload_file(current_path, f"runway_input_{uuid.uuid4().hex[:8]}.mp4")
+                try:
+                    from services.replit_storage_service import replit_storage_service
+                    if replit_storage_service.is_enabled():
+                        result = replit_storage_service.upload_file(current_path, asset_type='temp')
+                        if result.success and result.public_url:
+                            video_url = result.public_url
+                except Exception as upload_err:
+                    logger.warning(f"Could not upload to cloud storage for Runway: {upload_err}")
             
             def progress_callback(progress, status):
                 emit_agent_tool_progress(session.session_id, "generate_video", int(progress * 90) + 5, f"Generating: {status}")
