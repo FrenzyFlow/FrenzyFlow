@@ -509,12 +509,14 @@ Respond in JSON format:
                     "-stream_loop", "-1",
                     "-i", new_background,
                     "-framerate", "24",
+                    "-f", "image2",
                     "-i", f"{masked_dir}/frame_%04d.png",
                     "-i", video_path,
                     "-filter_complex",
                     f"[0:v]scale={frame_width}:{frame_height}:force_original_aspect_ratio=increase,"
-                    f"crop={frame_width}:{frame_height},setsar=1[bg];"
-                    f"[bg][1:v]overlay=format=auto:shortest=1[vout]",
+                    f"crop={frame_width}:{frame_height},format=rgba,setsar=1[bg];"
+                    f"[1:v]format=rgba[fg];"
+                    f"[bg][fg]overlay=format=auto:shortest=1[vout]",
                     "-map", "[vout]",
                     "-map", "2:a?",
                     "-c:v", "libx264", "-pix_fmt", "yuv420p",
@@ -531,10 +533,13 @@ Respond in JSON format:
                     "-f", "lavfi",
                     "-i", f"color=c=0x{hex_color}:s={frame_width}x{frame_height}:r=24:d=10",
                     "-framerate", "24",
+                    "-f", "image2",
                     "-i", f"{masked_dir}/frame_%04d.png",
                     "-i", video_path,
                     "-filter_complex",
-                    f"[0:v][1:v]overlay=format=auto:shortest=1[vout]",
+                    f"[0:v]format=rgba[bg];"
+                    f"[1:v]format=rgba[fg];"
+                    f"[bg][fg]overlay=format=auto:shortest=1[vout]",
                     "-map", "[vout]",
                     "-map", "2:a?",
                     "-c:v", "libx264", "-pix_fmt", "yuv420p",
