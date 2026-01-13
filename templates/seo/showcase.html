@@ -468,7 +468,7 @@
                      data-id="{{ item.id }}">
                     <div class="clip-thumbnail">
                         {% if item.thumbnail_url %}
-                        <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="lazy">
+                        <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="lazy" onerror="this.style.display='none'">
                         {% endif %}
                         <video muted loop playsinline preload="none"></video>
                         <div class="play-overlay">
@@ -665,7 +665,7 @@
                                  data-category="${item.category || 'General'}"
                                  data-id="${item.id}">
                                 <div class="clip-thumbnail">
-                                    ${item.thumbnail_url ? `<img src="${item.thumbnail_url}" alt="${item.title}" loading="lazy">` : ''}
+                                    ${item.thumbnail_url ? `<img src="${item.thumbnail_url}" alt="${item.title}" loading="lazy" onerror="this.style.display='none'">` : ''}
                                     <video muted loop playsinline preload="none"></video>
                                     <div class="play-overlay">
                                         <div class="play-btn">

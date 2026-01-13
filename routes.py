@@ -1780,7 +1780,7 @@ def api_get_user_notifications():
             'severity': 'warning',
             'title': 'Credits Exhausted',
             'message': 'You\'ve used all your credits for this billing period.',
-            'cta': {'text': 'Upgrade Plan', 'url': '/pricing'},
+            'cta': {'text': 'Upgrade Plan', 'url': '/#pricing'},
             'dismissible': False
         })
     elif credits_percentage <= 20 and current_user.subscription_tier != 'business':
@@ -1789,7 +1789,7 @@ def api_get_user_notifications():
             'severity': 'warning',
             'title': 'Low Credits',
             'message': f'You have {credits_remaining} credits remaining ({int(credits_percentage)}% of your monthly limit).',
-            'cta': {'text': 'Upgrade Plan', 'url': '/pricing'},
+            'cta': {'text': 'Upgrade Plan', 'url': '/#pricing'},
             'dismissible': False
         })
     
@@ -1801,7 +1801,7 @@ def api_get_user_notifications():
                 'severity': 'warning',
                 'title': 'Subscription Ending',
                 'message': f'Your subscription ends in {days_left} days. Reactivate to keep creating clips.',
-                'cta': {'text': 'Reactivate', 'url': '/pricing'},
+                'cta': {'text': 'Reactivate', 'url': '/#pricing'},
                 'dismissible': False
             })
     
@@ -7510,7 +7510,7 @@ def start_avatar_session():
     if not has_access:
         return jsonify({
             'error': error,
-            'upgrade_url': '/pricing'
+            'upgrade_url': '/#pricing'
         }), 403
     
     avatar = Avatar.query.get(avatar_id)
@@ -7796,7 +7796,7 @@ def create_avatar_pack_checkout_session():
     if not has_access:
         return jsonify({
             'error': error,
-            'upgrade_url': '/pricing'
+            'upgrade_url': '/#pricing'
         }), 403
     
     data = request.get_json()
