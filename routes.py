@@ -636,14 +636,29 @@ def download_video_task(video_id, url, user_id=None, job_id=None):
     if is_youtube and ('Sign in' in error_str or 'bot' in error_str.lower() or 'PO Token' in error_str):
         error_str = 'YouTube requires authentication. Please use the Upload feature to upload your video directly, or try a different platform (TikTok, Vimeo, Twitter, etc.)'
     
+    import glob as glob_module
+    try:
+        for part_file in glob_module.glob(f'{DOWNLOADS_DIR}/*.part*'):
+            try:
+                file_mtime = os.path.getmtime(part_file)
+                import time
+                if time.time() - file_mtime < 300:
+                    os.remove(part_file)
+                    logging.info(f"Cleaned up partial file: {part_file}")
+            except:
+                pass
+    except Exception as cleanup_err:
+        logging.warning(f"Failed to clean up partial files: {cleanup_err}")
+    
     with app.app_context():
         video = Video.query.get(video_id)
         if video:
             video.status = 'failed'
             video.error_message = error_str
+            video.file_path = None
+            video.filename = None
             db.session.commit()
             
-            # Invalidate the user's video cache so loadVideos gets fresh data
             cache_key = f"user_videos:{video.user_id}"
             api_cache.delete(cache_key)
     
@@ -3018,7 +3033,7 @@ def api_get_analysis(video_id):
 @app.route('/api/videos/<int:video_id>', methods=['DELETE'])
 @login_required
 def api_delete_video(video_id):
-    from models import Video, Clip, Analysis, ClipGenerationJob
+    from models import Video, Clip, Analysis, ClipGenerationJob, DownloadJob
     video = Video.query.get(video_id)
     if not video:
         return jsonify({'error': 'Video not found'}), 404
@@ -3026,18 +3041,28 @@ def api_delete_video(video_id):
     if video.user_id != current_user.id:
         return jsonify({'error': 'Unauthorized'}), 403
     
-    if video.file_path and os.path.exists(video.file_path):
+    if video.file_path:
         try:
-            os.remove(video.file_path)
+            if os.path.exists(video.file_path):
+                os.remove(video.file_path)
+            part_pattern = video.file_path + '.part*'
+            import glob
+            for part_file in glob.glob(part_pattern):
+                try:
+                    os.remove(part_file)
+                except:
+                    pass
+        except Exception as e:
+            logging.warning(f"Could not delete video file {video.file_path}: {e}")
+    
+    if video.thumbnail:
+        try:
+            if os.path.exists(video.thumbnail):
+                os.remove(video.thumbnail)
         except Exception:
             pass
     
-    if video.thumbnail and os.path.exists(video.thumbnail):
-        try:
-            os.remove(video.thumbnail)
-        except Exception:
-            pass
-    
+    DownloadJob.query.filter_by(video_id=video_id).delete()
     ClipGenerationJob.query.filter_by(video_id=video_id).delete()
     
     clips = Clip.query.filter_by(video_id=video_id).all()
@@ -3053,6 +3078,10 @@ def api_delete_video(video_id):
     
     db.session.delete(video)
     db.session.commit()
+    
+    cache_key = f"user_videos:{current_user.id}"
+    api_cache.delete(cache_key)
+    
     return jsonify({'message': 'Video deleted'})
 
 
