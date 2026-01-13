@@ -11554,9 +11554,11 @@
             sendBtn.disabled = true;
             input.value = '';
 
+            const wasNearBottom = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 50;
+            
             messages.innerHTML += `<div class="support-message user">${escapeHtml(message)}</div>`;
             messages.innerHTML += `<div class="support-message assistant" id="typingIndicator"><div class="support-typing"><span></span><span></span><span></span></div></div>`;
-            messages.scrollTop = messages.scrollHeight;
+            if (wasNearBottom) messages.scrollTop = messages.scrollHeight;
 
             try {
                 const response = await secureFetch('/api/support/chat', {
@@ -11586,8 +11588,7 @@
                 document.getElementById('typingIndicator')?.remove();
                 messages.innerHTML += `<div class="support-message assistant">Something went wrong. Please try again or email support@frenzyflow.app</div>`;
             }
-
-            messages.scrollTop = messages.scrollHeight;
+            
             isSending = false;
             sendBtn.disabled = false;
             input.focus();

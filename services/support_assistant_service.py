@@ -247,10 +247,11 @@ def get_chat_response(
 ) -> Dict[str, Any]:
     """
     Get AI response for a user message.
-    Uses Claude with knowledge base context.
+    Uses Claude with tool calling for real diagnostics.
     """
     from app import db
     from models import SupportSession, SupportMessage, User
+    from services.support_diagnostics_service import SUPPORT_TOOLS, execute_tool
     
     client = get_anthropic_client()
     if not client:
@@ -266,8 +267,9 @@ def get_chat_response(
         if user:
             user_context = f"""
 User Context:
+- Name: {user.name or 'Unknown'}
 - Subscription: {user.subscription_tier or 'free'}
-- Credits Used: {user.credits_used or 0}/{user.credits_limit or 60}
+- Credits: {user.credits_used or 0}/{user.credits_limit or 60} used
 - Member Since: {user.created_at.strftime('%B %Y') if user.created_at else 'Unknown'}
 """
 
@@ -280,33 +282,30 @@ User Context:
                 kb_context += f"\n### {article['title']}\n{article['content']}\n"
                 kb_citations.append({'id': article['id'], 'title': article['title']})
         
-        system_prompt = f"""You are Frenzy's AI Support Assistant - a friendly, helpful support agent for the Frenzy video clipping platform.
+        system_prompt = f"""You are Frenzy's AI Support Assistant - a helpful, capable support agent for the Frenzy video clipping platform.
 
-Your role:
-1. Answer questions about Frenzy features, pricing, and how to use the platform
-2. Troubleshoot common issues users face
-3. Guide users through workflows and features
-4. Know when to escalate to human support
+You have access to REAL tools to help users. USE THEM to actually diagnose and solve problems:
+- get_user_account: Check user's credits, subscription, and usage
+- get_recent_activity: See user's recent videos and jobs
+- check_video_status: Check status of a specific video or their latest one
+- validate_url: Test if a video URL is accessible and why it might fail
+- check_system_status: Check if Frenzy systems are operational
 
-{KNOWLEDGE_BASE}
+IMPORTANT: Always use tools to get real data before answering. Don't guess or deflect to tickets.
 
 {user_context}
 
 {kb_context}
 
-Guidelines:
-- Be concise and friendly
-- Use simple language, avoid technical jargon
-- If you cite knowledge base info, mention the relevant section
-- If you can't help or the user is frustrated, offer to escalate to human support
-- For billing/refund issues, always offer to escalate
-- Never make up features or pricing that isn't in the knowledge base
-- If unsure, say so and offer escalation
+{KNOWLEDGE_BASE}
 
-Response format:
-- Keep responses under 200 words unless explaining a complex process
-- Use bullet points for steps
-- Include "Would you like me to create a support ticket for you?" if the issue seems unresolved
+Guidelines:
+- Use tools proactively to diagnose issues
+- Give specific, actionable answers based on real data
+- Only suggest creating a ticket if you genuinely cannot solve the problem
+- For billing/refund requests, offer to escalate (you can't process those)
+- Be concise and friendly
+- Keep responses under 150 words unless explaining complex steps
 """
 
         messages = []
@@ -326,17 +325,48 @@ Response format:
             model="claude-sonnet-4-5",
             max_tokens=1024,
             system=system_prompt,
-            messages=messages
+            messages=messages,
+            tools=SUPPORT_TOOLS
         )
         
-        if not response.content or len(response.content) == 0:
-            return {
-                'success': False,
-                'error': 'Unable to generate a response. Please try again.',
-                'should_escalate': True
-            }
+        max_tool_iterations = 3
+        iteration = 0
         
-        assistant_message = response.content[0].text
+        while response.stop_reason == "tool_use" and iteration < max_tool_iterations:
+            iteration += 1
+            tool_results = []
+            
+            for block in response.content:
+                if block.type == "tool_use":
+                    tool_name = block.name
+                    tool_input = block.input or {}
+                    tool_id = block.id
+                    
+                    logger.info(f"Executing support tool: {tool_name}")
+                    result = execute_tool(tool_name, user_id, tool_input)
+                    
+                    tool_results.append({
+                        "type": "tool_result",
+                        "tool_use_id": tool_id,
+                        "content": json.dumps(result)
+                    })
+            
+            messages.append({"role": "assistant", "content": response.content})
+            messages.append({"role": "user", "content": tool_results})
+            
+            response = client.messages.create(
+                model="claude-sonnet-4-5",
+                max_tokens=1024,
+                system=system_prompt,
+                messages=messages,
+                tools=SUPPORT_TOOLS
+            )
+        
+        assistant_message = ""
+        for block in response.content:
+            if hasattr(block, 'text'):
+                assistant_message += block.text
+        
         if not assistant_message:
             assistant_message = "I'm having trouble responding right now. Would you like me to create a support ticket so our team can help you?"
         
@@ -345,7 +375,8 @@ Response format:
             'escalate to human',
             'contact support',
             'support team will',
-            'human agent'
+            'human agent',
+            'refund'
         ])
         
         session = SupportSession.query.get(session_id)
