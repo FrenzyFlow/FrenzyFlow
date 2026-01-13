@@ -1,0 +1,47 @@
+[Script Info]
+Title: Frenzy Clip Subtitles
+ScriptType: v4.00+
+Collisions: Normal
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,48,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,2,2,40,40,200,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.28,Default,,0,0,0,,have all of the official
+Dialogue: 0,0:00:01.28,0:00:03.07,Default,,0,0,0,,links there Come check out
+Dialogue: 0,0:00:03.07,0:00:04.85,Default,,0,0,0,,the the uh the the
+Dialogue: 0,0:00:04.85,0:00:07.38,Default,,0,0,0,,ARB agent Uh it's live
+Dialogue: 0,0:00:07.40,0:00:08.93,Default,,0,0,0,,go check it out It's
+Dialogue: 0,0:00:08.93,0:00:10.83,Default,,0,0,0,,live right now So um
+Dialogue: 0,0:00:10.83,0:00:11.61,Default,,0,0,0,,we want to make sure
+Dialogue: 0,0:00:11.61,0:00:12.97,Default,,0,0,0,,we we like products that
+Dialogue: 0,0:00:12.97,0:00:14.26,Default,,0,0,0,,work and that are pushing
+Dialogue: 0,0:00:14.26,0:00:15.09,Default,,0,0,0,,We always try to push
+Dialogue: 0,0:00:15.09,0:00:16.81,Default,,0,0,0,,updates and if something's broken
+Dialogue: 0,0:00:16.90,0:00:17.71,Default,,0,0,0,,we try to fix it
+Dialogue: 0,0:00:17.71,0:00:20.14,Default,,0,0,0,,immediately So yeah Uh and
+Dialogue: 0,0:00:20.14,0:00:21.04,Default,,0,0,0,,then also check out venture
+Dialogue: 0,0:00:21.04,0:00:21.80,Default,,0,0,0,,mind You can go to
+Dialogue: 0,0:00:21.80,0:00:24.00,Default,,0,0,0,,adventure mind uh AI and
+Dialogue: 0,0:00:24.00,0:00:24.97,Default,,0,0,0,,we have our discord channel
+Dialogue: 0,0:00:24.97,0:00:25.81,Default,,0,0,0,,as well So you'll get
+Dialogue: 0,0:00:25.81,0:00:26.61,Default,,0,0,0,,a chance to see all
+Dialogue: 0,0:00:26.61,0:00:29.38,Default,,0,0,0,,the links there Sweet For
+Dialogue: 0,0:00:29.38,0:00:30.69,Default,,0,0,0,,sure Well great Of course
+Dialogue: 0,0:00:30.76,0:00:31.50,Default,,0,0,0,,don't forget to check out
+Dialogue: 0,0:00:31.50,0:00:33.92,Default,,0,0,0,,Siren AI uh in our
+Dialogue: 0,0:00:33.92,0:00:35.11,Default,,0,0,0,,platform and everything that they're
+Dialogue: 0,0:00:35.11,0:00:36.11,Default,,0,0,0,,doing they have their flow
+Dialogue: 0,0:00:36.11,0:00:37.16,Default,,0,0,0,,system as well which I'm
+Dialogue: 0,0:00:37.16,0:00:38.78,Default,,0,0,0,,super excited about uh for
+Dialogue: 0,0:00:38.78,0:00:40.35,Default,,0,0,0,,the um the the major
+Dialogue: 0,0:00:40.35,0:00:41.57,Default,,0,0,0,,push with that So yeah
+Dialogue: 0,0:00:41.57,0:00:42.73,Default,,0,0,0,,make sure you go you
+Dialogue: 0,0:00:42.73,0:00:43.38,Default,,0,0,0,,guys go and check that
+Dialogue: 0,0:00:43.38,0:00:44.56,Default,,0,0,0,,out Let's go

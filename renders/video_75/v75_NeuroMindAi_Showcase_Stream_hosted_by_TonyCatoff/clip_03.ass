@@ -1,0 +1,54 @@
+[Script Info]
+Title: Frenzy Clip Subtitles
+ScriptType: v4.00+
+Collisions: Normal
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,48,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,2,2,40,40,200,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.55,Default,,0,0,0,,how it works Token utility
+Dialogue: 0,0:00:02.83,0:00:04.11,Default,,0,0,0,,right But you can hear
+Dialogue: 0,0:00:04.11,0:00:05.38,Default,,0,0,0,,me preach about token utility
+Dialogue: 0,0:00:05.38,0:00:06.30,Default,,0,0,0,,all day but you can
+Dialogue: 0,0:00:06.30,0:00:07.26,Default,,0,0,0,,come and see for yourself
+Dialogue: 0,0:00:07.33,0:00:08.68,Default,,0,0,0,,We have a fully built
+Dialogue: 0,0:00:08.68,0:00:11.98,Default,,0,0,0,,out stack credit system And
+Dialogue: 0,0:00:11.98,0:00:13.22,Default,,0,0,0,,also for holders So if
+Dialogue: 0,0:00:13.22,0:00:14.30,Default,,0,0,0,,you're a holder of the
+Dialogue: 0,0:00:14.30,0:00:15.96,Default,,0,0,0,,of the ARP token then
+Dialogue: 0,0:00:15.96,0:00:16.92,Default,,0,0,0,,this shows you what are
+Dialogue: 0,0:00:16.92,0:00:18.44,Default,,0,0,0,,the benefits of it right
+Dialogue: 0,0:00:18.61,0:00:20.32,Default,,0,0,0,,A bronze holder a silver
+Dialogue: 0,0:00:20.32,0:00:21.80,Default,,0,0,0,,holder a gold holder a
+Dialogue: 0,0:00:21.80,0:00:22.86,Default,,0,0,0,,diamond And so kind of
+Dialogue: 0,0:00:22.86,0:00:23.70,Default,,0,0,0,,what it has And then
+Dialogue: 0,0:00:23.70,0:00:26.46,Default,,0,0,0,,also the roadmap every single
+Dialogue: 0,0:00:26.46,0:00:28.52,Default,,0,0,0,,agent that we launched will
+Dialogue: 0,0:00:28.52,0:00:30.24,Default,,0,0,0,,have its own roadmap So
+Dialogue: 0,0:00:30.24,0:00:31.26,Default,,0,0,0,,if this is something that
+Dialogue: 0,0:00:31.26,0:00:32.26,Default,,0,0,0,,you'd like to get involved
+Dialogue: 0,0:00:32.26,0:00:33.33,Default,,0,0,0,,in you love the roadmap
+Dialogue: 0,0:00:33.55,0:00:34.61,Default,,0,0,0,,you love the utility you
+Dialogue: 0,0:00:34.61,0:00:35.96,Default,,0,0,0,,love the holder benefits And
+Dialogue: 0,0:00:35.96,0:00:36.96,Default,,0,0,0,,then so this is this
+Dialogue: 0,0:00:36.96,0:00:38.44,Default,,0,0,0,,is you know this is
+Dialogue: 0,0:00:38.44,0:00:39.96,Default,,0,0,0,,um something really cool that
+Dialogue: 0,0:00:39.96,0:00:42.54,Default,,0,0,0,,you might like Sweet Yeah
+Dialogue: 0,0:00:42.54,0:00:44.48,Default,,0,0,0,,Very cool So let's open
+Dialogue: 0,0:00:44.48,0:00:45.52,Default,,0,0,0,,up the uh let's open
+Dialogue: 0,0:00:45.52,0:00:46.83,Default,,0,0,0,,up the dashboard Yeah Let's
+Dialogue: 0,0:00:46.83,0:00:48.38,Default,,0,0,0,,see how it works Okay
+Dialogue: 0,0:00:49.68,0:00:51.55,Default,,0,0,0,,Word All right Uh guys
+Dialogue: 0,0:00:51.61,0:00:54.14,Default,,0,0,0,,excuse me Okay Perfect So
+Dialogue: 0,0:00:54.14,0:00:55.27,Default,,0,0,0,,right now this is the
+Dialogue: 0,0:00:55.27,0:00:56.52,Default,,0,0,0,,ARP scanner So what this
+Dialogue: 0,0:00:56.52,0:00:57.76,Default,,0,0,0,,does and if you don't
+Dialogue: 0,0:00:57.76,0:00:59.38,Default,,0,0,0,,know what Arbitrage is Arbitrage
+Dialogue: 0,0:00:59.38,0:01:00.11,Default,,0,0,0,,is difference

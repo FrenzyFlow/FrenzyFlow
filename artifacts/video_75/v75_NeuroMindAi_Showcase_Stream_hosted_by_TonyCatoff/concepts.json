@@ -1,0 +1,401 @@
+{
+  "video_id": 0,
+  "total_concepts": 27,
+  "concepts": [
+    {
+      "concept_id": "concept_001",
+      "start": 0.0,
+      "end": 60.13999938964844,
+      "concept_label": "intro",
+      "concept_summary": "GM GM we are live from the Siren AI headquarters in Bangalore Karnataka I'm here...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_002",
+      "start": 60.13999938964844,
+      "end": 120.23999786376953,
+      "concept_label": "tutorial",
+      "concept_summary": "Started in 2016 front end developer for Bitcoin Private where we were migrating ...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_003",
+      "start": 120.23999786376953,
+      "end": 180.47999572753906,
+      "concept_label": "tutorial",
+      "concept_summary": "on Cedify So great reputation in the space full builder front end back end you n...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_004",
+      "start": 180.47999572753906,
+      "end": 240.52000427246094,
+      "concept_label": "explanation",
+      "concept_summary": "now like this portfolio company We moved everything the agents to Neuromind And ...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_005",
+      "start": 240.52000427246094,
+      "end": 271.5400085449219,
+      "concept_label": "tutorial",
+      "concept_summary": "to this day which is pretty crazy hype then product right So we want you to test...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.7,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_006",
+      "start": 271.5400085449219,
+      "end": 295.05999755859375,
+      "concept_label": "explanation",
+      "concept_summary": "is the landing page for Neuromind I love it I love the colors as our VentureMind...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_007",
+      "start": 295.05999755859375,
+      "end": 318.5199890136719,
+      "concept_label": "explanation",
+      "concept_summary": "Siren Just a bunch of information here on the landing page We even I think we ha...",
+      "intent_tags": [
+        "controversial"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_008",
+      "start": 318.5199890136719,
+      "end": 378.5199890136719,
+      "concept_label": "twist",
+      "concept_summary": "let's jump into it So if you want to explore the agents here click Explore Agent...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_009",
+      "start": 378.5199890136719,
+      "end": 439.1400146484375,
+      "concept_label": "tutorial",
+      "concept_summary": "different Solana DEXs You spot Arbitrage opportunity before anyone else And this...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_010",
+      "start": 439.1400146484375,
+      "end": 499.260009765625,
+      "concept_label": "tutorial",
+      "concept_summary": "let's open up the uh let's open up the dashboard Yeah Let's see how it works Oka...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_011",
+      "start": 499.260009765625,
+      "end": 532.02001953125,
+      "concept_label": "explanation",
+      "concept_summary": "fast it'll front run you And of course complete that Arbitrage So right now I se...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.55,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_012",
+      "start": 532.02001953125,
+      "end": 592.02001953125,
+      "concept_label": "tutorial",
+      "concept_summary": "So once you buy your credits they'll push here and let's just unlock this and sh...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [
+        {
+          "time": 537.9600219726562,
+          "duration": 3.0,
+          "query": "visual comparison",
+          "reason": "Speech contains 'this is what'"
+        }
+      ],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_013",
+      "start": 592.02001953125,
+      "end": 652.3599853515625,
+      "concept_label": "explanation",
+      "concept_summary": "see there's a small difference right on the spread the liquidity pool the differ...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_014",
+      "start": 652.3599853515625,
+      "end": 712.3599853515625,
+      "concept_label": "tutorial",
+      "concept_summary": "I've wanted to I built into where it filters out honeypots it filters out fake t...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_015",
+      "start": 712.3599853515625,
+      "end": 754.1400146484375,
+      "concept_label": "twist",
+      "concept_summary": "that bullshit out That's that doesn't pop up on our thing Okay Clutch And so wha...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_016",
+      "start": 754.1400146484375,
+      "end": 814.52001953125,
+      "concept_label": "tutorial",
+      "concept_summary": "really cool So you can check uh so right here I it scans the balance of your wal...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_017",
+      "start": 814.52001953125,
+      "end": 874.8200073242188,
+      "concept_label": "demo",
+      "concept_summary": "Okay Sweet So really like really cool stuff So it's a it's a it's a way to to pr...",
+      "intent_tags": [
+        "controversial"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [
+        {
+          "time": 869.5800170898438,
+          "duration": 3.0,
+          "query": "visual demonstration",
+          "reason": "Speech contains 'look at this'"
+        }
+      ],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_018",
+      "start": 874.8200073242188,
+      "end": 934.9400024414062,
+      "concept_label": "tutorial",
+      "concept_summary": "1 4 on the spread Right And you see the difference here So I mean it's completel...",
+      "intent_tags": [
+        "educational",
+        "controversial"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_019",
+      "start": 934.9400024414062,
+      "end": 995.0800170898438,
+      "concept_label": "tutorial",
+      "concept_summary": "platform Adding your wallet and kind of and then maybe the opportunity's gone So...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_020",
+      "start": 995.0800170898438,
+      "end": 1055.1600341796875,
+      "concept_label": "tutorial",
+      "concept_summary": "holders what's going to happen is if you're a holder of the ARP token token then...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_021",
+      "start": 1055.1600341796875,
+      "end": 1093.780029296875,
+      "concept_label": "tutorial",
+      "concept_summary": "it send you alerts like like fully build it out But for now even before we had t...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_022",
+      "start": 1093.780029296875,
+      "end": 1154.4000244140625,
+      "concept_label": "explanation",
+      "concept_summary": "So pretty simple roadmap And I kind of explained it just a just a tad bit Um we'...",
+      "intent_tags": [
+        "controversial"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_023",
+      "start": 1154.4000244140625,
+      "end": 1214.6800537109375,
+      "concept_label": "tutorial",
+      "concept_summary": "spaces I want spaces is coming out on Solana So there might be some build out op...",
+      "intent_tags": [
+        "educational",
+        "controversial"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_024",
+      "start": 1214.6800537109375,
+      "end": 1274.8800048828125,
+      "concept_label": "tutorial",
+      "concept_summary": "uh is there anything else you want to highlight there For tokenomics Yes Yeah So...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_025",
+      "start": 1274.8800048828125,
+      "end": 1335.3800048828125,
+      "concept_label": "tutorial",
+      "concept_summary": "opportunities every single second every single day There's not going to stop So ...",
+      "intent_tags": [
+        "educational",
+        "controversial"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_026",
+      "start": 1335.3800048828125,
+      "end": 1396.199951171875,
+      "concept_label": "tutorial",
+      "concept_summary": "labs ai that's neuromind labs ai or you could check out the neuromind X page whi...",
+      "intent_tags": [
+        "educational"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    },
+    {
+      "concept_id": "concept_027",
+      "start": 1396.199951171875,
+      "end": 1396.800048828125,
+      "concept_label": "outro",
+      "concept_summary": "too Why not...",
+      "intent_tags": [
+        "entertaining"
+      ],
+      "importance": 0.5,
+      "entities": [],
+      "broll_slots": [],
+      "primary_speaker": null
+    }
+  ]
+}

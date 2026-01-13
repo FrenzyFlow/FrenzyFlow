@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "video_id": "v75_NeuroMindAi_Showcase_Stream_hosted_by_TonyCatoff",
+  "artifacts_dir": "artifacts/video_75/v75_NeuroMindAi_Showcase_Stream_hosted_by_TonyCatoff",
+  "timeline_path": "artifacts/video_75/v75_NeuroMindAi_Showcase_Stream_hosted_by_TonyCatoff/timeline.json",
+  "concepts_path": "artifacts/video_75/v75_NeuroMindAi_Showcase_Stream_hosted_by_TonyCatoff/concepts.json",
+  "candidates_path": "artifacts/video_75/v75_NeuroMindAi_Showcase_Stream_hosted_by_TonyCatoff/candidates_scored.json",
+  "packages_path": "artifacts/video_75/v75_NeuroMindAi_Showcase_Stream_hosted_by_TonyCatoff/packages.json",
+  "render_dir": "renders/video_75/v75_NeuroMindAi_Showcase_Stream_hosted_by_TonyCatoff",
+  "clips_rendered": 9,
+  "packages_generated": 9,
+  "duration_seconds": 532.54,
+  "started_at": "2026-01-13T10:02:56.442319",
+  "completed_at": "2026-01-13T10:11:48.977570"
+}

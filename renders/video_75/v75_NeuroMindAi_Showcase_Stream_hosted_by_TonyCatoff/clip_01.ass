@@ -1,0 +1,54 @@
+[Script Info]
+Title: Frenzy Clip Subtitles
+ScriptType: v4.00+
+Collisions: Normal
+PlayResX: 1280
+PlayResY: 720
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,48,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,2,2,40,40,200,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.27,0:00:01.64,Default,,0,0,0,,So let's jump into it
+Dialogue: 0,0:00:01.77,0:00:02.49,Default,,0,0,0,,So if you want to
+Dialogue: 0,0:00:02.49,0:00:04.23,Default,,0,0,0,,explore the agents here click
+Dialogue: 0,0:00:04.23,0:00:07.29,Default,,0,0,0,,Explore Agents And so we
+Dialogue: 0,0:00:07.29,0:00:08.73,Default,,0,0,0,,have over 150 agents to
+Dialogue: 0,0:00:08.73,0:00:10.61,Default,,0,0,0,,bring over I've already I've
+Dialogue: 0,0:00:10.61,0:00:12.70,Default,,0,0,0,,only brought over 15 because
+Dialogue: 0,0:00:12.70,0:00:14.10,Default,,0,0,0,,the back end is complete
+Dialogue: 0,0:00:14.10,0:00:14.88,Default,,0,0,0,,but we got to we
+Dialogue: 0,0:00:14.88,0:00:15.60,Default,,0,0,0,,got to build a front
+Dialogue: 0,0:00:15.60,0:00:16.79,Default,,0,0,0,,end for every single one
+Dialogue: 0,0:00:16.79,0:00:18.39,Default,,0,0,0,,of them So we've been
+Dialogue: 0,0:00:18.39,0:00:19.51,Default,,0,0,0,,we've been bringing these things
+Dialogue: 0,0:00:19.51,0:00:21.17,Default,,0,0,0,,over like crazy Anyways you
+Dialogue: 0,0:00:21.17,0:00:22.08,Default,,0,0,0,,know these are some of
+Dialogue: 0,0:00:22.08,0:00:22.83,Default,,0,0,0,,the agents you know AI
+Dialogue: 0,0:00:22.83,0:00:24.61,Default,,0,0,0,,Girlfriend Agent Arbitrage Scanner which
+Dialogue: 0,0:00:24.61,0:00:25.43,Default,,0,0,0,,we're going to go over
+Dialogue: 0,0:00:25.43,0:00:27.51,Default,,0,0,0,,today There's a lot This
+Dialogue: 0,0:00:27.51,0:00:29.39,Default,,0,0,0,,one was extremely popular the
+Dialogue: 0,0:00:29.39,0:00:31.36,Default,,0,0,0,,Spaces Agent When we did
+Dialogue: 0,0:00:31.36,0:00:34.29,Default,,0,0,0,,launch it it was it
+Dialogue: 0,0:00:34.29,0:00:35.38,Default,,0,0,0,,took off It was crazy
+Dialogue: 0,0:00:35.60,0:00:36.76,Default,,0,0,0,,We had so much traction
+Dialogue: 0,0:00:36.76,0:00:38.27,Default,,0,0,0,,behind it because this is
+Dialogue: 0,0:00:38.27,0:00:39.14,Default,,0,0,0,,an agent that you can
+Dialogue: 0,0:00:39.14,0:00:41.10,Default,,0,0,0,,actually co host and host
+Dialogue: 0,0:00:41.10,0:00:42.83,Default,,0,0,0,,spaces with you Right And
+Dialogue: 0,0:00:42.83,0:00:44.04,Default,,0,0,0,,that's through our 11s labs
+Dialogue: 0,0:00:44.04,0:00:44.83,Default,,0,0,0,,and everything like so this
+Dialogue: 0,0:00:44.83,0:00:45.82,Default,,0,0,0,,one's really cool And I
+Dialogue: 0,0:00:45.82,0:00:46.58,Default,,0,0,0,,can't wait to kind of
+Dialogue: 0,0:00:46.58,0:00:47.73,Default,,0,0,0,,push this one on Siren
+Dialogue: 0,0:00:48.55,0:00:51.21,Default,,0,0,0,,But today is Arbitrage So
+Dialogue: 0,0:00:51.21,0:00:53.16,Default,,0,0,0,,you click on here it
+Dialogue: 0,0:00:53.16,0:00:54.48,Default,,0,0,0,,gives you everything you need
+Dialogue: 0,0:00:54.86,0:00:56.17,Default,,0,0,0,,This is the Arbitrage Scanner
+Dialogue: 0,0:00:56.17,0:00:57.17,Default,,0,0,0,,Agent So what it does
+Dialogue: 0,0:00:57.17,0:00:58.89,Default,,0,0,0,,is so it finds prices
