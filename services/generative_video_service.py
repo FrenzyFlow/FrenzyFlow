@@ -494,26 +494,55 @@ Respond in JSON format:
             output_filename = f"nobg_{uuid.uuid4().hex[:8]}.mp4"
             output_path = os.path.join(self.output_dir, output_filename)
             
+            masked_frames = sorted([f for f in os.listdir(masked_dir) if f.endswith('.png')])
+            if not masked_frames:
+                return GenerationResult(success=False, error="No frames were processed - background removal failed")
+            
+            first_frame = os.path.join(masked_dir, masked_frames[0])
+            from PIL import Image
+            with Image.open(first_frame) as img:
+                frame_width, frame_height = img.size
+            
             if new_background:
                 run_ffmpeg([
                     "ffmpeg", "-y",
                     "-framerate", "24",
                     "-i", f"{masked_dir}/frame_%04d.png",
+                    "-stream_loop", "-1",
                     "-i", new_background,
-                    "-filter_complex", "[1:v]scale=iw:ih[bg];[bg][0:v]overlay=shortest=1",
+                    "-i", video_path,
+                    "-filter_complex",
+                    f"[1:v]scale={frame_width}:{frame_height}:force_original_aspect_ratio=increase,"
+                    f"crop={frame_width}:{frame_height},setsar=1[bg];"
+                    f"[bg][0:v]overlay=format=auto:shortest=1[vout]",
+                    "-map", "[vout]",
+                    "-map", "2:a?",
                     "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "192k",
+                    "-shortest",
                     output_path
-                ], timeout=120, context="composite_background")
+                ], timeout=180, context="composite_background")
             else:
                 hex_color = background_color.lstrip('#')
+                r = int(hex_color[0:2], 16)
+                g = int(hex_color[2:4], 16)
+                b = int(hex_color[4:6], 16)
                 run_ffmpeg([
                     "ffmpeg", "-y",
+                    "-f", "lavfi",
+                    "-i", f"color=c=0x{hex_color}:s={frame_width}x{frame_height}:r=24",
                     "-framerate", "24",
                     "-i", f"{masked_dir}/frame_%04d.png",
-                    "-vf", f"split[v][a];[a]geq=r={int(hex_color[0:2], 16)}:g={int(hex_color[2:4], 16)}:b={int(hex_color[4:6], 16)}[bg];[bg][v]overlay=format=auto",
+                    "-i", video_path,
+                    "-filter_complex",
+                    f"[0:v][1:v]overlay=format=auto:shortest=1[vout]",
+                    "-map", "[vout]",
+                    "-map", "2:a?",
                     "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "192k",
+                    "-shortest",
                     output_path
-                ], timeout=120, context="composite_color_background")
+                ], timeout=180, context="composite_color_background")
             
             import shutil
             shutil.rmtree(frames_dir, ignore_errors=True)
