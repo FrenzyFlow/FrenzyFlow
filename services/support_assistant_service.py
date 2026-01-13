@@ -329,7 +329,16 @@ Response format:
             messages=messages
         )
         
+        if not response.content or len(response.content) == 0:
+            return {
+                'success': False,
+                'error': 'Unable to generate a response. Please try again.',
+                'should_escalate': True
+            }
+        
         assistant_message = response.content[0].text
+        if not assistant_message:
+            assistant_message = "I'm having trouble responding right now. Would you like me to create a support ticket so our team can help you?"
         
         should_escalate = any(phrase in assistant_message.lower() for phrase in [
             'create a support ticket',
