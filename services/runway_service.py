@@ -54,7 +54,7 @@ class RunwayService:
     Handles text-to-video, image-to-video, and video editing.
     """
     
-    BASE_URL = "https://api.dev.runwayml.com/v1"
+    BASE_URL = "https://api.runwayml.com/v1"
     
     def __init__(self):
         pass
