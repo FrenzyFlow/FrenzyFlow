@@ -150,16 +150,48 @@ def check_video_status(user_id: str, video_id: Optional[str] = None) -> Dict[str
         return {'error': str(e)}
 
 
+ALLOWED_DOMAINS = [
+    'youtube.com', 'youtu.be', 'www.youtube.com', 'm.youtube.com',
+    'tiktok.com', 'www.tiktok.com', 'vm.tiktok.com',
+    'instagram.com', 'www.instagram.com',
+    'twitter.com', 'www.twitter.com', 'x.com', 'www.x.com',
+    'vimeo.com', 'www.vimeo.com', 'player.vimeo.com',
+    'facebook.com', 'www.facebook.com', 'fb.watch',
+    'reddit.com', 'www.reddit.com', 'v.redd.it',
+    'twitch.tv', 'www.twitch.tv', 'clips.twitch.tv',
+    'dailymotion.com', 'www.dailymotion.com'
+]
+
+
 def validate_url(url: str) -> Dict[str, Any]:
     """Validate if a URL is accessible and supported for download."""
     import re
+    from urllib.parse import urlparse
     
     if not url:
         return {'valid': False, 'error': 'No URL provided'}
     
     url = url.strip()
+    if len(url) > 2048:
+        return {'valid': False, 'error': 'URL too long'}
+    
     if not url.startswith(('http://', 'https://')):
         return {'valid': False, 'error': 'URL must start with http:// or https://'}
+    
+    try:
+        parsed = urlparse(url)
+        if not parsed.netloc:
+            return {'valid': False, 'error': 'Invalid URL format'}
+        
+        hostname = parsed.hostname.lower() if parsed.hostname else ''
+        if not any(hostname == domain or hostname.endswith('.' + domain) for domain in ALLOWED_DOMAINS):
+            return {
+                'valid': False,
+                'error': 'Unsupported platform',
+                'suggestion': 'We support YouTube, TikTok, Instagram, Twitter/X, Vimeo, Facebook, Reddit, Twitch, and Dailymotion'
+            }
+    except:
+        return {'valid': False, 'error': 'Invalid URL format'}
     
     youtube_pattern = r'(youtube\.com|youtu\.be)'
     tiktok_pattern = r'tiktok\.com'
@@ -255,8 +287,7 @@ SUPPORT_TOOLS = [
         "description": "Get the user's account information including subscription tier, credit balance, and usage statistics. Use this to answer questions about credits, subscription, or account status.",
         "input_schema": {
             "type": "object",
-            "properties": {},
-            "required": []
+            "properties": {}
         }
     },
     {
@@ -265,9 +296,8 @@ SUPPORT_TOOLS = [
         "input_schema": {
             "type": "object",
             "properties": {
-                "limit": {"type": "integer", "description": "Number of recent items to fetch (max 10)", "default": 5}
-            },
-            "required": []
+                "limit": {"type": "integer", "description": "Number of recent items to fetch (max 10)"}
+            }
         }
     },
     {
@@ -277,8 +307,7 @@ SUPPORT_TOOLS = [
             "type": "object",
             "properties": {
                 "video_id": {"type": "string", "description": "Optional video ID to check. If not provided, checks the most recent video."}
-            },
-            "required": []
+            }
         }
     },
     {
@@ -297,8 +326,7 @@ SUPPORT_TOOLS = [
         "description": "Check if Frenzy systems are operational. Use this if the user is experiencing widespread issues.",
         "input_schema": {
             "type": "object",
-            "properties": {},
-            "required": []
+            "properties": {}
         }
     }
 ]

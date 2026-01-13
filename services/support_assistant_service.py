@@ -334,24 +334,34 @@ Guidelines:
         
         while response.stop_reason == "tool_use" and iteration < max_tool_iterations:
             iteration += 1
+            
+            assistant_content = []
             tool_results = []
             
             for block in response.content:
                 if block.type == "tool_use":
-                    tool_name = block.name
-                    tool_input = block.input or {}
-                    tool_id = block.id
+                    assistant_content.append({
+                        "type": "tool_use",
+                        "id": block.id,
+                        "name": block.name,
+                        "input": block.input or {}
+                    })
                     
-                    logger.info(f"Executing support tool: {tool_name}")
-                    result = execute_tool(tool_name, user_id, tool_input)
+                    logger.info(f"Executing support tool: {block.name}")
+                    result = execute_tool(block.name, user_id, block.input or {})
                     
                     tool_results.append({
                         "type": "tool_result",
-                        "tool_use_id": tool_id,
+                        "tool_use_id": block.id,
                         "content": json.dumps(result)
                     })
+                elif block.type == "text":
+                    assistant_content.append({
+                        "type": "text",
+                        "text": block.text
+                    })
             
-            messages.append({"role": "assistant", "content": response.content})
+            messages.append({"role": "assistant", "content": assistant_content})
             messages.append({"role": "user", "content": tool_results})
             
             response = client.messages.create(
