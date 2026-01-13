@@ -2380,38 +2380,48 @@ class LifecycleEvent(db.Model):
 
 class SupportTicket(db.Model):
     """
-    Customer support tickets with auto-attached context.
+    Customer support tickets with auto-attached context and AI chat session linking.
     """
     __tablename__ = 'support_tickets'
     id = db.Column(db.String, primary_key=True, default=lambda: str(uuid.uuid4()))
     user_id = db.Column(db.String, db.ForeignKey(User.id), nullable=False)
+    session_id = db.Column(db.String, db.ForeignKey('support_sessions.id'), nullable=True)
     
     status = db.Column(db.String(20), default='open')
+    priority = db.Column(db.String(20), default='medium')
     category = db.Column(db.String(50), nullable=True)
     subject = db.Column(db.String(200), nullable=False)
     message = db.Column(db.Text, nullable=False)
     
     context = db.Column(db.JSON, nullable=True)
+    transcript = db.Column(db.Text, nullable=True)
     
     response = db.Column(db.Text, nullable=True)
     responded_at = db.Column(db.DateTime, nullable=True)
     resolved_at = db.Column(db.DateTime, nullable=True)
+    email_sent = db.Column(db.Boolean, default=False)
     
     created_at = db.Column(db.DateTime, default=datetime.now)
     updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
     
     user = db.relationship('User', backref=db.backref('support_tickets', lazy='dynamic'))
+    session = db.relationship('SupportSession', backref=db.backref('ticket', uselist=False))
     
     def to_dict(self):
+        import json
         return {
             'id': self.id,
             'user_id': self.user_id,
+            'session_id': self.session_id,
             'status': self.status,
+            'priority': self.priority,
             'category': self.category,
             'subject': self.subject,
             'message': self.message,
             'context': self.context or {},
+            'transcript': json.loads(self.transcript) if self.transcript else None,
             'response': self.response,
+            'email_sent': self.email_sent,
             'responded_at': self.responded_at.isoformat() if self.responded_at else None,
             'resolved_at': self.resolved_at.isoformat() if self.resolved_at else None,
             'created_at': self.created_at.isoformat() if self.created_at else None,
@@ -2712,3 +2722,103 @@ class MediaAsset(db.Model):
             if url:
                 return url
         return self.storage_url or ''
+
+
+class KnowledgeArticle(db.Model):
+    """Knowledge base articles for AI support assistant."""
+    __tablename__ = 'knowledge_articles'
+    __table_args__ = (
+        db.Index('ix_knowledge_articles_category', 'category'),
+        db.Index('ix_knowledge_articles_is_active', 'is_active'),
+    )
+    
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String, nullable=False)
+    slug = db.Column(db.String, unique=True, nullable=False)
+    category = db.Column(db.String, nullable=False)
+    content = db.Column(db.Text, nullable=False)
+    keywords = db.Column(db.Text, nullable=True)
+    priority = db.Column(db.Integer, default=0)
+    is_active = db.Column(db.Boolean, default=True)
+    view_count = db.Column(db.Integer, default=0)
+    helpful_count = db.Column(db.Integer, default=0)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+    updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
+    
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'title': self.title,
+            'slug': self.slug,
+            'category': self.category,
+            'content': self.content,
+            'keywords': self.keywords,
+            'priority': self.priority,
+            'view_count': self.view_count,
+            'helpful_count': self.helpful_count,
+            'created_at': self.created_at.isoformat() if self.created_at else None
+        }
+
+
+class SupportSession(db.Model):
+    """Chat sessions with the AI support assistant."""
+    __tablename__ = 'support_sessions'
+    __table_args__ = (
+        db.Index('ix_support_sessions_user_id', 'user_id'),
+        db.Index('ix_support_sessions_status', 'status'),
+        db.Index('ix_support_sessions_created_at', 'created_at'),
+    )
+    
+    id = db.Column(db.String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = db.Column(db.String, db.ForeignKey(User.id), nullable=False)
+    status = db.Column(db.String, default='active')
+    resolved = db.Column(db.Boolean, default=False)
+    escalated = db.Column(db.Boolean, default=False)
+    summary = db.Column(db.Text, nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+    updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
+    
+    user = db.relationship('User', backref=db.backref('support_sessions', lazy='dynamic'))
+    
+    def to_dict(self):
+        return {
+            'id': self.id,
+            'user_id': self.user_id,
+            'status': self.status,
+            'resolved': self.resolved,
+            'escalated': self.escalated,
+            'summary': self.summary,
+            'created_at': self.created_at.isoformat() if self.created_at else None,
+            'updated_at': self.updated_at.isoformat() if self.updated_at else None
+        }
+
+
+class SupportMessage(db.Model):
+    """Individual messages in a support chat session."""
+    __tablename__ = 'support_messages'
+    __table_args__ = (
+        db.Index('ix_support_messages_session_id', 'session_id'),
+        db.Index('ix_support_messages_created_at', 'created_at'),
+    )
+    
+    id = db.Column(db.Integer, primary_key=True)
+    session_id = db.Column(db.String, db.ForeignKey('support_sessions.id'), nullable=False)
+    role = db.Column(db.String, nullable=False)
+    content = db.Column(db.Text, nullable=False)
+    kb_citations = db.Column(db.Text, nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.now)
+    
+    session = db.relationship('SupportSession', backref=db.backref('messages', lazy='dynamic', order_by='SupportMessage.created_at'))
+    
+    def to_dict(self):
+        import json
+        return {
+            'id': self.id,
+            'session_id': self.session_id,
+            'role': self.role,
+            'content': self.content,
+            'kb_citations': json.loads(self.kb_citations) if self.kb_citations else None,
+            'created_at': self.created_at.isoformat() if self.created_at else None
+        }
+
+
