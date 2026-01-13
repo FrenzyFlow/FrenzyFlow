@@ -2692,9 +2692,8 @@ def api_retry_download(video_id):
 def api_job_events_stream(job_id):
     """SSE endpoint for streaming job events to the frontend.
     
-    IMPORTANT: This endpoint streams ONLY the latest progress from the Video model,
-    NOT historical events from JobEvent. This prevents progress bar glitching
-    when SSE connections reconnect (which would otherwise replay all old values).
+    Uses in-memory download_progress dict for real-time updates (no DB lag),
+    with database fallback for job status and video metadata.
     """
     from models import DownloadJob, Video
     import eventlet
@@ -2703,48 +2702,65 @@ def api_job_events_stream(job_id):
     if not job:
         return jsonify({'error': 'Job not found'}), 404
     
+    video_id = job.video_id
     event_counter = [0]
     
     def generate():
         max_iterations = 600
         last_sent_progress = -1
+        last_sent_speed = ''
+        last_sent_eta = ''
         
         for iteration in range(max_iterations):
+            current_progress = 0
+            current_speed = ''
+            current_eta = ''
+            
+            if video_id in download_progress:
+                mem_data = download_progress[video_id]
+                current_progress = int(mem_data.get('percent', 0))
+                current_speed = mem_data.get('speed', '')
+                current_eta = mem_data.get('eta', '')
+            
+            progress_changed = (current_progress != last_sent_progress or 
+                               current_speed != last_sent_speed or
+                               current_eta != last_sent_eta)
+            
+            if progress_changed:
+                last_sent_progress = current_progress
+                last_sent_speed = current_speed
+                last_sent_eta = current_eta
+                event_counter[0] += 1
+                progress_data = {
+                    'type': 'job.progress',
+                    'job_id': job_id,
+                    'data': {
+                        'progress': current_progress,
+                        'speed': current_speed,
+                        'eta': current_eta
+                    }
+                }
+                yield f"id: {event_counter[0]}\ndata: {json.dumps(progress_data)}\n\n"
+            
             with app.app_context():
+                db.session.expire_all()
                 job = DownloadJob.query.get(job_id)
                 if not job:
                     event_counter[0] += 1
                     yield f"id: {event_counter[0]}\ndata: {json.dumps({'type': 'job.error', 'data': {'error': 'Job not found'}})}\n\n"
                     break
                 
-                video = Video.query.get(job.video_id)
-                if video:
-                    current_progress = video.download_progress or 0
-                    
-                    if current_progress != last_sent_progress:
-                        last_sent_progress = current_progress
-                        event_counter[0] += 1
-                        progress_data = {
-                            'type': 'job.progress',
-                            'job_id': job_id,
-                            'data': {
-                                'progress': current_progress,
-                                'speed': video.download_speed or '',
-                                'eta': video.download_eta or ''
-                            }
-                        }
-                        yield f"id: {event_counter[0]}\ndata: {json.dumps(progress_data)}\n\n"
-                    
-                    if video.title and video.title != 'Fetching video...':
-                        event_counter[0] += 1
-                        title_data = {
-                            'type': 'video.status',
-                            'video_id': video.id,
-                            'status': video.status,
-                            'title': video.title,
-                            'progress': current_progress
-                        }
-                        yield f"id: {event_counter[0]}\ndata: {json.dumps(title_data)}\n\n"
+                video = Video.query.get(video_id)
+                if video and video.title and video.title != 'Fetching video...':
+                    event_counter[0] += 1
+                    title_data = {
+                        'type': 'video.status',
+                        'video_id': video.id,
+                        'status': video.status,
+                        'title': video.title,
+                        'progress': current_progress
+                    }
+                    yield f"id: {event_counter[0]}\ndata: {json.dumps(title_data)}\n\n"
                 
                 if job.status == 'completed':
                     event_counter[0] += 1
@@ -2758,7 +2774,7 @@ def api_job_events_stream(job_id):
                 
                 db.session.remove()
             
-            eventlet.sleep(0.5)
+            eventlet.sleep(0.25)
     
     response = Response(generate(), mimetype='text/event-stream')
     response.headers['Cache-Control'] = 'no-cache'
