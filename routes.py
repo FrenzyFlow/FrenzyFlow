@@ -2371,6 +2371,156 @@ def api_delete_account():
         return jsonify({'error': 'Failed to delete account. Please try again or contact support.'}), 500
 
 
+@app.route('/api/support/session', methods=['POST'])
+@require_login
+def api_create_support_session():
+    """Create a new AI support chat session."""
+    from services.support_assistant_service import create_support_session
+    
+    session_id = create_support_session(current_user.id)
+    if not session_id:
+        return jsonify({'error': 'Failed to create support session'}), 500
+    
+    return jsonify({
+        'success': True,
+        'session_id': session_id
+    })
+
+
+@app.route('/api/support/sessions', methods=['GET'])
+@require_login
+def api_get_support_sessions():
+    """Get user's recent support sessions."""
+    from services.support_assistant_service import get_user_sessions
+    
+    sessions = get_user_sessions(current_user.id)
+    return jsonify({'sessions': sessions})
+
+
+@app.route('/api/support/session/<session_id>/messages', methods=['GET'])
+@require_login
+def api_get_session_messages(session_id):
+    """Get messages for a support session."""
+    from services.support_assistant_service import get_session_history
+    from models import SupportSession
+    
+    session = SupportSession.query.get(session_id)
+    if not session or session.user_id != current_user.id:
+        return jsonify({'error': 'Session not found'}), 404
+    
+    messages = get_session_history(session_id)
+    return jsonify({'messages': messages})
+
+
+@app.route('/api/support/chat', methods=['POST'])
+@require_login
+def api_support_chat():
+    """Send a message to the AI support assistant."""
+    from services.support_assistant_service import get_chat_response, get_session_history, create_support_session
+    
+    data = request.get_json()
+    message = data.get('message', '').strip()
+    session_id = data.get('session_id')
+    
+    if not message:
+        return jsonify({'error': 'Message is required'}), 400
+    
+    if len(message) > 2000:
+        return jsonify({'error': 'Message too long (max 2000 characters)'}), 400
+    
+    if not session_id:
+        session_id = create_support_session(current_user.id)
+        if not session_id:
+            return jsonify({'error': 'Failed to create session'}), 500
+    else:
+        from models import SupportSession
+        session = SupportSession.query.get(session_id)
+        if not session or session.user_id != current_user.id:
+            return jsonify({'error': 'Invalid session'}), 400
+    
+    history = get_session_history(session_id)
+    conversation_history = [{'role': m['role'], 'content': m['content']} for m in history]
+    
+    response = get_chat_response(
+        user_message=message,
+        session_id=session_id,
+        user_id=current_user.id,
+        conversation_history=conversation_history
+    )
+    
+    return jsonify(response)
+
+
+@app.route('/api/support/ticket', methods=['POST'])
+@require_login
+def api_create_support_ticket():
+    """Create a support ticket (escalate to human support)."""
+    from services.support_assistant_service import create_support_ticket
+    
+    data = request.get_json()
+    subject = data.get('subject', '').strip()
+    message = data.get('message', '').strip()
+    session_id = data.get('session_id')
+    category = data.get('category', 'general')
+    priority = data.get('priority', 'medium')
+    
+    if not subject or not message:
+        return jsonify({'error': 'Subject and message are required'}), 400
+    
+    if len(subject) > 200:
+        return jsonify({'error': 'Subject too long (max 200 characters)'}), 400
+    
+    if len(message) > 5000:
+        return jsonify({'error': 'Message too long (max 5000 characters)'}), 400
+    
+    ticket = create_support_ticket(
+        user_id=current_user.id,
+        subject=subject,
+        message=message,
+        session_id=session_id,
+        category=category,
+        priority=priority
+    )
+    
+    if not ticket:
+        return jsonify({'error': 'Failed to create ticket'}), 500
+    
+    return jsonify({
+        'success': True,
+        'ticket': ticket,
+        'message': 'Support ticket created. Our team will respond within 24 hours.'
+    })
+
+
+@app.route('/api/support/tickets', methods=['GET'])
+@require_login
+def api_get_user_tickets():
+    """Get user's support tickets."""
+    from models import SupportTicket
+    
+    tickets = SupportTicket.query.filter_by(
+        user_id=current_user.id
+    ).order_by(SupportTicket.created_at.desc()).limit(20).all()
+    
+    return jsonify({
+        'tickets': [t.to_dict() for t in tickets]
+    })
+
+
+@app.route('/api/support/knowledge', methods=['GET'])
+@require_login
+def api_search_knowledge():
+    """Search the knowledge base."""
+    from services.support_assistant_service import search_knowledge_base
+    
+    query = request.args.get('q', '').strip()
+    if not query:
+        return jsonify({'error': 'Search query required'}), 400
+    
+    results = search_knowledge_base(query)
+    return jsonify({'results': results})
+
+
 @app.route('/api/videos', methods=['GET'])
 @login_required
 def api_get_videos():
