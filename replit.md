@@ -8,6 +8,40 @@ Frenzy is an AI-powered video clipping platform that transforms long-form conten
 - UI Style: Bold, kinetic, premium design with cyan/pink gradients and glow effects
 - Brand Name: **Frenzy**
 - No fake data, mockups, or non-functioning features - all features must work
+- **Frontend First**: Users are frontend-heavy. UI bugs degrade the product more than backend bugs.
+
+## Frontend QA Checklist (MANDATORY before completing UI tasks)
+Every UI change must pass these checks:
+
+### Visual Verification
+- [ ] Screenshot the component/page after changes
+- [ ] Check spacing, padding, margins match design intent
+- [ ] Verify colors match brand tokens (#00D4FF cyan, #FF0080 pink)
+- [ ] Test at multiple viewport sizes (mobile 360px, tablet 768px, desktop 1440px)
+- [ ] Confirm text is readable and not cut off
+
+### Interaction States
+- [ ] Test hover states on buttons/links
+- [ ] Test focus states for keyboard navigation
+- [ ] Test disabled states where applicable
+- [ ] Verify click/tap targets are large enough (44px minimum)
+
+### Functional Testing
+- [ ] Click through the actual user flow
+- [ ] Test error states and edge cases
+- [ ] Verify loading states work correctly
+- [ ] Test on slow connections (throttle network in devtools)
+
+### Positioning & Layout
+- [ ] Elements don't overlap or cover other controls
+- [ ] Modals/popups/widgets don't block important UI
+- [ ] Scroll behavior works as expected
+- [ ] Fixed/absolute positioned elements stay in place
+
+### Regression Check
+- [ ] Adjacent features still work after changes
+- [ ] No console errors related to the change
+- [ ] Performance not degraded (no layout shifts)
 
 ## System Architecture
 The platform uses a Flask REST API backend and a responsive HTML/CSS/JS frontend, designed with a premium "Frenzy" aesthetic.
