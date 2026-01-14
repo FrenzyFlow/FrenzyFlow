@@ -69,6 +69,9 @@ class User(UserMixin, db.Model):
     
     # Custom branding
     custom_logo_path = db.Column(db.String, nullable=True)  # Path to user's custom logo for clip branding
+    
+    # Admin flag (preserved from production)
+    is_admin = db.Column(db.Boolean, default=False)
 
     created_at = db.Column(db.DateTime, default=datetime.now)
     updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
@@ -1759,6 +1762,7 @@ class AgentKnowledgeSource(db.Model):
     index_error = db.Column(db.Text, nullable=True)
     
     extra_data = db.Column(db.JSON, nullable=True)
+    source_metadata = db.Column('metadata', db.JSON, nullable=True)  # preserved from production, column name = 'metadata'
     
     created_at = db.Column(db.DateTime, default=datetime.now)
     updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
