@@ -394,12 +394,21 @@ def download_video_task(video_id, url, user_id=None, job_id=None):
         })
     
     last_known_percent = {'value': 0}
+    last_progress_time = {'time': time.time(), 'bytes': 0}
+    stall_timeout_seconds = 180  # 3 minutes without progress = stall
     
     def progress_hook(d):
         with progress_lock:
             if d['status'] == 'downloading':
                 total = d.get('total_bytes') or d.get('total_bytes_estimate') or 0
                 downloaded = d.get('downloaded_bytes', 0)
+                
+                if downloaded > last_progress_time['bytes']:
+                    last_progress_time['time'] = time.time()
+                    last_progress_time['bytes'] = downloaded
+                elif time.time() - last_progress_time['time'] > stall_timeout_seconds:
+                    logging.warning(f"Download stalled for {stall_timeout_seconds}s at {downloaded} bytes, aborting")
+                    raise Exception(f"Download stalled - no progress for {stall_timeout_seconds} seconds")
                 
                 if total > 0:
                     percent = (downloaded / total) * 100
@@ -473,12 +482,12 @@ def download_video_task(video_id, url, user_id=None, job_id=None):
         'sleep_interval': 0,
         'max_sleep_interval': 0,
         'retries': 10,
-        'fragment_retries': 10,
+        'fragment_retries': 15,
         'extractor_retries': 3,
         'file_access_retries': 5,
-        'socket_timeout': 30,
-        'concurrent_fragment_downloads': 5,
-        'skip_unavailable_fragments': True,
+        'socket_timeout': 60,
+        'concurrent_fragment_downloads': 3,
+        'http_chunk_size': 10485760,
         'buffersize': 1024 * 128,
         'noprogress': False,
         'overwrites': True,
@@ -538,6 +547,12 @@ def download_video_task(video_id, url, user_id=None, job_id=None):
             },
             # Strategy 7: Bare minimum
             {},
+            # Strategy 8: Single-threaded fallback (for stuck fragments)
+            {
+                'concurrent_fragment_downloads': 1,
+                'socket_timeout': 120,
+                'fragment_retries': 20,
+            },
         ]
     else:
         download_strategies = [{}]
