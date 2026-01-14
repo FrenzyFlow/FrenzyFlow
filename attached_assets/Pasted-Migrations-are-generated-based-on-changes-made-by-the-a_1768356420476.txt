@@ -1,0 +1,69 @@
+Migrations are generated based on changes made by the agent in your app, learn more.
+CREATE TABLE "knowledge_articles" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"title" varchar NOT NULL,
+	"slug" varchar NOT NULL,
+	"category" varchar NOT NULL,
+	"content" text NOT NULL,
+	"keywords" text,
+	"priority" integer,
+	"is_active" boolean,
+	"view_count" integer,
+	"helpful_count" integer,
+	"created_at" timestamp,
+	"updated_at" timestamp,
+	CONSTRAINT "knowledge_articles_slug_key" UNIQUE("slug")
+);
+CREATE TABLE "support_messages" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"session_id" varchar NOT NULL,
+	"role" varchar NOT NULL,
+	"content" text NOT NULL,
+	"kb_citations" text,
+	"created_at" timestamp
+);
+CREATE TABLE "support_sessions" (
+	"id" varchar PRIMARY KEY NOT NULL,
+	"user_id" varchar NOT NULL,
+	"status" varchar,
+	"resolved" boolean,
+	"escalated" boolean,
+	"summary" text,
+	"created_at" timestamp,
+	"updated_at" timestamp
+);
+ALTER TABLE "flask_dance_oauth" DISABLE ROW LEVEL SECURITY;
+DROP TABLE "flask_dance_oauth" CASCADE;
+ALTER TABLE "session_destinations" DROP CONSTRAINT "unique_session_destination";
+DROP INDEX "idx_credit_transactions_created_at";
+DROP INDEX "idx_credit_transactions_user_id";
+DROP INDEX "idx_analyses_video_id";
+DROP INDEX "idx_job_events_job_id";
+DROP INDEX "idx_session_dest_session";
+DROP INDEX "idx_download_jobs_user_id";
+DROP INDEX "idx_download_jobs_video_id";
+DROP INDEX "idx_videos_status";
+ALTER TABLE "agent_knowledge_chunks" ALTER COLUMN "metadata" SET DATA TYPE json;
+ALTER TABLE "session_destinations" ALTER COLUMN "aspect_ratio" SET DATA TYPE varchar(10);
+ALTER TABLE "session_destinations" ALTER COLUMN "aspect_ratio" SET DEFAULT '16:9';
+ALTER TABLE "session_destinations" ALTER COLUMN "status" SET DATA TYPE varchar(20);
+ALTER TABLE "session_destinations" ALTER COLUMN "status" SET DEFAULT 'pending';
+ALTER TABLE "session_destinations" ALTER COLUMN "bitrate_kbps" SET DEFAULT 0;
+ALTER TABLE "session_destinations" ALTER COLUMN "health_score" SET DEFAULT 1;
+ALTER TABLE "agent_knowledge_sources" ALTER COLUMN "metadata" SET DATA TYPE json;
+ALTER TABLE "agent_credit_ledger" ALTER COLUMN "metadata" SET DATA TYPE json;
+ALTER TABLE "avatar_sessions" ALTER COLUMN "credits_used" SET DATA TYPE double precision;
+ALTER TABLE "support_tickets" ADD COLUMN "session_id" varchar;
+ALTER TABLE "support_tickets" ADD COLUMN "priority" varchar(20);
+ALTER TABLE "support_tickets" ADD COLUMN "transcript" text;
+ALTER TABLE "support_tickets" ADD COLUMN "email_sent" boolean;
+ALTER TABLE "support_messages" ADD CONSTRAINT "support_messages_session_id_fkey" FOREIGN KEY ("session_id") REFERENCES "public"."support_sessions"("id") ON DELETE no action ON UPDATE no action;
+ALTER TABLE "support_sessions" ADD CONSTRAINT "support_sessions_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."users"("id") ON DELETE no action ON UPDATE no action;
+CREATE INDEX "ix_knowledge_articles_category" ON "knowledge_articles" USING btree ("category");
+CREATE INDEX "ix_knowledge_articles_is_active" ON "knowledge_articles" USING btree ("is_active");
+CREATE INDEX "ix_support_messages_created_at" ON "support_messages" USING btree ("created_at");
+CREATE INDEX "ix_support_messages_session_id" ON "support_messages" USING btree ("session_id");
+CREATE INDEX "ix_support_sessions_created_at" ON "support_sessions" USING btree ("created_at");
+CREATE INDEX "ix_support_sessions_status" ON "support_sessions" USING btree ("status");
+CREATE INDEX "ix_support_sessions_user_id" ON "support_sessions" USING btree ("user_id");
+ALTER TABLE "support_tickets" ADD CONSTRAINT "support_tickets_session_id_fkey" FOREIGN KEY ("session_id") REFERENCES "public"."support_sessions"("id") ON DELETE no action ON UPDATE no action;
