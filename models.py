@@ -445,6 +445,9 @@ class AvatarSession(db.Model):
     completed_at = db.Column(db.DateTime, nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.now)
     
+    # Preserved from production
+    credits_used = db.Column(db.Float, default=0.0)
+    
     user = db.relationship(User, backref=db.backref('avatar_sessions', lazy='dynamic'))
     avatar = db.relationship(Avatar, backref=db.backref('sessions', lazy='dynamic'))
 
@@ -741,6 +744,16 @@ class SessionDestination(db.Model):
     
     error_reason = db.Column(db.Text, nullable=True)
     retry_count = db.Column(db.Integer, default=0)
+    
+    # Preserved from production
+    enabled = db.Column(db.Boolean, default=True)
+    aspect_ratio = db.Column(db.String(10), default='16:9')
+    status = db.Column(db.String(20), default='pending')
+    is_streaming = db.Column(db.Boolean, default=False)
+    dropped_frames = db.Column(db.Integer, default=0)
+    bitrate_kbps = db.Column(db.Integer, default=0)
+    last_error = db.Column(db.Text, nullable=True)
+    health_score = db.Column(db.Float, default=1.0)
     
     created_at = db.Column(db.DateTime, default=datetime.now)
     updated_at = db.Column(db.DateTime, default=datetime.now, onupdate=datetime.now)
@@ -1808,6 +1821,7 @@ class AgentKnowledgeChunk(db.Model):
     embedding = db.Column(db.LargeBinary, nullable=True)
     
     chunk_data = db.Column(db.JSON, nullable=True)
+    chunk_metadata = db.Column('metadata', db.JSON, nullable=True)  # preserved from production
     
     created_at = db.Column(db.DateTime, default=datetime.now)
     
@@ -1980,6 +1994,7 @@ class AgentCreditLedger(db.Model):
     
     description = db.Column(db.String(200), nullable=True)
     ledger_data = db.Column(db.JSON, nullable=True)
+    ledger_metadata = db.Column('metadata', db.JSON, nullable=True)  # preserved from production
     
     created_at = db.Column(db.DateTime, default=datetime.now)
     
