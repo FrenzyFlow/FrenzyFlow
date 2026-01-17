@@ -18,12 +18,7 @@ build = ["python", "build.py"]
 
 [agent]
 expertMode = true
-integrations = [
-  "python_log_in_with_replit:1.0.0",
-  "stripe:1.0.0",
-  "resend:1.0.0",
-  "python_anthropic_ai_integrations:1.0.0",
-]
+integrations = ["python_log_in_with_replit:1.0.0", "stripe:1.0.0", "resend:1.0.0", "python_anthropic_ai_integrations:1.0.0", "github:1.0.0"]
 
 [workflows]
 runButton = "Project"
