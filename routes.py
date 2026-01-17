@@ -5017,7 +5017,7 @@ def api_apply_frenzy_mode(clip_id):
     """DEPRECATED: Use Frenzy AI (Video AI agent) for all visual effects."""
     return jsonify({
         'error': 'VFX effects have been upgraded! Use Frenzy AI (the AI Video Editor) to describe the effects you want.',
-        'redirect': 'ai_editor',
+        'redirect': 'editor',
         'message': 'For beat-synced effects, open Frenzy AI and describe what you want, e.g., "Add zoom pulses on every beat"'
     }), 410
 
@@ -5028,7 +5028,7 @@ def api_analyze_smart_vfx(clip_id):
     """DEPRECATED: Use Frenzy AI (Video AI agent) for all visual effects."""
     return jsonify({
         'error': 'Smart VFX has been upgraded! Use Frenzy AI (the AI Video Editor) powered by Runway ML.',
-        'redirect': 'ai_editor',
+        'redirect': 'editor',
         'message': 'Just describe the effects you want and AI will generate Hollywood-quality results.'
     }), 410
 
@@ -5039,7 +5039,7 @@ def api_apply_smart_vfx(clip_id):
     """DEPRECATED: Use Frenzy AI (Video AI agent) for all visual effects."""
     return jsonify({
         'error': 'Smart VFX has been upgraded! Use Frenzy AI (the AI Video Editor) powered by Runway ML.',
-        'redirect': 'ai_editor',
+        'redirect': 'editor',
         'message': 'Just describe the effects you want and AI will generate Hollywood-quality results.'
     }), 410
 
@@ -5535,7 +5535,7 @@ def api_get_vfx_effects():
     """DEPRECATED: Use Frenzy AI (Video AI agent) for all visual effects."""
     return jsonify({
         'error': 'VFX effects have been upgraded! Use Frenzy AI (the AI Video Editor) powered by Runway ML.',
-        'redirect': 'ai_editor',
+        'redirect': 'editor',
         'message': 'Just describe the effects you want and AI will generate Hollywood-quality results.'
     }), 410
 
@@ -5546,7 +5546,7 @@ def api_apply_vfx(clip_id):
     """DEPRECATED: Use Frenzy AI (Video AI agent) for all visual effects."""
     return jsonify({
         'error': 'VFX effects have been upgraded! Use Frenzy AI (the AI Video Editor) powered by Runway ML.',
-        'redirect': 'ai_editor',
+        'redirect': 'editor',
         'message': 'Just describe the effects you want (e.g., "Add cinematic color grading" or "Make it look like a Hollywood action movie") and AI will generate stunning results.'
     }), 410
 
@@ -11356,297 +11356,6 @@ def get_testimonials():
     """Get social proof testimonials for display"""
     testimonials = social_proof_service.generate_testimonial_widget_data()
     return jsonify({'testimonials': testimonials})
-
-
-# =====================================================
-# AI VIDEO AGENT - Powerful conversational editing
-# =====================================================
-
-@app.route('/api/agent/session', methods=['POST'])
-@csrf.exempt
-@login_required
-def create_agent_session():
-    """Create a new AI agent session for editing a clip."""
-    from services.video_agent_service import video_agent
-    from models import Clip, Video
-    
-    data = request.get_json() or {}
-    clip_id = data.get('clip_id')
-    
-    if not clip_id:
-        return jsonify({'error': 'clip_id required'}), 400
-    
-    clip = Clip.query.get(clip_id)
-    if not clip:
-        return jsonify({'error': 'Clip not found'}), 404
-    
-    video = Video.query.get(clip.video_id)
-    if video and video.user_id != current_user.id:
-        return jsonify({'error': 'Unauthorized'}), 403
-    
-    clip_path = clip.file_path
-    if not clip_path or not os.path.exists(clip_path):
-        return jsonify({'error': 'Clip file not found'}), 404
-    
-    session = video_agent.create_session(
-        clip_id=clip_id,
-        user_id=current_user.id,
-        clip_path=clip_path
-    )
-    
-    return jsonify({
-        'success': True,
-        'session_id': session.session_id,
-        'clip_id': clip_id,
-        'context': {
-            'clip_path': session.context.get('clip_path'),
-            'workspace': session.context.get('workspace')
-        }
-    })
-
-
-@app.route('/api/agent/chat', methods=['POST'])
-@csrf.exempt
-@login_required
-def agent_chat():
-    """Send a message to the AI agent and get a response."""
-    from services.video_agent_service import video_agent
-    
-    data = request.get_json() or {}
-    session_id = data.get('session_id')
-    message = data.get('message', '').strip()
-    
-    if not session_id:
-        return jsonify({'error': 'session_id required'}), 400
-    
-    if not message:
-        return jsonify({'error': 'message required'}), 400
-    
-    session = video_agent.get_session(session_id)
-    if not session:
-        return jsonify({'error': 'Session not found or expired'}), 404
-    
-    if session.user_id != current_user.id:
-        return jsonify({'error': 'Unauthorized'}), 403
-    
-    response = video_agent.chat(session_id, message)
-    
-    result = {
-        'success': response.success,
-        'message': response.message,
-        'tool_calls': response.tool_calls,
-        'output_path': response.output_path
-    }
-    
-    if response.output_path:
-        result['clip_updated'] = True
-    
-    if response.error:
-        result['error'] = response.error
-    
-    return jsonify(result)
-
-
-@app.route('/api/agent/session/<session_id>', methods=['GET'])
-@login_required
-def get_agent_session(session_id):
-    """Get agent session info and history."""
-    from services.video_agent_service import video_agent
-    
-    session = video_agent.get_session(session_id)
-    if not session:
-        return jsonify({'error': 'Session not found'}), 404
-    
-    if session.user_id != current_user.id:
-        return jsonify({'error': 'Unauthorized'}), 403
-    
-    return jsonify({
-        'success': True,
-        'session_id': session.session_id,
-        'clip_id': session.clip_id,
-        'messages': session.messages,
-        'context': {
-            'current_path': session.context.get('current_path'),
-            'renders': session.context.get('renders', [])
-        }
-    })
-
-
-@app.route('/api/agent/session/<session_id>', methods=['DELETE'])
-@login_required
-def delete_agent_session(session_id):
-    """Clean up and delete an agent session."""
-    from services.video_agent_service import video_agent
-    
-    session = video_agent.get_session(session_id)
-    if not session:
-        return jsonify({'error': 'Session not found'}), 404
-    
-    if session.user_id != current_user.id:
-        return jsonify({'error': 'Unauthorized'}), 403
-    
-    video_agent.cleanup_session(session_id)
-    
-    return jsonify({'success': True, 'message': 'Session cleaned up'})
-
-
-@app.route('/api/agent/session/<session_id>/upload-image', methods=['POST'])
-@csrf.exempt
-@login_required
-def upload_agent_image(session_id):
-    """Upload an image to the agent session for overlays/watermarks."""
-    from services.video_agent_service import video_agent
-    import uuid as uuid_module
-    
-    session = video_agent.get_session(session_id)
-    if not session:
-        return jsonify({'error': 'Session not found'}), 404
-    
-    if session.user_id != current_user.id:
-        return jsonify({'error': 'Unauthorized'}), 403
-    
-    if 'image' not in request.files:
-        return jsonify({'error': 'No image file provided'}), 400
-    
-    file = request.files['image']
-    if not file.filename:
-        return jsonify({'error': 'No file selected'}), 400
-    
-    allowed_extensions = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
-    ext = file.filename.rsplit('.', 1)[-1].lower() if '.' in file.filename else ''
-    if ext not in allowed_extensions:
-        return jsonify({'error': f'Invalid file type. Allowed: {", ".join(allowed_extensions)}'}), 400
-    
-    raw_image_id = request.form.get('image_id') or f"img_{uuid_module.uuid4().hex[:8]}"
-    import re
-    image_id = re.sub(r'[^a-zA-Z0-9_]', '_', raw_image_id)[:30]
-    
-    workspace = session.context.get('workspace')
-    if not workspace or not os.path.exists(workspace):
-        os.makedirs(workspace, exist_ok=True)
-    
-    image_filename = f"{image_id}.{ext}"
-    image_path = os.path.join(workspace, image_filename)
-    file.save(image_path)
-    
-    video_agent.add_uploaded_image(session_id, image_id, image_path)
-    
-    return jsonify({
-        'success': True,
-        'image_id': image_id,
-        'message': f'Image uploaded as "{image_id}". You can now use this ID in overlay commands.'
-    })
-
-
-@app.route('/api/agent/session/<session_id>/images', methods=['GET'])
-@login_required
-def list_agent_images(session_id):
-    """List all uploaded images in the agent session."""
-    from services.video_agent_service import video_agent
-    
-    session = video_agent.get_session(session_id)
-    if not session:
-        return jsonify({'error': 'Session not found'}), 404
-    
-    if session.user_id != current_user.id:
-        return jsonify({'error': 'Unauthorized'}), 403
-    
-    images = session.context.get('uploaded_images', {})
-    image_list = [{'id': img_id, 'path': path} for img_id, path in images.items()]
-    
-    return jsonify({'success': True, 'images': image_list})
-
-
-@app.route('/api/agent/workspace/<session_id>/<path:filename>')
-@login_required
-def serve_agent_workspace_file(session_id, filename):
-    """Serve files from agent workspace (rendered videos, etc.)."""
-    from services.video_agent_service import video_agent
-    from flask import send_file
-    
-    session = video_agent.get_session(session_id)
-    if not session:
-        return jsonify({'error': 'Session not found'}), 404
-    
-    if session.user_id != current_user.id:
-        return jsonify({'error': 'Unauthorized'}), 403
-    
-    workspace = session.context.get('workspace', '')
-    if not workspace:
-        return jsonify({'error': 'No workspace'}), 404
-    
-    safe_filename = os.path.basename(filename)
-    file_path = os.path.join(workspace, safe_filename)
-    
-    real_file = os.path.realpath(file_path)
-    real_workspace = os.path.realpath(workspace)
-    if not real_file.startswith(real_workspace):
-        return jsonify({'error': 'Invalid path'}), 403
-    
-    if not os.path.exists(file_path):
-        return jsonify({'error': 'File not found'}), 404
-    
-    return send_file(file_path, mimetype='video/mp4')
-
-
-@app.route('/ai-editor/<int:clip_id>')
-@login_required
-def ai_editor(clip_id):
-    """AI-powered clip editor with conversational interface. Paid tier only."""
-    from models import Clip, Video, User
-    from stripe_service import get_tier_features, normalize_tier
-    from services.ai_editor_quota_service import ai_editor_quota_service
-    
-    clip = Clip.query.get_or_404(clip_id)
-    video = Video.query.get(clip.video_id)
-    
-    if video and video.user_id != current_user.id:
-        return redirect(url_for('dashboard'))
-    
-    user = User.query.get(current_user.id)
-    user_tier = normalize_tier(user.subscription_tier) if user else 'free'
-    tier_features = get_tier_features(user_tier)
-    
-    if not tier_features.get('ai_editor', False):
-        flash('AI Editor is available on paid plans. Upgrade to unlock this feature!', 'info')
-        return redirect(url_for('pricing'))
-    
-    clip_file_exists = clip.file_path and os.path.exists(clip.file_path)
-    
-    quota_info = ai_editor_quota_service.get_usage(current_user.id)
-    
-    return render_template('ai_editor.html', 
-                          clip=clip, 
-                          video=video,
-                          clip_file_exists=clip_file_exists,
-                          user_tier=user_tier,
-                          tier_features=tier_features,
-                          quota_info=quota_info)
-
-
-@app.route('/api/ai-editor/quota')
-@login_required
-def ai_editor_quota():
-    """Get AI Editor quota usage for current user."""
-    from services.ai_editor_quota_service import ai_editor_quota_service
-    
-    quota_info = ai_editor_quota_service.get_usage(current_user.id)
-    return jsonify(quota_info)
-
-
-@app.route('/api/ai-editor/pricing')
-@login_required
-def ai_editor_pricing():
-    """Get Video AI pricing information for credit estimation."""
-    from services.video_ai_billing_service import video_ai_billing_service
-    
-    user = User.query.get(current_user.id)
-    remaining_credits = user.remaining_minutes if user else 0
-    
-    pricing = video_ai_billing_service.get_pricing_info()
-    pricing['user_credits'] = remaining_credits
-    
-    return jsonify(pricing)
 
 
 # ============================================

@@ -82,7 +82,7 @@ This pipeline has three layers:
 -   **Advanced Features**: Trend Awareness (GPT-4o), Content Moderation (GPT-4o Vision), Natural Language Topic Search, filler word removal, and virality scoring.
 -   **Community Showcase**: Gallery for shared user content with metadata, likes, and filtering.
 -   **Non-Destructive Editing System**: Canva-style `EditStackService` for managing parameterized edit operations with preview and rendering capabilities.
--   **AI Video Agent**: Integrates Claude (Anthropic) via tool calling for a conversational editing interface. Provides secure tools for FFmpeg execution, video analysis, preset application, file management, asset search, image overlays, audio translation, and subtitle generation. Features a two-pane UI with real-time progress streaming via Socket.IO.
+-   **Manual Clip Editor**: Full-featured editor at `/editor/<clip_id>` with caption styling, speed control, voiceover, and export options.
 -   **Stock Footage B-Roll System (Opus Clip-style)**: Topic-aware B-roll via `StockFootageService`:
     - **Semantic Keyword Extraction**: GPT analyzes transcript to extract topic keywords (not visual elements)
     - **Pexels API Integration**: Professional HD stock footage matching video topic
