@@ -1,69 +1,144 @@
-# Frenzy - Go Viral with AI + Live Studio
+<p align="center">
+  <img src="static/images/frenzy-logo-transparent.png" alt="Frenzy Logo" width="280"/>
+</p>
 
-Frenzy is an AI-powered video clipping platform that transforms long-form content into viral-ready clips for TikTok, YouTube Shorts, and Instagram Reels. Features a premium glassmorphism UI, universal video downloader, AI clip generator, and Live Studio for streaming.
+<h1 align="center">Frenzy - Go Viral with AI</h1>
 
-**Web3 Ready**: Coming soon - pay with $FRENZY token on Solana or traditional credit cards via Stripe. Magic.link powered authentication for seamless Web2/Web3 onboarding.
+<p align="center">
+  <strong>AI-powered video clipping platform that transforms long-form content into viral social media clips</strong>
+</p>
 
-## Quick Start
+<p align="center">
+  TikTok • YouTube Shorts • Instagram Reels
+</p>
 
-1. Open the app in your browser
-2. Sign up or log in
-3. **Dashboard**: Upload videos or paste URLs to generate viral clips
-4. **Live Studio**: Record and stream with real-time AI clip detection
+<p align="center">
+  <a href="https://frenzyflow.app">🌐 Live Demo</a> •
+  <a href="#features">✨ Features</a> •
+  <a href="#getting-started">🚀 Getting Started</a> •
+  <a href="#frenzy-token">💎 $FRENZY Token</a>
+</p>
+
+---
+
+## What is Frenzy?
+
+Frenzy is a full-stack AI video clipping platform built for content creators, streamers, and marketers. Upload any long-form video and our AI identifies the most viral moments, generating clips optimized for short-form platforms.
+
+**The Problem**: Creating viral short-form content from long videos is time-consuming. Creators spend hours scrubbing through footage to find the best moments.
+
+**The Solution**: Frenzy uses GPT-4o to analyze transcripts, detect hooks and punchlines, score virality potential, and automatically generate clips with captions, music, and effects.
+
+---
 
 ## Features
 
-### AI Clip Generator
-- **Universal Video Downloader**: 1,800+ platforms via yt-dlp (YouTube, Twitter, TikTok, Instagram, etc.)
-- **Direct Video Upload**: Upload your own videos (up to 10GB)
-- **Whisper Transcription**: Accurate speech-to-text in 20+ languages
-- **GPT-4o Viral Detection**: AI finds the most engaging moments
-- **Animated Captions**: Word-by-word styled captions
-- **Multi-Format Export**: 9:16 (Shorts), 16:9 (YouTube), 1:1 (Instagram)
-- **Face-Tracking Reframe**: Smart cropping for vertical formats
-- **Filler Word Removal**: Cleaner, tighter clips
+### Core AI Pipeline
+- **Smart Transcription** - Whisper-powered transcription with speaker detection
+- **Viral Moment Detection** - GPT-4o identifies hooks, punchlines, and engagement peaks
+- **Virality Scoring** - Each clip gets a grade with detailed factor breakdown
+- **Auto-Reframe** - MediaPipe face tracking for perfect 9:16 cropping
+- **Natural Language Search** - Find clips by topic using plain English
 
-### Live Studio (Coming Soon)
-StreamYard-style live streaming with:
-- **WebRTC Capture**: Camera and screen sharing
-- **Local Recording**: High-quality recording to browser
-- **AI Clip Detection**: Automatic "hype moment" detection
-- **Session Management**: Create, start, end sessions with credit tracking
-- **Clip Markers**: Tag exciting moments during recording
-- **Real-time Credits**: Per-minute burn rate with warning banners
+### Video Effects & Editing
+- **12 Caption Styles** - Word-by-word highlighting with modern templates
+- **Frenzy Mode** - Beat-synced zoom pulses, flash effects, color boosts
+- **AI Background Music** - 18 genres, 9 moods via MusicGen
+- **Speed Control** - Pitch-preserved slow-mo and fast-forward
+- **Filler Word Removal** - Automatic "um", "uh" detection and removal
 
-### AI Voice Studio
-- **70+ AI Voices**: ElevenLabs integration
-- **Voice Cloning**: Clone your own voice
-- **Voiceover Generation**: Add AI narration to clips
+### Generative AI Suite
+- **Runway ML Integration** - Gen-4 Turbo, Gen-4 Aleph, Veo 3.1 for Hollywood-quality effects
+- **AI B-Roll Generation** - Text-to-video for custom visuals
+- **Stock Footage B-Roll** - Pexels integration for topic-aware cutaways
+- **Face Swap** - VModel API integration
+- **Lip Sync** - Wav2Lip for dubbing/translation
+- **Background Removal** - AI segmentation for green-screen effects
 
-### Dashboard Features
-- **Video Library**: Manage all uploaded/downloaded videos
-- **Clips Gallery**: Browse and edit generated clips
-- **Analytics**: Track usage and performance
-- **Credit System**: Usage-based with subscription tiers
+### Platform Features
+- **Universal Downloader** - 1000+ platforms via yt-dlp (YouTube, TikTok, Twitter, etc.)
+- **AI Voiceovers** - ElevenLabs TTS and 70+ voices, plus voice cloning
+- **Manual Clip Editor** - Full-featured editor with caption styling and export
+- **Community Showcase** - Share and discover viral clips
+- **Credit System** - Usage-based with subscription tiers
 
-## Subscription Tiers
-
-| Plan | Price (Stripe) | Price ($FRENZY) | Credits | Features |
-|------|----------------|-----------------|---------|----------|
-| Free | $0 | Free | 60 min/mo | Basic clips, watermark, 9:16 only |
-| Starter | $15/mo | 20% off | 150 min/mo | No watermark, all aspect ratios, AI voiceover |
-| Pro | $29/mo | 20% off | 500 min/mo | Priority processing, voice cloning, 2 team seats |
-| Business | $79/mo | 20% off | 2000 min/mo | 10 team seats, white-label exports, priority support |
-
-*Coming soon: Pay with $FRENZY token on Solana for 20% discount on all paid plans*
+---
 
 ## Tech Stack
 
-- **Backend**: Flask, Python 3.11
-- **Database**: PostgreSQL (Neon)
-- **AI**: OpenAI Whisper, GPT-4o, ElevenLabs
-- **Video Processing**: FFmpeg, OpenCV
-- **Authentication**: Magic.link (passwordless email), Google OAuth, Email/Password
-- **Payments**: Stripe ($FRENZY Token on Solana coming soon)
-- **Email**: Resend
-- **Web3** (Roadmap): Solana Web3.js for wallet connections and token payments
+| Category | Technologies |
+|----------|-------------|
+| **Backend** | Python, Flask, PostgreSQL, Redis, RQ |
+| **AI/ML** | OpenAI GPT-4o, Whisper, ElevenLabs, Runway ML, Replicate |
+| **Video** | FFmpeg, OpenCV, MediaPipe, Librosa |
+| **Storage** | Cloudflare R2 |
+| **Auth** | Magic.link, Google OAuth, Email/Password |
+| **Payments** | Stripe, Solana SPL Token |
+| **Email** | Resend |
+
+---
+
+## Getting Started
+
+See [OPEN_SOURCE_SETUP.md](OPEN_SOURCE_SETUP.md) for detailed setup instructions.
+
+### Quick Start
+
+```bash
+# Clone the repo
+git clone https://github.com/Jermaine-Anugwom/frenzyflow.git
+cd frenzyflow
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Set up environment variables (copy and edit)
+cp .env.example .env
+
+# Run database migrations
+flask db upgrade
+
+# Start the app
+python run.py
+```
+
+The app runs on port 5000.
+
+---
+
+## Subscription Tiers
+
+| Plan | Price | Credits | Features |
+|------|-------|---------|----------|
+| **Free** | $0 | 60 min/mo | Basic clips, watermark |
+| **Starter** | $15/mo | 150 min/mo | No watermark, all formats, AI voiceover |
+| **Pro** | $29/mo | 500 min/mo | Priority processing, voice cloning |
+| **Business** | $79/mo | 2000 min/mo | White-label, team seats, priority support |
+
+*Pay with $FRENZY token for 20% discount on all paid plans*
+
+---
+
+## $FRENZY Token
+
+<p align="center">
+  <img src="https://img.shields.io/badge/COMING%20SOON-Solana-9945FF?style=for-the-badge&logo=solana" alt="Coming Soon on Solana"/>
+</p>
+
+The **$FRENZY** token is launching soon on Solana! Token holders will unlock:
+
+| Benefit | Description |
+|---------|-------------|
+| 💳 **Pay with $FRENZY** | 20% discount on all subscriptions |
+| 🗳️ **Governance** | Vote on new features and platform direction |
+| 🎁 **Creator Rewards** | Earn tokens for viral content in the showcase |
+| 📈 **Staking Benefits** | Stake for bonus credits and early feature access |
+
+**Launch Platform**: BagsApp
+
+*Follow [@FrenzyFlow](https://twitter.com/frenzyflow) for token launch announcements!*
+
+---
 
 ## Project Structure
 
@@ -71,84 +146,52 @@ StreamYard-style live streaming with:
 frenzy/
 ├── routes.py              # Flask API routes
 ├── models.py              # Database models (SQLAlchemy)
-├── session_service.py     # Live Studio session management
-├── budget_service.py      # Credit burn service
-├── stream_nodes.py        # Stream graph node definitions
-├── clip_generator.py      # AI clip generation pipeline
+├── run.py                 # Application entry point
+├── services/
+│   ├── clip_generator.py  # AI clip generation pipeline
+│   ├── generative_video_service.py  # Runway ML, Replicate
+│   ├── runway_service.py  # Runway ML API
+│   └── ...
 ├── templates/
-│   ├── index.html         # Main dashboard + landing page
-│   ├── live_studio.html   # Live Studio interface
-│   ├── editor.html        # Clip editor
+│   ├── index.html         # Main dashboard
+│   ├── editor.html        # Manual clip editor
 │   └── ...
-├── static/
-│   ├── demo-videos/       # Optimized landing page videos
-│   └── ...
-└── run.py                 # Application entry point
+└── static/
+    ├── images/            # Logos, assets
+    └── ...
 ```
-
-## Live Studio Architecture
-
-**Session Lifecycle:**
-1. `POST /api/sessions` - Create draft session
-2. `POST /api/sessions/<id>/start` - Start recording (draft → running)
-3. `POST /api/sessions/<id>/heartbeat` - Credit burn + health (every 60s)
-4. `POST /api/sessions/<id>/markers` - Create clip markers
-5. `POST /api/sessions/<id>/end` - End session (running → ended)
-
-**Credit Burn Formula (per minute):**
-```
-burn = 1.0 (base) + captions(0.5) + multistream(0.2/dest) + ring_buffer(0.3) + recording(0.1)
-```
-
-## Recent Updates
-
-### December 2025
-- **Release Gates Complete**: All UI/UX, Frontend, Backend, and Security gates passed
-- **Rate Limiting**: Protects sensitive API endpoints from abuse (429 + Retry-After)
-- **Correlation IDs**: X-Correlation-ID header for request tracing
-- **Accessibility**: Skip links, focus indicators, reduced motion support
-- **Error Handling**: Global error boundary with backend logging
-- **Live Studio**: Architecture designed for full session management with credit tracking
-- **Payment Notifications**: Email alerts and in-app banners for billing events
-- **Video Optimization**: Landing page videos trimmed to 15-second loops
-- **Poster Images**: Instant visual display while videos load
-- **Performance**: 40% reduction in landing page video payload
-
-## Documentation
-
-All release documentation is available in the `docs/` folder:
-
-| Document | Purpose |
-|----------|---------|
-| `RELEASE_GATES.md` | Complete release gate checklist and status |
-| `SECURITY.md` | Threat model, security controls, incident response |
-| `RUNBOOK.md` | Operational procedures, troubleshooting, monitoring |
-| `RELEASE_CHECKLIST.md` | Pre-release verification and deployment steps |
-| `DEPLOYMENT.md` | Deployment configuration and scaling |
-| `ACCESSIBILITY.md` | WCAG compliance and accessibility guidelines |
-| `FEATURE_FLAGS.md` | Feature flag configuration and rollout strategy |
-
-## Development
-
-```bash
-# Run the application
-python run.py
-
-# The app runs on port 5000
-# Access at: https://your-repl-url.replit.dev
-```
-
-## Environment Variables
-
-Required secrets (configured in Replit):
-- `DATABASE_URL` - PostgreSQL connection string
-- `REPLICATE_API_TOKEN` - For avatar animation
-- OpenAI, Stripe, Resend keys (via Replit integrations)
-
-## License
-
-Proprietary - All rights reserved.
 
 ---
 
-**Frenzy** - Turn long videos into viral clips, 10x faster than manual editing.
+## Environment Variables
+
+See [.env.example](.env.example) for the full list. Key variables:
+
+- `DATABASE_URL` - PostgreSQL connection string
+- `OPENAI_API_KEY` - For Whisper and GPT-4o
+- `ELEVENLABS_API_KEY` - For AI voiceovers
+- `STRIPE_SECRET_KEY` - For payments
+- `R2_*` - Cloudflare R2 storage credentials
+- `RUNWAY_API_KEY` - For generative video effects
+
+---
+
+## Contributing
+
+Contributions welcome! Please read our contributing guidelines and submit PRs.
+
+---
+
+## License
+
+MIT License - see [LICENSE](LICENSE) for details.
+
+---
+
+<p align="center">
+  <strong>Frenzy</strong> - Turn long videos into viral clips, 10x faster than manual editing.
+</p>
+
+<p align="center">
+  Built with 💜 by the Frenzy team
+</p>
