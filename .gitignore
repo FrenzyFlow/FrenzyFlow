@@ -12,15 +12,51 @@ __pycache__/
 .upm/
 node_modules/
 
+# ==== USER DATA & RUNTIME ARTIFACTS ====
+# These folders contain user-generated content and must not be public
+
 # Video/media files (large)
 downloads/
 clips/
-static/generated_media/
 *.mp4
 *.webm
 *.mov
 *.avi
 *.mkv
+
+# User uploads and generated content
+uploads/
+renders/
+recordings/
+voiceovers/
+artifacts/
+frames/
+temp_processing/
+thumbnails/
+clip_thumbnails/
+analysis/
+
+# User-specific media
+avatars/
+static/generated_media/
+static/studio_media/audio/
+static/images/user_logos/
+static/profile-pictures/
+
+# Demo/test data
+demo_dataset/
+test-results/
+playwright-report/
+attached_assets/
+
+# QA and debugging artifacts
+qa_report.json
+QA_REPORT.md
+*.log
+
+# Temp files
+downloaded_video.mp4
+sedRfrbXP
 
 # Distribution / packaging
 .Python
