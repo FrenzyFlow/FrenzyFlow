@@ -3,7 +3,7 @@ modules = ["python-3.11", "nodejs-20", "postgresql-16"]
 
 [nix]
 channel = "stable-24_05"
-packages = ["cargo", "ffmpeg", "ffmpeg-full", "freetype", "iana-etc", "lcms2", "libGL", "libGLU", "libiconv", "libimagequant", "libjpeg", "libtiff", "libwebp", "libxcrypt", "oneDNN", "openjpeg", "openssl", "pkg-config", "procps", "re2", "rustc", "tcl", "tk", "zlib"]
+packages = ["cargo", "ffmpeg", "ffmpeg-full", "freetype", "iana-etc", "lcms2", "libGL", "libGLU", "libiconv", "libimagequant", "libjpeg", "libtiff", "libwebp", "libxcrypt", "oneDNN", "openjpeg", "openssl", "pkg-config", "procps", "re2", "rustc", "tcl", "tk", "zlib", "gh"]
 
 [unitTest]
 language = "python3"
