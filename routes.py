@@ -322,6 +322,32 @@ def download_video_task(video_id, url, user_id=None, job_id=None):
     from models import Video, DownloadJob
     from asset_cache_service import asset_cache
     
+    # IMMEDIATELY set initial progress so user sees feedback right away
+    with progress_lock:
+        download_progress[video_id] = {
+            'percent': 0,
+            'speed': '',
+            'eta': 'Preparing...',
+            'status': 'preparing'
+        }
+    
+    # Update database with initial progress
+    with app.app_context():
+        video = Video.query.get(video_id)
+        if video:
+            video.download_progress = 0
+            video.status = 'downloading'
+            db.session.commit()
+    
+    if job_id:
+        emit_job_event(job_id, 'job.progress', {
+            'video_id': video_id,
+            'progress': 0,
+            'speed': '',
+            'eta': 'Preparing...',
+            'status': 'preparing'
+        })
+    
     def update_video_progress(percent, speed='', eta='', downloaded=0, total=None):
         """Update video progress in database."""
         try:
@@ -558,11 +584,40 @@ def download_video_task(video_id, url, user_id=None, job_id=None):
         download_strategies = [{}]
     
     with progress_lock:
-        download_progress[video_id] = {'percent': 0, 'speed': '', 'eta': '', 'status': 'starting'}
+        download_progress[video_id] = {'percent': 0, 'speed': '', 'eta': 'Starting...', 'status': 'starting'}
+    
+    if job_id:
+        emit_job_event(job_id, 'job.progress', {
+            'video_id': video_id,
+            'progress': 0,
+            'speed': '',
+            'eta': 'Starting download...',
+            'status': 'starting'
+        })
     
     last_error = None
+    strategy_count = 0
     for strategy in download_strategies:
+        strategy_count += 1
         try:
+            # Update status to show we're extracting video info (can take 10-30 seconds)
+            with progress_lock:
+                download_progress[video_id] = {
+                    'percent': 0,
+                    'speed': '',
+                    'eta': 'Extracting video info...',
+                    'status': 'extracting'
+                }
+            
+            if job_id:
+                emit_job_event(job_id, 'job.progress', {
+                    'video_id': video_id,
+                    'progress': 0,
+                    'speed': '',
+                    'eta': 'Extracting video info...',
+                    'status': 'extracting'
+                })
+            
             ydl_opts = {**base_opts, **strategy}
             with YoutubeDL(ydl_opts) as ydl:
                 info = ydl.extract_info(url, download=True)
