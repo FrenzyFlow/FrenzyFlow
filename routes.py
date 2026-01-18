@@ -3353,7 +3353,7 @@ def serve_clips(filepath):
         logging.warning(f"Clip file not found. Tried: {possible_paths}")
         return jsonify({'error': 'File not found'}), 404
     
-    return send_from_directory(serve_dir, serve_file)
+    return send_from_directory(serve_dir, serve_file, mimetype='video/mp4')
 
 
 _caption_styles_cache = None
