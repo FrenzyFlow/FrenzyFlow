@@ -2335,6 +2335,11 @@
         async function applyFrenzyMode() {
             if (!gateFeature('frenzy_mode', 'Frenzy Mode', 'Starter')) return;
             
+            if (isSourceVideoMode || clipId === 0) {
+                showToast('Create clip first to add Frenzy Mode', 'info');
+                return;
+            }
+            
             const zoomOnBeats = document.getElementById('frenzyZoom').checked;
             const flashOnDrops = document.getElementById('frenzyFlash').checked;
             const colorBoost = document.getElementById('frenzyColor').checked;
@@ -2374,6 +2379,11 @@
         
         async function applySpeedChange() {
             if (!gateFeature('speed_control', 'Speed Control', 'Starter')) return;
+            
+            if (isSourceVideoMode || clipId === 0) {
+                showToast('Create clip first to change speed', 'info');
+                return;
+            }
             
             const speed = parseFloat(document.getElementById('speedSelect').value);
             
@@ -2433,6 +2443,11 @@
         }
         
         async function applyVfxEffect() {
+            if (isSourceVideoMode || clipId === 0) {
+                showToast('Create clip first to add VFX effects', 'info');
+                return;
+            }
+            
             const effect = document.getElementById('vfxEffect').value;
             const intensity = parseFloat(document.getElementById('vfxIntensity').value);
             const beatSync = document.getElementById('vfxBeatSync').checked;
@@ -2473,6 +2488,11 @@
         let smartVfxAnalysisData = null;
         
         async function analyzeSmartVfx() {
+            if (isSourceVideoMode || clipId === 0) {
+                showToast('Create clip first to use Smart VFX', 'info');
+                return;
+            }
+            
             showLoading('Analyzing clip for AI effects...');
             
             try {
@@ -2509,6 +2529,11 @@
         
         async function applySmartVfx() {
             if (!gateFeature('smart_vfx', 'Smart VFX', 'Pro')) return;
+            
+            if (isSourceVideoMode || clipId === 0) {
+                showToast('Create clip first to apply Smart VFX', 'info');
+                return;
+            }
             
             const intensity = parseFloat(document.getElementById('smartVfxIntensity').value);
             
@@ -2567,6 +2592,12 @@
         
         async function addAudioFromUrl() {
             if (!gateFeature('ai_music', 'AI Background Music', 'Starter')) return;
+            
+            if (isSourceVideoMode || clipId === 0) {
+                showToast('Create clip first to add background music', 'info');
+                return;
+            }
+            
             const audioUrl = document.getElementById('audioUrl').value.trim();
             const volume = parseFloat(document.getElementById('audioVolume').value);
             const originalVolume = parseFloat(document.getElementById('originalVolume').value);
@@ -2715,6 +2746,11 @@
         }
         
         async function useLibraryTrack(path) {
+            if (isSourceVideoMode || clipId === 0) {
+                showToast('Create clip first to add music', 'info');
+                return;
+            }
+            
             const volume = parseFloat(document.getElementById('audioVolume').value);
             const originalVolume = parseFloat(document.getElementById('originalVolume').value);
             
@@ -2810,6 +2846,13 @@
             
             // Show immediate preview on video
             showLogoPreview(position, size);
+            
+            // In source video mode, store logo settings locally (will be applied when clip is created)
+            if (isSourceVideoMode || clipId === 0) {
+                window.pendingLogoSettings = { position: position, size: size };
+                showToast('Logo settings saved. Will be applied when you create the clip.', 'success');
+                return;
+            }
             
             showLoading('Adding logo...');
             
@@ -2909,6 +2952,11 @@
         document.getElementById('animatedCaptions').checked = {{ 'true' if clip.animated_captions != False else 'false' }};
         
         async function autoGenerateCaptions() {
+            if (isSourceVideoMode || clipId === 0) {
+                showToast('Create clip first to add captions', 'info');
+                return;
+            }
+            
             const transcript = document.getElementById('transcriptText').value.trim();
             
             if (!transcript) {
@@ -3155,6 +3203,8 @@
         }
         
         async function toggleEdit(editId) {
+            if (isSourceVideoMode || clipId === 0) return;
+            
             try {
                 const response = await secureFetch('/api/clips/' + clipId + '/edits/' + editId + '/toggle', {
                     method: 'POST',
@@ -3174,6 +3224,7 @@
         }
         
         async function removeEdit(editId) {
+            if (isSourceVideoMode || clipId === 0) return;
             if (!confirm('Remove this edit?')) return;
             
             try {
