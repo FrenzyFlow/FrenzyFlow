@@ -4491,6 +4491,7 @@ def video_editor(video_id):
     
     virtual_clip = Clip(
         video_id=video.id,
+        clip_number=1,
         title=video.title or 'Untitled',
         start_time=0,
         end_time=video.duration or 60,
@@ -4499,7 +4500,7 @@ def video_editor(video_id):
         caption_style='modern',
         aspect_ratio='9:16',
         animated_captions=True,
-        virality_score=0
+        hook_score=0
     )
     
     return render_template('editor.html', 
@@ -4588,6 +4589,7 @@ def api_create_clip_from_video(video_id):
     
     clip = Clip(
         video_id=video.id,
+        clip_number=1,
         start_time=start_time,
         end_time=end_time,
         duration=end_time - start_time,
@@ -4597,7 +4599,7 @@ def api_create_clip_from_video(video_id):
         aspect_ratio=aspect_ratio,
         logo_position=logo_position,
         status='rendering',
-        virality_score=0
+        hook_score=0
     )
     db.session.add(clip)
     db.session.commit()
