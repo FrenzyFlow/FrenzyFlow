@@ -4566,8 +4566,8 @@ def api_update_clip(clip_id):
 def api_create_clip_from_video(video_id):
     """Create a new clip from a source video (for short videos that can't be AI-analyzed)"""
     from models import Clip, Video
-    from clip_generator import ClipGenerator
     from tier_service import TIER_LIMITS
+    import subprocess
     
     video = Video.query.get_or_404(video_id)
     
@@ -4587,9 +4587,11 @@ def api_create_clip_from_video(video_id):
     if not video_path or not os.path.exists(video_path):
         return jsonify({'error': 'Source video not found'}), 404
     
+    existing_clip_count = Clip.query.filter_by(video_id=video.id).count()
+    
     clip = Clip(
         video_id=video.id,
-        clip_number=1,
+        clip_number=existing_clip_count + 1,
         start_time=start_time,
         end_time=end_time,
         duration=end_time - start_time,
@@ -4608,37 +4610,43 @@ def api_create_clip_from_video(video_id):
     tier_config = TIER_LIMITS.get(user_tier, TIER_LIMITS['free'])
     add_watermark = tier_config.get('watermark', True)
     
-    custom_logo_path = None
-    if user_tier.lower() in ['pro', 'agency', 'business']:
-        for ext in ['png', 'webp']:
-            logo_path = f'static/images/user_logos/logo_{current_user.id}.{ext}'
-            if os.path.exists(logo_path):
-                custom_logo_path = logo_path
-                break
+    os.makedirs('clips', exist_ok=True)
+    output_filename = f"clip_{clip.id}.mp4"
+    output_path = os.path.join('clips', output_filename)
     
     try:
-        generator = ClipGenerator(video_path)
-        output_path = generator.generate_clip(
-            clip_id=clip.id,
-            start_time=start_time,
-            end_time=end_time,
-            transcript=transcript_text,
-            aspect_ratio=aspect_ratio,
-            caption_style=caption_style,
-            animated_captions=animated_captions,
-            add_watermark=add_watermark,
-            logo_position=logo_position,
-            custom_logo_path=custom_logo_path
-        )
+        duration = end_time - start_time
         
-        clip.file_path = output_path
+        ffmpeg_cmd = [
+            'ffmpeg', '-y',
+            '-ss', str(start_time),
+            '-i', video_path,
+            '-t', str(duration),
+            '-c:v', 'libx264',
+            '-preset', 'fast',
+            '-crf', '23',
+            '-c:a', 'aac',
+            '-b:a', '128k',
+            '-movflags', '+faststart',
+            output_path
+        ]
+        
+        result = subprocess.run(ffmpeg_cmd, capture_output=True, text=True, timeout=120)
+        
+        if result.returncode != 0:
+            raise Exception(f"FFmpeg error: {result.stderr[:500]}")
+        
+        if not os.path.exists(output_path):
+            raise Exception("Output file not created")
+        
+        clip.file_path = output_filename
         clip.status = 'ready'
         db.session.commit()
         
         return jsonify({
             'success': True,
             'clip_id': clip.id,
-            'file_path': output_path
+            'file_path': output_filename
         })
     except Exception as e:
         clip.status = 'failed'
