@@ -1159,9 +1159,9 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M19 12H5M12 19l-7-7 7-7"/>
                 </svg>
-                Back to Clips
+                {% if is_source_video_mode %}Back to Dashboard{% else %}Back to Clips{% endif %}
             </button>
-            <h1 class="editor-title">Clip Editor</h1>
+            <h1 class="editor-title">{% if is_source_video_mode %}Video Editor{% else %}Clip Editor{% endif %}</h1>
         </div>
         <div class="editor-header-right">
             <span style="font-size: 12px; color: var(--color-neutral-400);">Use the sidebar to edit your clip</span>
@@ -1171,7 +1171,18 @@
     <div class="editor-container">
         <div class="video-section">
             <div class="video-player-wrapper" id="videoWrapper">
-                {% if clip_file_exists %}
+                {% if is_source_video_mode and video_file_exists %}
+                <video 
+                    class="video-player" 
+                    id="clipVideo"
+                    src="/video/{{ video.filename }}"
+                    controls
+                ></video>
+                <!-- Preview Overlay for live edit previews -->
+                <div id="previewOverlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 10;">
+                    <img id="logoPreviewOverlay" style="position: absolute; display: none; max-width: 25%; max-height: 25%; object-fit: contain;" />
+                </div>
+                {% elif clip_file_exists %}
                 <video 
                     class="video-player" 
                     id="clipVideo"
@@ -1241,6 +1252,7 @@
         
         <div class="controls-section">
             <div class="sticky-action-bar">
+                {% if not is_source_video_mode %}
                 <button class="btn btn-ghost" id="saveBtn" onclick="saveChanges()">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
@@ -1249,13 +1261,14 @@
                     </svg>
                     Save
                 </button>
+                {% endif %}
                 <button class="btn btn-render" onclick="renderAllEdits()">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polygon points="5 3 19 12 5 21 5 3"/>
                     </svg>
-                    Render
+                    {% if is_source_video_mode %}Create Clip{% else %}Render{% endif %}
                 </button>
-                {% if clip_file_exists %}
+                {% if clip_file_exists and not is_source_video_mode %}
                 <a href="/clips/{{ clip.file_path | replace('clips/', '') }}" class="btn btn-brand" download style="text-decoration: none;">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -1282,8 +1295,12 @@
                             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
                         </svg>
                     </span>
+                    {% if is_source_video_mode %}
+                    Video Editor
+                    {% else %}
                     Clip #{{ clip.id }}
-                    <span style="margin-left: auto; font-size: 12px; font-weight: 400; color: var(--color-neutral-400);">Score: {{ clip.hook_score or 'N/A' }}</span>
+                    {% endif %}
+                    <span style="margin-left: auto; font-size: 12px; font-weight: 400; color: var(--color-neutral-400);">{% if not is_source_video_mode %}Score: {{ clip.hook_score or 'N/A' }}{% endif %}</span>
                 </div>
             </div>
             
@@ -1955,33 +1972,14 @@
         }
         
         async function renderAllEdits() {
-            showLoading('Rendering all edits...');
-            try {
-                const response = await secureFetch('/api/clips/' + clipId + '/render', { method: 'POST' });
-                const data = await response.json();
-                
-                if (data.error) {
-                    showToast(data.error, 'error');
-                } else if (data.success) {
-                    showToast('Clip rendered successfully!', 'success');
-                    if (data.clip && data.clip.file_path) {
-                        const video = document.getElementById('clipVideo');
-                        video.src = '/' + data.clip.file_path + '?t=' + Date.now();
-                        video.load();
-                    }
-                    if (data.edits) renderEditsList(data.edits);
-                }
-            } catch (error) {
-                console.error('Render error:', error);
-                showToast('Error rendering clip', 'error');
-            } finally {
-                hideLoading();
-            }
+            renderClip();
         }
         
         document.addEventListener('DOMContentLoaded', initCollapsiblePanels);
         
-        const clipId = {{ clip.id }};
+        const isSourceVideoMode = {{ 'true' if is_source_video_mode else 'false' }};
+        const clipId = {{ clip.id if clip.id else 0 }};
+        const videoId = {{ video.id }};
         const video = document.getElementById('clipVideo');
         const playhead = document.getElementById('playhead');
         const timelineTrack = document.getElementById('timelineTrack');
@@ -2057,7 +2055,11 @@
         });
         
         function goBack() {
-            window.location.href = '/dashboard#clips';
+            if (isSourceVideoMode) {
+                window.location.href = '/dashboard';
+            } else {
+                window.location.href = '/dashboard#clips';
+            }
         }
         
         startTimeInput.addEventListener('change', updateDurationDisplay);
@@ -2077,6 +2079,11 @@
         }
         
         async function saveChanges() {
+            if (isSourceVideoMode) {
+                showToast('Use "Render Clip" to create and save your clip', 'info');
+                return;
+            }
+            
             const saveBtn = document.getElementById('saveBtn');
             saveBtn.disabled = true;
             saveBtn.innerHTML = '<span class="loading-spinner" style="width: 16px; height: 16px; border-width: 2px;"></span> Saving...';
@@ -3078,6 +3085,9 @@
         };
         
         async function loadClipEdits() {
+            if (isSourceVideoMode) {
+                return;
+            }
             try {
                 const response = await fetch('/api/clips/' + clipId + '/edits');
                 const data = await response.json();
@@ -3184,40 +3194,75 @@
         }
         
         async function renderClip() {
-            showLoading('Rendering clip with all edits...');
-            
-            try {
-                const response = await secureFetch('/api/clips/' + clipId + '/render', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ force: true })
-                });
-                const data = await response.json();
+            if (isSourceVideoMode) {
+                showLoading('Creating clip from video...');
                 
-                hideLoading();
-                
-                if (data.success && data.clip) {
-                    showToast('Clip rendered successfully!', 'success');
-                    if (data.clip.filepath) {
-                        const cacheBuster = Date.now();
-                        const filename = data.clip.filepath.split('/').pop();
-                        const newSrc = '/clips/' + filename + '?v=' + cacheBuster;
-                        
-                        video.pause();
-                        video.src = '';
-                        
+                try {
+                    const response = await secureFetch('/api/videos/' + videoId + '/create-clip', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            start_time: parseFloat(startTimeInput.value),
+                            end_time: parseFloat(endTimeInput.value),
+                            transcript_text: document.getElementById('transcriptText').value,
+                            caption_style: document.getElementById('captionStyle').value,
+                            aspect_ratio: document.getElementById('aspectRatio').value,
+                            animated_captions: document.getElementById('animatedCaptions').checked,
+                            logo_position: document.getElementById('logoPosition')?.value || 'bottom-right'
+                        })
+                    });
+                    const data = await response.json();
+                    
+                    hideLoading();
+                    
+                    if (data.success) {
+                        showToast('Clip created successfully!', 'success');
                         setTimeout(() => {
-                            video.src = newSrc;
-                            video.load();
-                            video.play().catch(() => {});
-                        }, 200);
+                            window.location.href = '/editor/' + data.clip_id;
+                        }, 1000);
+                    } else {
+                        showToast(data.error || 'Failed to create clip', 'error');
                     }
-                } else {
-                    showToast(data.error || 'Failed to render clip', 'error');
+                } catch (error) {
+                    hideLoading();
+                    showToast('Error creating clip', 'error');
                 }
-            } catch (error) {
-                hideLoading();
-                showToast('Error rendering clip', 'error');
+            } else {
+                showLoading('Rendering clip with all edits...');
+                
+                try {
+                    const response = await secureFetch('/api/clips/' + clipId + '/render', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ force: true })
+                    });
+                    const data = await response.json();
+                    
+                    hideLoading();
+                    
+                    if (data.success && data.clip) {
+                        showToast('Clip rendered successfully!', 'success');
+                        if (data.clip.filepath) {
+                            const cacheBuster = Date.now();
+                            const filename = data.clip.filepath.split('/').pop();
+                            const newSrc = '/clips/' + filename + '?v=' + cacheBuster;
+                            
+                            video.pause();
+                            video.src = '';
+                            
+                            setTimeout(() => {
+                                video.src = newSrc;
+                                video.load();
+                                video.play().catch(() => {});
+                            }, 200);
+                        }
+                    } else {
+                        showToast(data.error || 'Failed to render clip', 'error');
+                    }
+                } catch (error) {
+                    hideLoading();
+                    showToast('Error rendering clip', 'error');
+                }
             }
         }
         

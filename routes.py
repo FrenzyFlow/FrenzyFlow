@@ -4560,6 +4560,90 @@ def api_update_clip(clip_id):
     })
 
 
+@app.route('/api/videos/<int:video_id>/create-clip', methods=['POST'])
+@login_required
+def api_create_clip_from_video(video_id):
+    """Create a new clip from a source video (for short videos that can't be AI-analyzed)"""
+    from models import Clip, Video
+    from clip_generator import ClipGenerator
+    from tier_service import TIER_LIMITS
+    
+    video = Video.query.get_or_404(video_id)
+    
+    if video.user_id != current_user.id:
+        return jsonify({'error': 'Unauthorized'}), 403
+    
+    data = request.get_json() or {}
+    start_time = float(data.get('start_time', 0))
+    end_time = float(data.get('end_time', video.duration or 60))
+    transcript_text = data.get('transcript_text', '')
+    caption_style = data.get('caption_style', 'modern')
+    animated_captions = data.get('animated_captions', True)
+    aspect_ratio = data.get('aspect_ratio', 'original')
+    logo_position = data.get('logo_position', 'bottom-right')
+    
+    video_path = video.file_path
+    if not video_path or not os.path.exists(video_path):
+        return jsonify({'error': 'Source video not found'}), 404
+    
+    clip = Clip(
+        video_id=video.id,
+        start_time=start_time,
+        end_time=end_time,
+        duration=end_time - start_time,
+        transcript_text=transcript_text,
+        caption_style=caption_style,
+        animated_captions=animated_captions,
+        aspect_ratio=aspect_ratio,
+        logo_position=logo_position,
+        status='rendering',
+        virality_score=0
+    )
+    db.session.add(clip)
+    db.session.commit()
+    
+    user_tier = current_user.subscription_tier or 'free'
+    tier_config = TIER_LIMITS.get(user_tier, TIER_LIMITS['free'])
+    add_watermark = tier_config.get('watermark', True)
+    
+    custom_logo_path = None
+    if user_tier.lower() in ['pro', 'agency', 'business']:
+        for ext in ['png', 'webp']:
+            logo_path = f'static/images/user_logos/logo_{current_user.id}.{ext}'
+            if os.path.exists(logo_path):
+                custom_logo_path = logo_path
+                break
+    
+    try:
+        generator = ClipGenerator(video_path)
+        output_path = generator.generate_clip(
+            clip_id=clip.id,
+            start_time=start_time,
+            end_time=end_time,
+            transcript=transcript_text,
+            aspect_ratio=aspect_ratio,
+            caption_style=caption_style,
+            animated_captions=animated_captions,
+            add_watermark=add_watermark,
+            logo_position=logo_position,
+            custom_logo_path=custom_logo_path
+        )
+        
+        clip.file_path = output_path
+        clip.status = 'ready'
+        db.session.commit()
+        
+        return jsonify({
+            'success': True,
+            'clip_id': clip.id,
+            'file_path': output_path
+        })
+    except Exception as e:
+        clip.status = 'failed'
+        db.session.commit()
+        return jsonify({'error': f'Failed to generate clip: {str(e)}'}), 500
+
+
 @app.route('/api/clips/<int:clip_id>/regenerate', methods=['POST'])
 @login_required
 def api_regenerate_clip(clip_id):
