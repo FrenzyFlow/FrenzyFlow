@@ -657,7 +657,6 @@ def download_video_task(video_id, url, user_id=None, job_id=None):
         for part_file in glob_module.glob(f'{DOWNLOADS_DIR}/*.part*'):
             try:
                 file_mtime = os.path.getmtime(part_file)
-                import time
                 if time.time() - file_mtime < 300:
                     os.remove(part_file)
                     logging.info(f"Cleaned up partial file: {part_file}")
