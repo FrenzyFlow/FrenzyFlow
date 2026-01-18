@@ -4639,14 +4639,14 @@ def api_create_clip_from_video(video_id):
         if not os.path.exists(output_path):
             raise Exception("Output file not created")
         
-        clip.file_path = output_filename
+        clip.file_path = output_path
         clip.status = 'ready'
         db.session.commit()
         
         return jsonify({
             'success': True,
             'clip_id': clip.id,
-            'file_path': output_filename
+            'file_path': output_path
         })
     except Exception as e:
         clip.status = 'failed'
