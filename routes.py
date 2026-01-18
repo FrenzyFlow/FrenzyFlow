@@ -4467,6 +4467,51 @@ def clip_editor(clip_id):
                           tier_features=tier_features)
 
 
+@app.route('/editor/video/<int:video_id>')
+@login_required
+def video_editor(video_id):
+    """Direct video editor for short videos that can't be clipped."""
+    from models import Video, Clip, User
+    from stripe_service import get_tier_features, normalize_tier
+    
+    video = Video.query.get_or_404(video_id)
+    
+    if video.user_id != current_user.id:
+        return redirect(url_for('dashboard'))
+    
+    video_file_exists = video.file_path and os.path.exists(video.file_path)
+    
+    if not video_file_exists:
+        flash('Video file not found', 'error')
+        return redirect(url_for('dashboard'))
+    
+    user = User.query.get(current_user.id)
+    user_tier = normalize_tier(user.subscription_tier) if user else 'free'
+    tier_features = get_tier_features(user_tier)
+    
+    virtual_clip = Clip(
+        video_id=video.id,
+        title=video.title or 'Untitled',
+        start_time=0,
+        end_time=video.duration or 60,
+        duration=video.duration or 60,
+        transcript_text='',
+        caption_style='modern',
+        aspect_ratio='9:16',
+        animated_captions=True,
+        virality_score=0
+    )
+    
+    return render_template('editor.html', 
+                          clip=virtual_clip, 
+                          video=video, 
+                          clip_file_exists=False,
+                          video_file_exists=video_file_exists,
+                          user_tier=user_tier,
+                          tier_features=tier_features,
+                          is_source_video_mode=True)
+
+
 @app.route('/api/clips/<int:clip_id>', methods=['PUT'])
 @login_required
 def api_update_clip(clip_id):
